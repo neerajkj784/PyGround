@@ -10,6 +10,76 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&
 const num = id => String(id).padStart(2,"0");
 const dayLink = id => (id>100 ? "#practice/" : "#day/") + id;
 const complete = id => Boolean(progress[id]?.completed);
+
+const practiceDates = new Set();
+let activityCollection, activityStore;
+function dayNumber(date = new Date()) {
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+}
+function streakLength(today) {
+    let cursor = practiceDates.has(today) ? today : today - 1;
+    let count = 0;
+    while (practiceDates.has(cursor)) { count++; cursor--; }
+    return count;
+}
+function activityMarkup() {
+    const xp = days.filter(d => complete(d.id)).length * 10;
+    const streak = streakLength(dayNumber());
+    return '<span class="pill" title="Earn 10 XP the first time you solve an exercise.">' + xp.toLocaleString() + ' XP</span> '
+        + '<span class="pill" title="Submit a passing solution each day. Reviews count toward your streak.">' + streak + '-day streak</span>';
+}
+function updateActivity() {
+    const panel = document.getElementById("practiceActivity");
+    if (panel) panel.innerHTML = activityMarkup();
+}
+function activityPanel() {
+    return '<div id="practiceActivity" class="tags" aria-label="Practice activity" aria-live="polite">' + activityMarkup() + '</div>';
+}
+const guestDayPrefix = "pyground-practice-date-";
+async function startActivity() {
+    if (window.offlineStudio?.account) {
+        const {db, store} = await window.fieldworkAccount.connect();
+        activityStore = store;
+        activityCollection = store.collection(db, "learners", window.offlineStudio.account.uid, "practiceDays");
+        store.onSnapshot(activityCollection, snapshot => {
+            practiceDates.clear();
+            for (const entry of snapshot.docs) practiceDates.add(Number(entry.id));
+            updateActivity();
+        }, () => {});
+    } else {
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key?.startsWith(guestDayPrefix)) practiceDates.add(Number(key.slice(guestDayPrefix.length)));
+        }
+        window.addEventListener("storage", event => {
+            if (event.key?.startsWith(guestDayPrefix) && event.newValue) {
+                practiceDates.add(Number(event.key.slice(guestDayPrefix.length)));
+                updateActivity();
+            }
+        });
+    }
+    window.addEventListener("focus", updateActivity);
+    const refreshAtMidnight = () => {
+        const tomorrow = new Date();
+        tomorrow.setHours(24, 0, 0, 0);
+        setTimeout(() => { updateActivity(); refreshAtMidnight(); }, Math.max(100, tomorrow.getTime() - Date.now()));
+    };
+    refreshAtMidnight();
+}
+function recordPracticeDay() {
+    const day = dayNumber();
+    if (activityCollection) {
+        activityStore.setDoc(activityStore.doc(activityCollection, String(day)), {practiced:true}).catch(() => {
+            const status = document.getElementById("cloudStatus");
+            if (status) status.textContent = "Could not sync practice streak";
+        });
+    } else {
+        localStorage.setItem(guestDayPrefix + day, "1");
+    }
+    practiceDates.add(day);
+    updateActivity();
+}
+
 const starter = d => d.id === 1 ? '# Change the message inside the quotes.\nprint("Hi!")\n' : "def solve(" + d.args + "):\n    # Write your answer here.\n    pass\n";
 function codeFor(d){return d.id===1 ? d.solution : "def solve("+d.args+"):\n"+d.solution.split("\n").map(l=>"    "+l).join("\n")}
 async function post(action, day, code){
@@ -40,7 +110,8 @@ function showResults(id){
     if(!box || !data) return;
     if(data.message){box.textContent=data.message;return}
     const count=data.results.filter(r=>r.passed).length;
-    box.innerHTML='<p class="'+(count===data.results.length?'ok':'fail')+'">'+(data.completed?'Accepted · ':data.sample?'Run · ':'Submission · ')+count+' / '+data.results.length+' passed</p>'+data.results.map((r,i)=>'<details '+(!r.passed?'open':'')+'><summary>Case '+(i+1)+' · '+(r.passed?'Passed':'Try again')+'</summary><pre class="case">'+esc('Input: '+r.call+'\nExpected: '+r.expected_text+'\n'+(r.error || 'Actual: '+r.actual)+(r.output?'\nConsole: '+r.output:''))+'</pre></details>').join('')+(data.completed ? continuation(id) : "");
+    const firstFailure = data.results.find(r=>!r.passed);
+    box.innerHTML='<p class="'+(count===data.results.length?'ok':'fail')+'">'+(data.completed?'Accepted · ':data.sample?'Run · ':'Submission · ')+count+' / '+data.results.length+' passed</p>'+(firstFailure?'<aside class="prior"><strong>What to try next</strong><p>'+esc(failureAdvice(firstFailure))+'</p></aside>':'')+data.results.map((r,i)=>'<details '+(!r.passed?'open':'')+'><summary>Case '+(i+1)+' · '+(r.passed?'Passed':'Try again')+'</summary><pre class="case">'+esc('Input: '+r.call+'\nExpected: '+r.expected_text+'\n'+(r.error || 'Actual: '+r.actual)+(r.output?'\nConsole: '+r.output:''))+'</pre></details>').join('')+(data.completed ? continuation(id) : "");
 }
 async function execute(id,action){
     if(busy.has(id))return;
@@ -51,7 +122,8 @@ async function execute(id,action){
     try{
         await flush();
         const result=await post(action,id,code);
-        if(result.completed){progress[id] ||= {}; progress[id].completed=true; if(location.hash===dayLink(id))document.querySelector("#daystatus").textContent="✓ Solved"; const counter=document.querySelector('#progressCount'); if(counter && location.hash===dayLink(id))counter.textContent=progressLabel(days[id-1])}
+        if(action === "submit") scheduleReview(id, result.completed);
+        if(result.completed){progress[id] ||= {}; progress[id].completed=true; recordPracticeDay(); if(location.hash===dayLink(id))document.querySelector("#daystatus").textContent="✓ Solved"; const counter=document.querySelector('#progressCount'); if(counter && location.hash===dayLink(id))counter.textContent=progressLabel(days[id-1])}
         outcomes.set(id,{...result,sample:action==="run"});
     }catch(e){outcomes.set(id,{message:e.message})}
     finally{
@@ -110,11 +182,11 @@ function landing(){
         [18,"Language models","Follow text from tokens to predictions and causal attention.","[ ]"]
     ];
     app.innerHTML = `<div class="fieldHome">
-      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a>${accountLink()}</nav></header>
+      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a><a href="#reviews">Reviews</a><a href="#project">Movie project</a>${accountLink()}</nav></header>
       <section class="fieldHero"><div class="heroCopy"><h1>Learn Python,<br><em>one day at a time.</em></h1>
       <p>Write your first line of Python, then build toward data science, machine learning and AI agents through daily practice.</p>
-      <div class="heroActions"><a class="startLesson" href="${next?dayLink(next.id):'#path'}">${esc(nextLabel)}</a><a class="seePath" href="#path">Explore the path</a></div>
-      <div class="dayProgress"><progress aria-label="Completed days" value="${solved}" max="100"></progress><span>${solved} of 100 days complete</span></div></div>
+      <div class="heroActions"><a class="startLesson" href="${next?dayLink(next.id):'#path'}">${next && (recent || draft || solved) ? "Continue learning" : esc(nextLabel)}</a><a class="seePath" href="#path">Explore the path</a></div>
+      ${activityPanel()}<div class="dayProgress"><progress aria-label="Completed days" value="${solved}" max="100"></progress><span>${solved} of 100 days complete</span></div></div>
       <div class="notebookField"><div class="lessonSheet"><div class="binding" aria-hidden="true"></div><div class="sheetMeta">DAY 01 <span>PYTHON</span></div><h2>Hello, Python</h2>
       <code><b>print</b>(<i>"Hello, Python!"</i>)</code><div class="sheetOutput"><small>Output</small><samp>Hello, Python!</samp></div></div></div></section>
       <section class="fieldGuides"><div class="guideHeading"><div><h2>Explore the topic guides</h2><p>Study the theory, then try 100 graded questions in each topic.</p></div><a href="#topics">All ${topicGroups.size} topics</a></div>
@@ -198,7 +270,7 @@ function lesson(d){
     const sample=d.sample;
     const account=window.offlineStudio?.account;
     const tabs=(items)=>'<div class="tabs">'+items.map(([id,text],i)=>'<button id="'+id+'" class="'+(i?'':'active')+'">'+text+'</button>').join('')+'</div>';
-    app.innerHTML=toolbar(d)+'<div class="layout"><section class="box">'+tabs([['desc','▤ &nbsp;Description'],['hint','Hint'],['solution','Solution']])+'<div class="body"><h1>'+(d.number||d.id)+'. '+esc(d.title)+'</h1><div class="tags"><span class="pill '+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span><span class="pill">'+esc(d.track)+'</span><span class="ok" id="daystatus">'+(complete(d.id)?'✓ Solved':'')+'</span></div><div id="brief"></div></div></section><div class="right"><section class="box"><div class="bar"><b>&lt;/&gt;</b> &nbsp;Code</div><div class="lang">Python 3</div><div class="editing"><div aria-hidden="true" class="gutter"></div><textarea wrap="off" spellcheck="false" maxlength="32000" aria-label="Python code editor"></textarea></div><div class="saved" id="saved">Python 3</div></section><section class="box">'+tabs([['case','☑ &nbsp;Testcase'],['result','Test Result']])+'<div class="bottom"><div id="test"><strong>Case 1</strong><label>Function call<input id="args" class="field"></label><label>Expected output<input id="expected" class="field"></label></div><div class="results" role="status" hidden></div></div></section></div></div>';
+    app.innerHTML=toolbar(d)+'<div class="layout"><section class="box">'+tabs([['desc','▤ &nbsp;Description'],['hint','Hint'],['solution','Solution']])+'<div class="body"><h1>'+(d.number||d.id)+'. '+esc(d.title)+'</h1><div class="tags"><span class="pill '+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span><span class="pill">'+esc(d.track)+'</span><span class="ok" id="daystatus">'+(complete(d.id)?'✓ Solved':'')+'</span></div>'+activityPanel()+'<div id="brief"></div></div></section><div class="right"><section class="box"><div class="bar"><b>&lt;/&gt;</b> &nbsp;Code</div><div class="lang">Python 3</div><div class="editing"><div aria-hidden="true" class="gutter"></div><textarea wrap="off" spellcheck="false" maxlength="32000" aria-label="Python code editor"></textarea></div><div class="saved" id="saved">Python 3</div></section><section class="box">'+tabs([['case','☑ &nbsp;Testcase'],['result','Test Result']])+'<div class="bottom"><div id="test"><strong>Case 1</strong><label>Function call<input id="args" class="field"></label><label>Expected output<input id="expected" class="field"></label></div><div class="results" role="status" hidden></div></div></section></div></div>';
     if(account){
         const status=document.createElement("span");
         status.id="cloudStatus";
@@ -234,8 +306,10 @@ function lesson(d){
 function route(){
     flush();const [view,id,level]=location.hash.slice(1).split("/");
     if(!view || view==="home"){landing();return}
+    if(view==="reviews"){reviewsView();return}
+    if(view==="project"){projectView(Number(id)||0);return}
     if(view==="topics"){topicIndex();return}
-    if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);return}
+    if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);addTheoryExperiment(Number(id),level);return}
     if(view==="topic" && topicGroups.has(Number(id))){pathView(Number(id));return}
     if(view==="path"){pathView();return}
     if((view==="day" || view==="practice") && Number.isInteger(Number(id)) && days[Number(id)-1])lesson(days[Number(id)-1]);
@@ -244,6 +318,7 @@ function route(){
 
 window.addEventListener("fieldwork-sync",()=>{
     if(!days) return;
+    updateActivity();
     const status=document.getElementById("cloudStatus");
     if(status) status.textContent=window.offlineStudio.account?.status || "";
     const [view,key]=location.hash.slice(1).split("/");
@@ -257,7 +332,8 @@ window.addEventListener("fieldwork-sync",()=>{
     }else if(!view || view==="home") landing();
 });
 const initialData = window.offlineStudio ? Promise.resolve(window.offlineStudio.data) : fetch("/api/studio").then(r=>r.json());
-initialData.then(data=>{days=data.days;progress=data.progress;theory=data.theory;
+initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.theory;
+    await startActivity();
     for(const d of days){
         if(!d.topic) continue;
         if(!topicGroups.has(d.topic)) topicGroups.set(d.topic,[]);
