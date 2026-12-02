@@ -1,6 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /learners/{uid}/practiceDays/{day} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && day.matches('[0-9]{1,6}') && request.resource.data.keys().hasOnly(['practiced'])
+        && request.resource.data.practiced == true;
+    }
     match /learners/{uid}/problems/{problem} {
       function owner() { return request.auth != null && request.auth.uid == uid; }
       function valid() {
