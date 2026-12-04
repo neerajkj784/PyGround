@@ -60,3 +60,80 @@ body:has(.fieldHome){background:#fafbf8}
 .accountPanel{max-width:480px;margin:clamp(24px,6vw,72px) auto;background:white;border:1px solid #cad8cc;border-radius:16px;padding:clamp(20px,4vw,40px)}.accountPanel h1{font:500 38px/1.1 Georgia,serif;margin:0}.accountPanel form:not([hidden]){display:grid;gap:16px;margin:24px 0}.accountPanel label{display:grid;gap:6px;font-weight:600}.accountPanel input{width:100%;padding:10px}.accountActions{display:flex;flex-wrap:wrap;gap:8px}.accountPanel [hidden]{display:none}.fieldHeader nav{flex-wrap:wrap}
 
 .experiment{margin-block:2rem;padding:1.2rem;background:#f1f7ff;border-radius:12px}.experiment label{display:block;margin-block:1rem}.experiment textarea{display:block;width:100%;box-sizing:border-box;position:static;min-height:4rem;background:white;color:#172b45;padding:12px;font-family:monospace}.experiment pre{white-space:pre-wrap}.studyLinks [aria-current="page"]{font-weight:bold;text-decoration:underline}
+
+/* Responsive reading, navigation and coding surfaces. */
+.layout > *, .right, .heroCopy, .fieldHeader nav, .filters > * { min-width: 0; }
+.tags { flex-wrap: wrap; }
+.fieldHeader { gap: 20px; }
+.fieldHeader nav { justify-content: flex-end; gap: 12px 20px; }
+.fieldHeader nav a, .studyLinks a { display: inline-flex; align-items: center; min-height: 44px; }
+.problem > span, .topicCard h2, .chapter, .accountPanel { overflow-wrap: anywhere; }
+.experiment textarea { resize: vertical; }
+button, .button, input, select, summary { touch-action: manipulation; }
+select:focus-visible, summary:focus-visible { outline: 2px solid #5044ab; outline-offset: 2px; }
+
+@media (max-width: 1100px) {
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .topnav { flex: 1 1 420px; }
+  .actions { display: flex; gap: 8px; margin-left: auto; }
+  .toolbar > span:last-child { flex-basis: 100%; text-align: left; }
+  .layout { height: auto; min-height: calc(100dvh - 150px); }
+  .right { grid-template-rows: minmax(360px, 1fr) minmax(240px, auto); }
+  .fieldHeader { align-items: flex-start; }
+  .fieldHeader nav { max-width: 70%; }
+  .readerLayout { grid-template-columns: 165px minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 820px) {
+  main { padding: 8px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  button, .button, input, select, .tabs button { min-height: 44px; }
+  input, select, textarea, .experiment textarea { font-size: 16px; }
+  .toolbar .button, .toolbar button { padding: 8px 12px; }
+  .topnav { flex-basis: 100%; }
+  .actions { width: 100%; margin: 0; }
+  .actions button { flex: 1; }
+  .layout { display: flex; flex-direction: column; min-height: 0; gap: 12px; }
+  .layout > .box > .body { max-height: none; overflow: visible; }
+  .right { display: flex; flex-direction: column; min-height: 0; gap: 12px; }
+  .right > .box:first-child { min-height: 400px; }
+  .editing { min-height: 280px; }
+  .editing textarea { min-height: 280px; overflow: auto; }
+  .bottom { min-height: 190px; max-height: none; }
+  .body { padding: 18px; }
+  .readerLayout { display: block; }
+  .contents { position: static; margin-bottom: 22px; }
+  .studyLevels { display: flex; flex-wrap: wrap; }
+  .studyLevels strong { width: 100%; }
+  .chapter { font-size: 16px; }
+  .fieldHeader { flex-wrap: wrap; }
+  .fieldHeader nav { max-width: 100%; justify-content: flex-start; }
+  .filters { align-items: stretch; gap: 8px; }
+  .filters input { width: 100%; flex-basis: 100%; }
+  .filters select { flex: 1 1 120px; }
+  .problem { grid-template-columns: 22px minmax(0, 1fr) 65px; padding: 12px 8px; }
+  .problem .muted { display: none; }
+  .experiment { padding: 14px; }
+  .accountPanel { margin: 24px auto; }
+}
+
+@media (max-width: 480px) {
+  .fieldHome { padding: 0 16px 36px; }
+  .fieldHeader nav { gap: 4px 16px; }
+  .fieldHero { padding: 28px 0; }
+  .heroCopy h1 { font-size: clamp(36px, 10vw, 48px); }
+  .heroActions { align-items: stretch; gap: 10px; }
+  .heroActions a { min-height: 44px; display: inline-flex; align-items: center; }
+  .body { padding: 14px; }
+  .body h1 { font-size: 23px; }
+  .tabs { flex-wrap: wrap; }
+  .topnav { gap: 6px; }
+  .topnav > a:last-child { padding: 8px; min-height: 44px; }
+  .gutter { min-width: 36px; padding-inline: 7px; font-size: 16px; }
+  .accountPanel { padding: 20px 16px; }
+  .accountActions { gap: 12px; }
+}
+
+@media (pointer: coarse) {
+  button, .button, .tabs button, summary { min-height: 44px; }
+}
+.touchEditorTools{display:none}@media(max-width:820px),(pointer:coarse){.touchEditorTools{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.touchEditorTools button{flex:1;min-height:44px}}
