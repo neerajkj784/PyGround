@@ -297,6 +297,18 @@ function lesson(d){
     function gutter(){$(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");$(".gutter").scrollTop=editor.scrollTop}
     gutter();editor.onscroll=()=>{$(".gutter").scrollTop=editor.scrollTop};
     editor.oninput=()=>{gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
+    const touchTools = document.createElement("div");
+    touchTools.className = "touchEditorTools";
+    touchTools.innerHTML = '<button type="button">Indent</button><button type="button">Run</button><button type="button" class="submit">Submit</button>';
+    document.querySelector(".editing").after(touchTools);
+    const [indentButton, runButton, submitButton] = touchTools.querySelectorAll("button");
+    indentButton.onclick = () => {
+        editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
+        editor.focus();
+        editor.oninput();
+    };
+    runButton.onclick = () => run("run");
+    submitButton.onclick = () => run("submit");
     function run(action){capture();consoleTab("result");execute(d.id,action)}
     editor.onkeydown=e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");editor.oninput()}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(e.shiftKey?"submit":"run")}};
     $("#run").onclick=()=>run("run");$("#submit").onclick=()=>run("submit");
