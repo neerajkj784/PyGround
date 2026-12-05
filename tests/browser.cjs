@@ -1,0 +1,49 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+(async () => {
+    const root = path.resolve(__dirname, '..');
+    const server = http.createServer((request, response) => {
+        const filename = path.resolve(root, '.' + new URL(request.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
+        if (!filename.startsWith(root + path.sep) || !fs.existsSync(filename)) return response.writeHead(404).end();
+        response.setHeader('Content-Type', {'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css'}[path.extname(filename)] || 'application/octet-stream');
+        fs.createReadStream(filename).pipe(response);
+    });
+    await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage();
+        page.setDefaultTimeout(60000);
+        const base = 'http://127.0.0.1:' + server.address().port + '/';
+        await page.goto(base + '#day/1');
+        await page.getByRole('textbox',{name:'Python code editor',exact:true}).fill('print("Hello, Python!")');
+        await page.getByRole('textbox',{name:'Python code editor',exact:true}).press('Shift+Enter');
+        await page.getByText('Run · 1 / 1 passed',{exact:true}).waitFor();
+        await page.reload();
+        assert.match(await page.getByRole('textbox',{name:'Python code editor',exact:true}).inputValue(),/Hello, Python/);
+        await page.goto(base+'#project/0');
+        await page.getByRole('textbox',{name:'Experiment code',exact:true}).fill('print("saved draft")');
+        await page.reload();
+        assert.equal(await page.getByRole('textbox',{name:'Experiment code',exact:true}).inputValue(),'print("saved draft")');
+        await page.getByRole('textbox',{name:'Experiment code',exact:true}).fill('x = 1\nx += 2\n1 / 0');
+        await page.getByRole('button',{name:'Step through code',exact:true}).click();
+        await page.getByRole('button',{name:'Next step',exact:true}).waitFor();
+        await page.getByRole('button',{name:'Next step',exact:true}).click();
+        assert.match(await page.locator('#experimentOutput').innerText(),/ZeroDivisionError/);
+        assert.equal(await page.locator('#experimentOutput mark').count(),2);
+        for (const width of [320,768,1024]) {
+            await page.setViewportSize({width,height:900});
+            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0']) {
+                await page.goto(base+route);
+                await page.getByRole('heading').first().waitFor();
+                assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route);
+            }
+        }
+        await page.goto(base+'account.html');
+        await page.getByRole('textbox',{name:'Email address',exact:true}).waitFor();
+        await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
+        console.log('Passed execution, Shift+Enter, drafts, responsive layouts and sign-in form checks');
+    } finally { await browser.close(); server.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});
