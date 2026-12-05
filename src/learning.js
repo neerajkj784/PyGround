@@ -50,6 +50,14 @@ function experimentMarkup(code) {
 function bindExperiment() {
     const button = document.getElementById('experimentRun');
     if (!button) return;
+    button.title = 'Run code (Ctrl+Enter or ⌘+Enter)';
+    button.setAttribute('aria-keyshortcuts', 'Control+Enter Meta+Enter');
+    document.getElementById('experimentCode').onkeydown = event => {
+        if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+            event.preventDefault();
+            if (!event.repeat && !button.disabled) button.click();
+        }
+    };
     const traceButton = document.createElement('button');
     traceButton.textContent = 'Step through code';
     button.after(traceButton);
