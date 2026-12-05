@@ -22,6 +22,11 @@
     const prefix = "python-fieldwork-v1-day-";
     const saved = {};
     const data = curriculum();
+    const warmEditor = () => {
+        if (/^#(day|practice)\//.test(location.hash)) window.pygroundRunner.warm();
+    };
+    window.addEventListener("hashchange", warmEditor);
+    warmEditor();
     function save(day, code, completed=false) {
         const record = {code, completed: saved[day]?.completed || completed};
         if (account) {
@@ -31,22 +36,7 @@
         }
         saved[day] = record;
     }
-    function runPython(payload) {
-        return new Promise((resolve,reject) => {
-            const worker = new Worker("./src/workers/python-worker.js");
-            function finish(callback,value) { clearTimeout(timer); worker.terminate(); callback(value); }
-            let timer = setTimeout(()=>finish(reject,Error("Python could not start within 45 seconds.")),45000);
-            worker.onerror = e => finish(reject,Error(e.message || "The Python worker could not start."));
-            worker.onmessage = ({data}) => {
-                if (data.ready) {
-                    clearTimeout(timer);
-                    timer=setTimeout(()=>finish(reject,Error("The five-second run limit was reached. Check whether a loop can finish.")),5000);
-                    worker.postMessage(payload);
-                } else if (data.error) finish(reject,Error(data.error));
-                else finish(resolve,data.results);
-            };
-        });
-    }
+    const runPython = payload => window.pygroundRunner.run(payload);
     async function post(action, day, code, sample) {
         save(day,code);
         if(action === "save") return {saved:true};
@@ -54,7 +44,7 @@
         const cases = action === "run" ? [lesson.sample] : lesson.cases;
         const results = await runPython({day, code, cases, python_sample: action === "run" ? sample : null});
         const completed=action==="submit" && results.every(row=>row.passed);
-        if(completed) save(day,saved[day].code,true);
+        if(completed) save(day,code,true);
         return {results,completed};
     }
     window.offlineStudio={data,save,post,get account(){return account;}};
