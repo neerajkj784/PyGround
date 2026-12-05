@@ -7,49 +7,82 @@ function failureAdvice(row) {
     return 'Trace this input through your code. Compare the expected value with the returned value, including its type, order and punctuation.';
 }
 const reviewKey = () => 'pyground-reviews-' + (window.offlineStudio?.account?.uid || 'guest');
+let reviewConnection;
+let reviewSyncStatus = 'Reviews saved on this device';
+async function startReviews() {
+    const account = window.offlineStudio?.account;
+    if (!account) return;
+    const {db,store} = await window.fieldworkAccount.connect();
+    const collection = store.collection(db,'learners',account.uid,'reviews');
+    reviewConnection = {db,store,collection};
+    const existing = readReviews();
+    for (const [id,record] of Object.entries(existing)) {
+        if (!/^\d+$/.test(id) || !Number.isInteger(record.due) || !Number.isInteger(record.interval)) continue;
+        const ref = store.doc(collection,id);
+        try {
+            store.runTransaction(db, async transaction => {
+                if (!(await transaction.get(ref)).exists()) transaction.set(ref,record);
+            }).catch(() => { reviewSyncStatus = 'Review migration is waiting for a connection'; });
+        } catch { reviewSyncStatus = 'Review migration is waiting for a connection'; }
+    }
+    store.onSnapshot(collection,{includeMetadataChanges:true},snapshot => {
+        const records = readReviews();
+        for (const entry of snapshot.docs) records[entry.id] = entry.data();
+        localStorage.setItem(reviewKey(),JSON.stringify(records));
+        reviewSyncStatus = snapshot.metadata.hasPendingWrites ? 'Reviews waiting to sync' : snapshot.metadata.fromCache ? 'Showing saved device reviews' : 'Reviews synced to your account';
+        if (location.hash === '#reviews') reviewsView();
+    }, () => { reviewSyncStatus = 'Review sync failed. Your device copy is available.'; if(location.hash === '#reviews') reviewsView(); });
+}
 function readReviews() {
     try { return JSON.parse(localStorage.getItem(reviewKey()) || '{}'); } catch { return {}; }
 }
-function scheduleReview(id, passed) {
+async function scheduleReview(id, passed) {
     const records = readReviews();
     const previous = records[id];
     if (passed && !previous) return;
     const interval = passed ? Math.min(30, (previous.interval || 1) * 2) : 1;
     records[id] = {due: dayNumber() + interval, interval};
     localStorage.setItem(reviewKey(), JSON.stringify(records));
+    if (reviewConnection) {
+        const {db,store,collection} = reviewConnection;
+        try {
+            // setDoc is persisted and queued by Firestore while offline; transactions are not.
+            reviewSyncStatus = 'Reviews waiting to sync';
+            await store.setDoc(store.doc(collection,String(id)), records[id]);
+        } catch { reviewSyncStatus = 'Review sync failed. Your device copy is available.'; }
+    }
 }
 function reviewsView() {
     const entries = Object.entries(readReviews()).filter(([id]) => days[Number(id)-1]);
     entries.sort((a,b) => a[1].due-b[1].due);
-    app.innerHTML = toolbar() + '<section class="library box"><div class="body"><h1>Your review queue</h1><p>Exercises with unsuccessful submissions return tomorrow. Successful reviews increase the interval to 2, 4, 8, 16 and 30 days. A passing submission counts toward your daily streak.</p><p>Review schedules are saved in this browser for the current account.</p>' + (entries.map(([id,r]) => '<p><a href="'+dayLink(Number(id))+'">'+esc(days[Number(id)-1].title)+'</a> · '+(r.due<=dayNumber()?'Due now':'Due in '+(r.due-dayNumber())+' days')+'</p>').join('') || '<p>Your queue is clear. Practice an exercise to get started.</p>') + '</div></section>';
+    app.innerHTML = toolbar() + '<section class="library box"><div class="body"><h1>Your review queue</h1><p>Exercises with unsuccessful submissions return tomorrow. Successful reviews increase the interval to 2, 4, 8, 16 and 30 days. A passing submission counts toward your daily streak.</p><p>'+esc(reviewSyncStatus)+'</p>' + (entries.map(([id,r]) => '<p><a href="'+dayLink(Number(id))+'">'+esc(days[Number(id)-1].title)+'</a> · '+(r.due<=dayNumber()?'Due now':'Due in '+(r.due-dayNumber())+' days')+'</p>').join('') || '<p>Your queue is clear. Practice an exercise to get started.</p>') + '</div></section>';
 }
 async function runExperiment(code, tracing = false) {
-    if (!tracing && !/\b(pandas|sklearn)\b/.test(code) && window.pygroundRunner) {
+    if (!/\b(pandas|sklearn)\b/.test(code) && window.pygroundRunner) {
         return (await window.pygroundRunner.run({day:1,code,cases:[{args:[],expected:""}]}))[0];
     }
-    return new Promise((resolve,reject) => {
-        const science = tracing || /\b(pandas|sklearn)\b/.test(code);
-        const worker = new Worker(science ? './src/workers/science-worker.js' : './src/workers/python-worker.js');
-        let timer;
-        const finish = (callback, value) => {clearTimeout(timer); worker.terminate(); callback(value);};
-        timer = setTimeout(() => finish(reject, Error('Python took too long to start. Check your connection and try again.')),science ? 120000 : 45000);
-        worker.onerror = e => finish(reject,Error(e.message || 'Python could not start.'));
-        worker.onmessage = ({data}) => {
-            if (data.ready) {
-                clearTimeout(timer);
-                timer = setTimeout(() => finish(reject,Error('Execution reached its time limit. Check your loops.')),science ? 20000 : 5000);
-                worker.postMessage({day:1,code,cases:[{args:[],expected:''}]});
-            } else if (data.error) finish(reject,Error(data.error));
-            else finish(resolve,data.results[0]);
-        };
-    });
+    return (await window.pygroundScienceRunner.run({code}))[0];
 }
+
 function experimentMarkup(code) {
     return '<section class="experiment"><h3>Predict, edit and run</h3><label>Your predicted output<textarea id="prediction" rows="2" aria-label="Predicted output"></textarea></label><label>Python experiment<textarea id="experimentCode" rows="9" spellcheck="false" aria-label="Experiment code">'+esc(code)+'</textarea></label><button id="experimentRun">Run experiment</button><pre id="experimentOutput" role="status">Predict the output, then run the code.</pre></section>';
 }
 function bindExperiment() {
     const button = document.getElementById('experimentRun');
     if (!button) return;
+    const experimentEditor = document.getElementById('experimentCode');
+    const draftKey = 'pyground-experiment-' + (window.offlineStudio?.account?.uid || 'guest') + '-' + location.hash;
+    const draftNotice = document.createElement('p');
+    draftNotice.setAttribute('role','status');
+    experimentEditor.after(draftNotice);
+    try {
+        const savedDraft = localStorage.getItem(draftKey);
+        if (savedDraft !== null) experimentEditor.value = savedDraft;
+    } catch { draftNotice.textContent = 'Draft storage is unavailable in this browser.'; }
+    experimentEditor.addEventListener('input', () => {
+        try { localStorage.setItem(draftKey,experimentEditor.value); draftNotice.textContent = 'Draft saved on this device'; }
+        catch { draftNotice.textContent = 'Could not save draft. Download your script before leaving.'; }
+    });
     button.title = 'Run code (Shift+Enter)';
     button.setAttribute('aria-keyshortcuts', 'Shift+Enter');
     document.getElementById('experimentCode').onkeydown = event => {
@@ -69,7 +102,7 @@ function bindExperiment() {
         document.getElementById("traceControls")?.remove();
         output.textContent = 'Recording Python steps…';
         try {
-            const wrapper = 'import sys, json, contextlib, io\n_steps = []\ndef _trace(frame, event, arg):\n    if frame.f_code.co_filename == "lesson.py" and event == "line":\n        if len(_steps) >= 200:\n            raise RuntimeError("Trace limit reached. Use a shorter example.")\n        _steps.append({"line": frame.f_lineno, "variables": {k: repr(v)[:200] for k,v in frame.f_locals.items() if not k.startswith("_")}})\n    return _trace\n_capture = io.StringIO()\ntry:\n    sys.settrace(_trace)\n    with contextlib.redirect_stdout(_capture):\n        exec(compile(' + JSON.stringify(code) + ', "lesson.py", "exec"), {})\nfinally:\n    sys.settrace(None)\nprint(json.dumps({"steps": _steps, "output": _capture.getvalue()}))';
+            const wrapper = 'import sys, json, contextlib, io\n_steps = []\ndef _trace(frame, event, arg):\n    if frame.f_code.co_filename == "lesson.py" and event == "line":\n        if len(_steps) >= 200:\n            raise RuntimeError("Trace limit reached. Use a shorter example.")\n        _steps.append({"line": frame.f_lineno, "variables": {k: repr(v)[:200] for k,v in frame.f_locals.items() if not k.startswith("_")}})\n    return _trace\n_capture = io.StringIO()\n_error = None\ntry:\n    sys.settrace(_trace)\n    with contextlib.redirect_stdout(_capture):\n        exec(compile(' + JSON.stringify(code) + ', "lesson.py", "exec"), {})\nexcept BaseException as error:\n    _error = type(error).__name__ + ": " + str(error)\nfinally:\n    sys.settrace(None)\nprint(json.dumps({"steps": _steps, "output": _capture.getvalue(), "error": _error}))';
             const result = await runExperiment(wrapper, true);
             if (result.error) throw Error(result.error);
             const trace = JSON.parse(result.output);
@@ -77,7 +110,15 @@ function bindExperiment() {
             const lines = code.split('\n');
             const show = () => {
                 const step = trace.steps[index];
-                output.textContent = step ? 'Before line ' + step.line + ' · Step ' + (index+1) + ' of ' + trace.steps.length + '\n' + lines[step.line-1] + '\n\nVariables\n' + Object.entries(step.variables).map(([k,v])=>k+' = '+v).join('\n') : 'Execution finished.\n\nOutput\n'+trace.output;
+                if (!step) {
+                    output.textContent = (trace.error || 'Execution finished.') + '\n\nOutput\n' + trace.output;
+                    return;
+                }
+                const previous = trace.steps[index-1]?.variables || {};
+                output.innerHTML = '<span>Before line '+step.line+' · Step '+(index+1)+' of '+trace.steps.length+'</span>\n'
+                    + lines.map((line,i)=>i+1===step.line?'<mark>'+esc((i+1)+' '+line)+'</mark>':esc((i+1)+' '+line)).join('\n')
+                    + '\n\nVariables\n' + Object.entries(step.variables).map(([name,value])=>previous[name]!==value?'<mark>'+esc(name+' = '+value)+'</mark>':esc(name+' = '+value)).join('\n')
+                    + (trace.error?'\n\n'+esc(trace.error):'');
             };
             let controls = document.getElementById('traceControls');
             if (controls) controls.remove();

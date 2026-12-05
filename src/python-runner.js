@@ -1,4 +1,5 @@
 (() => {
+function createRunner(url, startupLimit, executionLimit) {
     let worker;
     let ready;
     let queue = Promise.resolve();
@@ -10,12 +11,12 @@
     function start() {
         if (ready) return ready;
         ready = new Promise((resolve, reject) => {
-            const instance = new Worker('./src/workers/python-worker.js');
+            const instance = new Worker(url);
             worker = instance;
             const timer = setTimeout(() => {
                 reset();
-                reject(Error('Python could not start within 45 seconds. Check your connection and retry.'));
-            }, 45000);
+                reject(Error('Python could not start within ' + startupLimit / 1000 + ' seconds. Check your connection and retry.'));
+            }, startupLimit);
             const fail = message => {
                 clearTimeout(timer);
                 reset();
@@ -41,7 +42,7 @@
                     reset();
                     reject(Error(message));
                 };
-                const timer = setTimeout(() => fail('The five-second run limit was reached. Check whether a loop can finish.'), 5000);
+                const timer = setTimeout(() => fail('The execution time limit was reached. Check whether a loop can finish.'), executionLimit);
                 instance.onerror = event => fail(event.message || 'Python stopped unexpectedly.');
                 instance.onmessage = ({data}) => {
                     if (data.error) return fail(data.error);
@@ -55,5 +56,8 @@
         queue = result.catch(() => {});
         return result;
     }
-    window.pygroundRunner = {run, warm: () => start().catch(() => {})};
+    return {run, warm: () => start().catch(() => {})};
+}
+window.pygroundRunner = createRunner("./src/workers/python-worker.js",45000,5000);
+window.pygroundScienceRunner = createRunner("./src/workers/science-worker.js?v=audit-1",120000,20000);
 })();

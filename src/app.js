@@ -100,7 +100,7 @@ function flush(){
 }
 window.addEventListener("pagehide",()=>{
     for(const [day,code] of pending){
-        if(window.offlineStudio) window.offlineStudio.save(day,code);
+        if(window.offlineStudio) window.offlineStudio.save(day,code).catch(()=>{});
         else fetch("/api/save",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","X-Studio-Key":key},body:JSON.stringify({day,code})}).catch(()=>{});
     }
 });
@@ -120,7 +120,7 @@ async function execute(id,action){
     outcomes.set(id,{message:"Running Python…"});showResults(id);
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=true);
     try{
-        await flush();
+        flush();
         const result=await post(action,id,code);
         if(action === "submit") scheduleReview(id, result.completed);
         if(result.completed){progress[id] ||= {}; progress[id].completed=true; recordPracticeDay(); if(location.hash===dayLink(id))document.querySelector("#daystatus").textContent="✓ Solved"; const counter=document.querySelector('#progressCount'); if(counter && location.hash===dayLink(id))counter.textContent=progressLabel(days[id-1])}
@@ -359,6 +359,7 @@ window.addEventListener("fieldwork-sync",()=>{
 const initialData = window.offlineStudio ? Promise.resolve(window.offlineStudio.data) : fetch("/api/studio").then(r=>r.json());
 initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.theory;
     await startActivity();
+    startReviews().catch(() => { reviewSyncStatus = "Review sync unavailable"; });
     for(const d of days){
         if(!d.topic) continue;
         if(!topicGroups.has(d.topic)) topicGroups.set(d.topic,[]);

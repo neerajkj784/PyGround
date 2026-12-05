@@ -27,10 +27,10 @@
     };
     window.addEventListener("hashchange", warmEditor);
     warmEditor();
-    function save(day, code, completed=false) {
+    async function save(day, code, completed=false) {
         const record = {code, completed: saved[day]?.completed || completed};
         if (account) {
-            account.save(day,code,completed).catch(()=>{});
+            await account.save(day,code,completed);
         } else {
             localStorage.setItem(prefix + day, JSON.stringify(record));
         }
@@ -38,13 +38,14 @@
     }
     const runPython = payload => window.pygroundRunner.run(payload);
     async function post(action, day, code, sample) {
-        save(day,code);
-        if(action === "save") return {saved:true};
+        if(action === "save") {await save(day,code); return {saved:true};}
+        // Firestore queues writes offline; code execution must not wait for the server.
+        save(day,code).catch(() => {});
         const lesson = lessons[day-1];
         const cases = action === "run" ? [lesson.sample] : lesson.cases;
         const results = await runPython({day, code, cases, python_sample: action === "run" ? sample : null});
         const completed=action==="submit" && results.every(row=>row.passed);
-        if(completed) save(day,code,true);
+        if(completed) save(day,code,true).catch(() => {});
         return {results,completed};
     }
     window.offlineStudio={data,save,post,get account(){return account;}};
