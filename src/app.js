@@ -310,7 +310,20 @@ function lesson(d){
     runButton.onclick = () => run("run");
     submitButton.onclick = () => run("submit");
     function run(action){capture();consoleTab("result");execute(d.id,action)}
-    editor.onkeydown=e=>{if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();editor.setRangeText("    ",editor.selectionStart,editor.selectionEnd,"end");editor.oninput()}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(e.shiftKey?"submit":"run")}};
+    editor.onkeydown = event => {
+        if (event.isComposing) return;
+        if (event.key === "Tab" && !event.shiftKey) {
+            event.preventDefault();
+            editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
+            editor.oninput();
+        }
+        if (event.key === "Enter" && event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            if (!event.repeat) run(event.ctrlKey || event.metaKey ? "submit" : "run");
+        }
+    };
+    $("#run").title = "Run code (Shift+Enter)";
+    $("#run").setAttribute("aria-keyshortcuts", "Shift+Enter");
     $("#run").onclick=()=>run("run");$("#submit").onclick=()=>run("submit");
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=busy.has(d.id));
     $(".results").textContent="Run your code to see results."; showResults(d.id);
