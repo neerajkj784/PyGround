@@ -23,17 +23,21 @@ function reviewsView() {
     entries.sort((a,b) => a[1].due-b[1].due);
     app.innerHTML = toolbar() + '<section class="library box"><div class="body"><h1>Your review queue</h1><p>Exercises with unsuccessful submissions return tomorrow. Successful reviews increase the interval to 2, 4, 8, 16 and 30 days. A passing submission counts toward your daily streak.</p><p>Review schedules are saved in this browser for the current account.</p>' + (entries.map(([id,r]) => '<p><a href="'+dayLink(Number(id))+'">'+esc(days[Number(id)-1].title)+'</a> · '+(r.due<=dayNumber()?'Due now':'Due in '+(r.due-dayNumber())+' days')+'</p>').join('') || '<p>Your queue is clear. Practice an exercise to get started.</p>') + '</div></section>';
 }
-async function runExperiment(code) {
+async function runExperiment(code, tracing = false) {
+    if (!tracing && !/\b(pandas|sklearn)\b/.test(code) && window.pygroundRunner) {
+        return (await window.pygroundRunner.run({day:1,code,cases:[{args:[],expected:""}]}))[0];
+    }
     return new Promise((resolve,reject) => {
-        const worker = new Worker('./src/workers/python-worker.js');
+        const science = tracing || /\b(pandas|sklearn)\b/.test(code);
+        const worker = new Worker(science ? './src/workers/science-worker.js' : './src/workers/python-worker.js');
         let timer;
         const finish = (callback, value) => {clearTimeout(timer); worker.terminate(); callback(value);};
-        timer = setTimeout(() => finish(reject, Error('Python took too long to start. Try again.')),45000);
+        timer = setTimeout(() => finish(reject, Error('Python took too long to start. Check your connection and try again.')),science ? 120000 : 45000);
         worker.onerror = e => finish(reject,Error(e.message || 'Python could not start.'));
         worker.onmessage = ({data}) => {
             if (data.ready) {
                 clearTimeout(timer);
-                timer = setTimeout(() => finish(reject,Error('Execution reached the five-second limit. Check your loops.')),5000);
+                timer = setTimeout(() => finish(reject,Error('Execution reached its time limit. Check your loops.')),science ? 20000 : 5000);
                 worker.postMessage({day:1,code,cases:[{args:[],expected:''}]});
             } else if (data.error) finish(reject,Error(data.error));
             else finish(resolve,data.results[0]);
@@ -46,16 +50,49 @@ function experimentMarkup(code) {
 function bindExperiment() {
     const button = document.getElementById('experimentRun');
     if (!button) return;
+    const traceButton = document.createElement('button');
+    traceButton.textContent = 'Step through code';
+    button.after(traceButton);
+    traceButton.onclick = async () => {
+        const code = document.getElementById('experimentCode').value;
+        const output = document.getElementById('experimentOutput');
+        traceButton.disabled = true;
+        button.disabled = true;
+        document.getElementById("traceControls")?.remove();
+        output.textContent = 'Recording Python steps…';
+        try {
+            const wrapper = 'import sys, json, contextlib, io\n_steps = []\ndef _trace(frame, event, arg):\n    if frame.f_code.co_filename == "lesson.py" and event == "line":\n        if len(_steps) >= 200:\n            raise RuntimeError("Trace limit reached. Use a shorter example.")\n        _steps.append({"line": frame.f_lineno, "variables": {k: repr(v)[:200] for k,v in frame.f_locals.items() if not k.startswith("_")}})\n    return _trace\n_capture = io.StringIO()\ntry:\n    sys.settrace(_trace)\n    with contextlib.redirect_stdout(_capture):\n        exec(compile(' + JSON.stringify(code) + ', "lesson.py", "exec"), {})\nfinally:\n    sys.settrace(None)\nprint(json.dumps({"steps": _steps, "output": _capture.getvalue()}))';
+            const result = await runExperiment(wrapper, true);
+            if (result.error) throw Error(result.error);
+            const trace = JSON.parse(result.output);
+            let index = 0;
+            const lines = code.split('\n');
+            const show = () => {
+                const step = trace.steps[index];
+                output.textContent = step ? 'Before line ' + step.line + ' · Step ' + (index+1) + ' of ' + trace.steps.length + '\n' + lines[step.line-1] + '\n\nVariables\n' + Object.entries(step.variables).map(([k,v])=>k+' = '+v).join('\n') : 'Execution finished.\n\nOutput\n'+trace.output;
+            };
+            let controls = document.getElementById('traceControls');
+            if (controls) controls.remove();
+            controls = document.createElement('div'); controls.id = 'traceControls';
+            for (const [label,delta] of [['Previous step',-1],['Next step',1]]) {
+                const control = document.createElement('button');control.textContent=label;
+                control.onclick=()=>{index=Math.max(0,Math.min(trace.steps.length,index+delta));show();};
+                controls.append(control);
+            }
+            output.before(controls);show();
+        } catch(error) {output.textContent=error.message;}
+        finally {traceButton.disabled=false;button.disabled=false;}
+    };
     button.onclick = async () => {
         const output = document.getElementById('experimentOutput');
         const code = document.getElementById('experimentCode').value;
         const prediction = document.getElementById('prediction').value;
-        button.disabled = true; output.textContent = 'Running Python…';
+        button.disabled = true; traceButton.disabled = true; document.getElementById('traceControls')?.remove(); output.textContent = /\b(pandas|sklearn)\b/.test(code) ? 'Loading Python science packages, then running your code…' : 'Running Python…';
         try {
             const result = await runExperiment(code);
             output.textContent = result.error || (result.output || '(No printed output)') + (prediction ? '\n\n' + (prediction.trimEnd() === result.output.trimEnd() ? 'Your prediction matches.' : 'Compare your prediction with the output above. Trace each statement and try again.') : '');
         } catch(error) {output.textContent = error.message;}
-        finally {button.disabled = false;}
+        finally {button.disabled = false;traceButton.disabled = false;}
     };
 }
 function addTheoryExperiment(topic, level) {
@@ -75,6 +112,10 @@ const movieStages = [
     ['Build a recommendation baseline', 'Filter by a preferred genre and rank by rating. This provides a baseline to evaluate before training a model. Try an unknown genre and a limit of zero. For an ML extension, collect user ratings, hold out some ratings for evaluation, and compare a learned ranking with this baseline.', movieSetup+cleanMovies+recommendMovies+'\nprint(recommend("Science fiction"))'],
     ['Give an agent a recommendation tool', 'An agent can ask a tool for structured results. Here an explicit tool request is validated and dispatched to the recommender. Change the requested genre. Try an unsupported tool name and observe the error. This runnable example uses a deterministic request. Connecting an LLM requires a model service or a locally running model and a server that keeps credentials private.', movieSetup+cleanMovies+recommendMovies+'\ndef dispatch(request):\n    if request["tool"] != "recommend":\n        raise ValueError("Unsupported tool")\n    genre = request["arguments"]["genre"]\n    if not isinstance(genre, str):\n        raise TypeError("genre must be a string")\n    return recommend(genre)\n\nrequest = {"tool": "recommend", "arguments": {"genre": "Drama"}}\nprint(dispatch(request))']
 ];
+movieStages.push(
+    ['Analyze with pandas', 'Load the same movie CSV into a DataFrame, convert ratings, remove missing and duplicate records, and group by genre. Change the data and compare the averages. This stage downloads Python science packages on first use and needs an internet connection.', movieSetup + '\nimport pandas as pd\nframe = pd.DataFrame(rows)\nframe["rating"] = pd.to_numeric(frame["rating"], errors="coerce")\nframe = frame.dropna(subset=["rating"]).drop_duplicates("title")\nprint(frame.groupby("genre")["rating"].agg(["mean", "count"]))'],
+    ['Train and evaluate a model', 'Fit a genre-based rating predictor. Hold out one movie before training and compare the prediction with its actual rating and a mean-rating baseline. The tiny dataset demonstrates the workflow. A useful recommender needs substantially more user ratings and evaluation data. Science packages require an internet connection.', movieSetup + cleanMovies + '\nimport pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.linear_model import Ridge\nframe = pd.DataFrame(movies)\ntrain = frame.iloc[1:]\ntest = frame.iloc[:1]\nfeatures = ColumnTransformer([("genre", OneHotEncoder(handle_unknown="ignore", sparse_output=False), ["genre"])])\nmodel = make_pipeline(features, Ridge(alpha=1.0))\nmodel.fit(train[["genre"]], train["rating"])\nprediction = model.predict(test[["genre"]])[0]\nactual = test["rating"].iloc[0]\nprint("Predicted rating", round(prediction, 3))\nprint("Actual rating", actual)\nprint("Model absolute error", round(abs(prediction - actual), 3))\nprint("Baseline absolute error", round(abs(train["rating"].mean() - actual), 3))']
+);
 function projectView(index) {
     index = Math.max(0,Math.min(movieStages.length-1,index));
     const [title, explanation, code] = movieStages[index];
