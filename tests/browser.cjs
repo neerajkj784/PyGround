@@ -44,6 +44,14 @@ const path = require('node:path');
         await page.goto(base+'account.html');
         await page.getByRole('textbox',{name:'Email address',exact:true}).waitFor();
         await page.getByRole('button',{name:'Continue with Google',exact:true}).waitFor();
+        await page.getByRole('button',{name:'Reset password',exact:true}).click();
+        await page.waitForURL(base+'reset-password.html');
+        await page.getByRole('textbox',{name:'Email address',exact:true}).waitFor();
+        assert.equal(await page.locator('input').count(),1);
+        assert.equal(await page.locator('input[type="password"]').count(),0);
+        await page.getByRole('button',{name:'Send reset link',exact:true}).waitFor();
+        await page.getByRole('link',{name:'Back to sign in',exact:true}).click();
+        await page.waitForURL(base+'account.html');
         console.log('Passed execution, Shift+Enter, drafts, responsive layouts and sign-in form checks');
     } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
