@@ -24,6 +24,9 @@ function showUser(user){
     el("linkGithub").hidden=user.providerData.some(provider => provider.providerId === "github.com");
     el("heading").textContent="Your account";
     el("intro").textContent=user.email;
+    el("profile").hidden=false;
+    el("profileName").textContent=user.displayName || "Add your name";
+    el("displayName").value=user.displayName || "";
     el("back").textContent="Continue learning";
 }
 async function perform(fn){
@@ -50,6 +53,25 @@ form.onsubmit=e=>{
 el("reset").onclick=()=>{
     location.assign("./reset-password.html");
 };
+el("profileForm").onsubmit=async event=>{
+    event.preventDefault();
+    if(el("saveProfile").disabled) return;
+    const name=el("displayName").value.trim();
+    if(!name || name.length>100){
+        el("notice").textContent="Enter your name using 1 to 100 characters.";
+        el("displayName").focus();
+        return;
+    }
+    el("displayName").disabled=true;
+    try {
+        await perform(async ({auth,authSdk})=>{
+            if(!auth.currentUser) throw Error("Sign in again to save your profile.");
+            await authSdk.updateProfile(auth.currentUser,{displayName:name});
+            showUser(auth.currentUser);
+            el("notice").textContent="Your name has been saved.";
+        });
+    } finally {el("displayName").disabled=false;}
+};
 el("linkGithub").onclick = () => perform(async ({auth, authSdk}) => {
     const user = auth.currentUser;
     if (!user) throw Error("Sign in to your existing PyGround account first.");
@@ -64,7 +86,13 @@ el("logout").onclick=()=>perform(async ({auth,authSdk,db,store})=>{
     localStorage.removeItem(api.marker);
     location.replace("./#home");
 });
-if(localStorage.getItem(api.marker)) perform(async ({auth})=>{if(auth.currentUser) showUser(auth.currentUser);});
+if(localStorage.getItem(api.marker)) perform(async ({auth,authSdk})=>{
+    if(auth.currentUser){
+        showUser(auth.currentUser);
+        await authSdk.reload(auth.currentUser);
+        showUser(auth.currentUser);
+    }
+});
 
 for (const name of ["google", "github"]) {
     el(name).onclick = () => perform(async ({auth, authSdk}) => {
