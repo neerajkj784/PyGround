@@ -52,6 +52,29 @@ const path = require('node:path');
         await page.getByRole('button',{name:'Send reset link',exact:true}).waitFor();
         await page.getByRole('link',{name:'Back to sign in',exact:true}).click();
         await page.waitForURL(base+'account.html');
+        // Exercise signed-in profile UI without changing a real learner account.
+        await page.route('**/src/auth/cloud.js', route => route.fulfill({
+            contentType:'text/javascript',
+            body:`localStorage.setItem('fieldwork-account-enabled','1');
+            const profileUser={email:'learner@example.com',displayName:localStorage.getItem('test-name')||'',providerData:[]};
+            window.fieldworkAccount={marker:'fieldwork-account-enabled',connect:async()=>({
+                auth:{currentUser:profileUser},authSdk:{reload:async()=>{},updateProfile:async(user,patch)=>{
+                    if(patch.displayName==='Network failure') throw {code:'auth/network-request-failed'};
+                    user.displayName=patch.displayName;localStorage.setItem('test-name',patch.displayName);
+                }}
+            })};`
+        }));
+        await page.reload();
+        await page.getByRole('textbox',{name:'Your name',exact:true}).fill('  Ada Lovelace  ');
+        await page.getByRole('button',{name:'Save name',exact:true}).click();
+        await page.getByText('Your name has been saved.',{exact:true}).waitFor();
+        assert.equal(await page.locator('#profileName').innerText(),'Ada Lovelace');
+        await page.reload();
+        assert.equal(await page.getByRole('textbox',{name:'Your name',exact:true}).inputValue(),'Ada Lovelace');
+        await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Network failure');
+        await page.getByRole('button',{name:'Save name',exact:true}).click();
+        await page.getByText('Could not reach the account service. Check your connection.',{exact:true}).waitFor();
+        assert.equal(await page.locator('#profileName').innerText(),'Ada Lovelace');
         console.log('Passed execution, Shift+Enter, drafts, responsive layouts and sign-in form checks');
     } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
