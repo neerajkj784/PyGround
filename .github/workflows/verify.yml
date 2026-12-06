@@ -39,7 +39,7 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir _site
-          cp index.html account.html .nojekyll _site/
+          cp index.html account.html reset-password.html .nojekyll _site/
           cp -r src curriculum licenses _site/
       - uses: actions/upload-pages-artifact@v3
         with:
