@@ -1,0 +1,176 @@
+PYGROUND QUESTION BANK — EDITORIAL REVIEW
+Review date: 6 December 2026
+
+Verdict
+The bank is useful for practice, but its current size overstates its breadth.
+It should not yet be described as 100 distinct concepts per topic or a complete
+beginner-to-expert curriculum. This audit identifies remaining work; it does
+not certify that every exercise has a fully developed teaching editorial.
+
+Coverage and method
+Reviewed the 100 daily exercises and the 22 topic families. Each topic has
+20 core exercises and 80 variations. Across daily and topic entries there are
+540 core entries representing 360 distinct core titles, plus 1,760 variations
+built from 30 shared transformations. Total: 2,300 questions.
+
+The review examined core prompts and reference implementations, shared
+transformation contracts and implementations, hints, difficulty, progression,
+repetition and test coverage. Reused questions were reviewed by family, not
+presented as 2,300 independently authored problems. The per-question ledger
+records every ID, review method, change flag, case count and follow-up flag.
+
+tests/editorial.py independently computes variation answers using simple
+algorithms, including exhaustive windows, recursive edit distance and recursive
+interleaving. It checks every stored variation fixture against these oracles.
+It still uses the core reference operation: it is independent of the wrapper
+implementation, not an independent proof of every core operation. Selected
+high-risk cores have additional hand-derived expectations.
+
+tests/curriculum.py separately checks all reference solutions through the app
+grader, ID continuity, topic counts, unique fixture arguments and case minimums.
+Passing reference tests alone is self-consistency evidence, because many
+original expectations were generated from those same reference solutions.
+
+Corrections made locally
+1. Literal parser: recursively restrict values to the types promised by the
+   prompt. Reject tuples, sets, bytes, complex numbers, non-string dictionary
+   keys, nested unsupported values and non-finite floats. Corrected both core
+   copies and all eight dependent variations; added 14 adversarial fixtures.
+2. Clarified temperature boundaries, nonempty baseline training input,
+   countdown termination, stack wording, ASCII regex behavior, probability
+   mass exhaustion, and the literal-parser contract.
+3. Made path inspection explicitly POSIX and used PurePosixPath in all copies
+   and variations. Defined hidden-file behavior and excluded trailing-dot paths
+   to avoid version-sensitive suffix interpretation.
+4. Renamed the unflipped convolution family to Valid cross-correlation and
+   explained the terminology. IDs are unchanged.
+5. Replaced all 1,760 generic variation hints with transformation-specific
+   guidance. Explained empty inputs, ties, unhashable values and multiplicity
+   where relevant. Advanced algorithm hints now state prerequisites.
+6. Added honest grading notes to class, iterator, SQL and concurrency topics:
+   returned values are checked; use of the teaching technique is not enforced.
+   KMP exercises likewise do not claim algorithmic-complexity enforcement.
+7. Raised previously Easy SQL families involving joins, HAVING, subqueries and
+   window functions to at least Medium. Existing question IDs/order remain
+   stable so saved progress is not reassigned to different exercises.
+8. Explained the special zero-variance scaling convention and the restricted
+   I/O-free coroutine demonstration.
+9. Added independent editorial checks to the CI verification job.
+
+Suspected issues ruled out
+Compose a prompt and Temporary file round trip use actual newline characters.
+Their escaped appearance in serialized source was not an answer bug.
+
+Remaining findings, ordered by importance
+
+HIGH — Breadth and repetition
+Every topic has 80 shared variations. Sequence editing, interleaving, coverage
+windows and KMP recur even in introductory numbers and strings topics. These
+are additional practice tasks, not 80 additional topic concepts. Replace a
+substantial portion with genuinely topic-specific tasks before claiming broad
+expert coverage. Keep old IDs as archived practice if replacing exercises so
+saved completions do not silently change meaning.
+
+HIGH — Teaching depth
+278 core entries still start with the same generic hint. They need tailored
+explanations: prerequisite knowledge, a worked example, approach, reasoning,
+complexity when relevant, pitfalls and an alternative solution. The current
+reference implementation is not a substitute for that explanation. The
+ledger explicitly identifies these entries.
+
+HIGH — Independent core verification
+Most core expected answers originated from the reference solution. Add
+independent mathematical/behavioral oracles and mutation tests per family.
+50 generated inputs are not equivalent to 50 deliberately selected edge cases.
+Do not call a family exhaustive except for its genuinely finite small domain.
+
+MEDIUM — Progression and difficulty
+Difficulty was largely assigned from implementation length and title rules.
+The SQL corrections address clear mismatches, but all labels still need learner
+calibration. Advanced prerequisites are now stated; a prerequisite-aware route
+and a separation between core topic practice and algorithmic extensions remain
+desirable. A short reference using a library can still require advanced ideas.
+
+MEDIUM — Technique and performance grading
+Output-only grading accepts a direct arithmetic answer to a class exercise,
+Python aggregation to a SQL exercise, or a brute-force answer to a KMP task.
+This is now disclosed. If technique is a learning requirement, add appropriate
+interactive stages or focused structural checks with clear limitations.
+Avoid pretending brittle source-text matching proves conceptual mastery.
+
+MEDIUM — Contracts and realistic use
+Some remaining prompts need fuller size, shape and domain constraints.
+Review equal-length vectors, rectangular matrices, nonempty training sets,
+valid dates, numeric finiteness and tie conventions explicitly when expanding
+their editorials. External services are simulated; offline questions should
+not imply they test live networking, trained models or production agents.
+
+Topic-specific follow-up
+01 Numbers/types: replace advanced sequence wrappers with numeric precision,
+   conversions, rounding, identity/equality and type-error investigations.
+02 Conditions/loops: add nested-loop reasoning, break/continue and loop-else
+   exercises with deliberate boundary fixtures.
+03 Strings/Unicode/regex: expand normalization, grapheme/code-point distinctions,
+   regex groups and boundary behavior; make ASCII versus Unicode explicit.
+04 Collections: expand aliasing, copying, mutability, ordering and hashability.
+05 Functions/scope/recursion: add default-argument pitfalls, closures, binding,
+   call signatures and recursion limits with suitable execution contracts.
+06 Classes: teach composition, properties, protocols and object invariants;
+   output-only arithmetic questions cannot establish class-design competence.
+07 Iterators/generators: add lazy consumption, exhaustion, yield-from and
+   resource lifetime tasks that observe behavior beyond a final list.
+08 Files/serialization: expand encodings, CSV quoting, malformed records,
+   streaming and explicit resource cleanup.
+09 SQL: improve query explanations, NULL semantics, duplicate joins and
+   window frames; label which exercise expects SQL as a teaching goal.
+10 Web/APIs: distinguish fixtures from real HTTP; add status handling,
+   pagination, rate limits and controlled mocked request flows.
+11 Exceptions/testing: add debugging and test-design tasks with broken
+   implementations, rather than only functions returning validated values.
+12 Modules/CLI: actual multi-file imports, packaging and command-line execution
+   need a different runner surface from a single solve() function.
+13 Concurrency: most tasks are deterministic scheduling simulations. Add
+   controlled async tasks, cancellation and race-condition demonstrations;
+   do not describe current simulations as real parallel execution.
+14 Algorithms: add input-size and complexity targets, independent brute-force
+   oracles and adversarial cases for graphs, ties and disconnected components.
+15 Data science: expand missing-data policies, robust statistics, vectorized
+   data frames and leakage prevention in the separate project environment.
+16 ML: add actual fitting/evaluation stages, stratification, validation,
+   preprocessing pipelines and error analysis beyond toy numeric components.
+17 AI/neural nets: expand tensor shapes, gradients, losses and training
+   diagnostics; small formulas do not amount to end-to-end model training.
+18 NLP: distinguish toy tokenizers/bigrams from modern tokenization and model
+   inference; add token-budget and evaluation tasks with explicit assumptions.
+19 RAG/LLMs: expand retrieval evaluation, citation support, prompt injection,
+   structured-output failure handling and controlled model integration stages.
+20 Agents: expand tool failure recovery, bounded loops, permission boundaries,
+   idempotency and evidence-based evaluation using simulated tools first.
+21 Dates/time: extend leap-day and boundary fixtures, timezone-aware arithmetic,
+   daylight-saving ambiguities and business-calendar definitions.
+22 Visualization: current questions prepare chart data. Add actual charts,
+   perceptual choices, labeling, accessibility and misleading-scale examples
+   in a surface capable of rendering their outputs.
+
+Validation and delivery
+Passed locally using Python in Pyodide 0.27.7 (the available Python runtime):
+- 2,300 reference solutions and 114,917 stored test cases.
+- 88,000 variation fixtures checked against independent wrapper oracles.
+- 33 hand-derived core-example assertions, including all repeated core copies.
+- Ledger contains all 2,300 unique IDs; all variant families resolve.
+- All 22 topics retain 100 questions and Easy/Medium/Hard categories.
+- Curriculum diff whitespace check passed.
+
+These checks overlap: 88,000 is a subset of 114,917, not additional stored
+fixtures. Python expected-answer generation still depends on the reference
+operation for most cores. No claim of exhaustive correctness follows.
+
+1,857 question entries were edited, mostly shared hints and contract wording.
+Question IDs remain unchanged. Changes and review artifacts are local; this
+review has not deployed them to the live website. CI includes the new check
+locally, but a remote CI run has not been performed for this revision.
+
+Files
+docs/question-bank-review-ledger.json — one row per question
+tests/editorial.py — independent wrapper oracles and selected core examples
+tests/curriculum.py — reference-answer and bank-structure checks
