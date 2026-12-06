@@ -48,11 +48,7 @@ form.onsubmit=e=>{
     });
 };
 el("reset").onclick=()=>{
-    if(!form.elements.email.reportValidity()) return;
-    perform(async ({auth,authSdk})=>{
-        await authSdk.sendPasswordResetEmail(auth,form.elements.email.value.trim());
-        el("notice").textContent="Check your inbox for a password reset link.";
-    });
+    location.assign("./reset-password.html");
 };
 el("linkGithub").onclick = () => perform(async ({auth, authSdk}) => {
     const user = auth.currentUser;
