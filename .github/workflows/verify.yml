@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: python tests/curriculum.py
+      - run: python tests/editorial.py
       - run: node --test tests/runner.cjs
       - run: node --check src/learning.js && node --check src/app.js && node --check src/python-runner.js
       - run: npm install --no-save playwright@1.56.1
