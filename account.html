@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | PyGround</title><link rel="stylesheet" href="./src/styles/style.css?v=mobile-1"><script defer src="./src/auth/firebase-config.js"></script><script defer src="./src/auth/cloud.js"></script><script defer src="./src/auth/account.js?v=reset-page-1"></script><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Account | PyGround</title><link rel="stylesheet" href="./src/styles/style.css?v=mobile-1"><script defer src="./src/auth/firebase-config.js"></script><script defer src="./src/auth/cloud.js"></script><script defer src="./src/auth/account.js?v=profile-1"></script><style>
 #providers { margin-block-end: 24px; gap: 12px; }
 #providers button { width: 48px; height: 48px; padding: 0; display: inline-grid; place-items: center; border: 1px solid #b9c2cf; border-radius: 50%; background: white; }
 #providers button:hover { border-color: #455677; background: #f4f7fb; }
@@ -8,7 +8,7 @@
 </style></head>
 <body><main class="fieldHome"><header class="fieldHeader"><a class="wordmark" href="./"><span class="fieldLogo" aria-hidden="true">P</span>PyGround</a></header>
 <section class="accountPanel"><h1 id="heading">Sign in</h1><p id="intro">Pick up your drafts and solved exercises on any device.</p>
-<form id="authForm"><label>Email address<input class="field" type="email" name="email" autocomplete="email" required></label><label>Password<input class="field" type="password" name="password" autocomplete="current-password" required></label><button class="startLesson" id="primary">Sign in</button></form>
+<section id="profile" aria-labelledby="profileHeading" hidden><h2 id="profileHeading">Profile</h2><p id="profileName"></p><form id="profileForm"><label for="displayName">Your name</label><input class="field" id="displayName" name="displayName" type="text" autocomplete="name" maxlength="100" required><button class="startLesson" id="saveProfile" type="submit">Save name</button></form></section><form id="authForm"><label>Email address<input class="field" type="email" name="email" autocomplete="email" required></label><label>Password<input class="field" type="password" name="password" autocomplete="current-password" required></label><button class="startLesson" id="primary">Sign in</button></form>
 <div id="providers" class="accountActions"><button type="button" id="google" aria-label="Continue with Google" title="Continue with Google"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 48 48">
     <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.46 9.46 0 0 1-4.08 6.2v5.16h6.61c3.86-3.56 6.08-8.81 6.08-14.86Z"/>
     <path fill="#34A853" d="M24 44c5.5 0 10.1-1.83 13.53-4.68l-6.61-5.16c-1.83 1.23-4.15 1.97-6.92 1.97-5.32 0-9.84-3.6-11.46-8.45H5.73v5.3A20 20 0 0 0 24 44Z"/>
