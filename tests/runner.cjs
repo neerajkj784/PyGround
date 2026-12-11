@@ -16,11 +16,15 @@ test('workers are reused, jobs are serialized and failures recover', async () =>
     }
     const context = {window:{},Worker,setTimeout,clearTimeout};
     vm.runInNewContext(fs.readFileSync('src/python-runner.js','utf8'),context);
-    const runner=context.window.pygroundScienceRunner;
+    const runner=context.window.pygroundRunner;
+    assert.equal(instances.length,1,'ordinary Python starts before the first Run');
+    assert.equal(runner.isReady,false);
     assert.deepEqual(await Promise.all([runner.run({value:1}),runner.run({value:2})]),[[1],[2]]);
     assert.equal(instances.length,1);
+    assert.equal(runner.isReady,true);
     await assert.rejects(runner.run({fail:true}),/test failure/);
     assert.equal(instances[0].terminated,true);
+    assert.equal(runner.isReady,false);
     assert.deepEqual(await runner.run({value:3}),[3]);
     assert.equal(instances.length,2);
 });
