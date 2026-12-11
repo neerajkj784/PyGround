@@ -97,7 +97,11 @@
         active.index = (index+active.result.items.length)%active.result.items.length;
         [...panel.children].forEach((option,i) => option.setAttribute('aria-selected',String(i===active.index)));
         const option = panel.children[active.index]; active.editor.setAttribute('aria-activedescendant',option.id);
-        option.scrollIntoView({block:'nearest'});
+        // Scroll only the suggestion list; scrollIntoView can move the page
+        // and dismiss a newly opened menu in a tall project editor.
+        if(option.offsetTop < panel.scrollTop) panel.scrollTop=option.offsetTop;
+        else if(option.offsetTop+option.offsetHeight > panel.scrollTop+panel.clientHeight)
+            panel.scrollTop=option.offsetTop+option.offsetHeight-panel.clientHeight;
     }
     function show(editor, explicit = false) {
         hide();
@@ -127,7 +131,7 @@
         editor.setAttribute('aria-describedby',help.id);
         const tools=document.createElement('div'); tools.className='completionTools';
         const button=document.createElement('button'); button.type='button'; button.textContent='Suggest'; button.setAttribute('aria-label','Show Python suggestions');
-        button.onclick=()=>{editor.focus();show(editor,true);}; tools.append(button,help);
+        button.onclick=()=>{editor.focus({preventScroll:true});show(editor,true);}; tools.append(button,help);
         (editor.closest('.editing') || editor).after(tools);
         editor.addEventListener('input',event=>{if(!event.isComposing)show(editor);});
         editor.addEventListener('compositionstart',hide);
@@ -147,5 +151,10 @@
         },true);
     }};
     window.addEventListener('resize',hide); window.addEventListener('hashchange',hide);
-    document.addEventListener('scroll',event=>{if(panel && !panel.contains(event.target))hide();},true);
+    document.addEventListener('scroll',event=>{
+        if(active && panel && !panel.contains(event.target)) {
+            if(active.editor.isConnected) position(active.editor); else hide();
+        }
+    },true);
 })();
+
