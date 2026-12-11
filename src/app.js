@@ -301,24 +301,14 @@ function lesson(d){
     editor.oninput=()=>{gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
     const touchTools = document.createElement("div");
     touchTools.className = "touchEditorTools";
-    touchTools.innerHTML = '<button type="button">Indent</button><button type="button">Run</button><button type="button" class="submit">Submit</button>';
+    touchTools.innerHTML = '<button type="button">Run</button><button type="button" class="submit">Submit</button>';
     document.querySelector(".editing").after(touchTools);
-    const [indentButton, runButton, submitButton] = touchTools.querySelectorAll("button");
-    indentButton.onclick = () => {
-        editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
-        editor.focus();
-        editor.oninput();
-    };
+    const [runButton, submitButton] = touchTools.querySelectorAll("button");
     runButton.onclick = () => run("run");
     submitButton.onclick = () => run("submit");
     function run(action){capture();consoleTab("result");execute(d.id,action)}
     editor.onkeydown = event => {
         if (event.isComposing) return;
-        if (event.key === "Tab" && !event.shiftKey) {
-            event.preventDefault();
-            editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
-            editor.oninput();
-        }
         if (event.key === "Enter" && event.shiftKey && !event.altKey) {
             event.preventDefault();
             if (!event.repeat) run(event.ctrlKey || event.metaKey ? "submit" : "run");
@@ -326,6 +316,7 @@ function lesson(d){
     };
     $("#run").title = "Run code (Shift+Enter)";
     window.pygroundAutocomplete?.attach(editor);
+    window.pygroundEditor?.attach(editor);
     $("#run").setAttribute("aria-keyshortcuts", "Shift+Enter");
     $("#run").onclick=()=>run("run");$("#submit").onclick=()=>run("submit");
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=busy.has(d.id));
@@ -354,6 +345,7 @@ window.addEventListener("fieldwork-sync",()=>{
         const editor=document.querySelector("textarea"), id=Number(key);
         if(editor && document.activeElement!==editor && !pending.has(id) && progress[id]?.code!==undefined){
             editor.value=progress[id].code;
+            window.pygroundEditor?.refresh(editor);
             document.querySelector(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");
         }
         if(complete(id)) document.querySelector("#daystatus").textContent="✓ Solved";
@@ -369,5 +361,6 @@ initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.
         topicGroups.get(d.topic).push(d);
     }
     route();window.addEventListener("hashchange",route)}).catch(()=>{app.innerHTML='Could not load the studio. Check your connection and reload, or <a href="./account.html">open your account</a>.'});
+
 
 
