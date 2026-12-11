@@ -325,6 +325,7 @@ function lesson(d){
         }
     };
     $("#run").title = "Run code (Shift+Enter)";
+    window.pygroundAutocomplete?.attach(editor);
     $("#run").setAttribute("aria-keyshortcuts", "Shift+Enter");
     $("#run").onclick=()=>run("run");$("#submit").onclick=()=>run("submit");
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=busy.has(d.id));

@@ -1,0 +1,8 @@
+.pythonCompletions{position:fixed;z-index:1000;max-height:260px;overflow:auto;padding:4px;background:#fff;border:1px solid #ada5d8;border-radius:8px;box-shadow:0 6px 22px #25345130}
+.pythonCompletions[hidden]{display:none}
+.pythonCompletions button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;padding:7px 10px;color:#253451;border-radius:4px;min-height:36px}
+.pythonCompletions button[aria-selected=true]{background:#e8e2fa;outline:1px solid #9586cf}
+.pythonCompletions strong{font:14px Consolas,monospace;overflow-wrap:anywhere}.pythonCompletions small{font-size:11px;color:#53637b;white-space:nowrap}
+.completionTools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 12px;background:#f6f8fc;flex-shrink:0}
+.completionHelp{color:#53637b;font-size:11px;flex:1;min-width:140px}
+@media(max-width:600px){.pythonCompletions button{min-height:44px}.completionTools button{min-height:36px}}
