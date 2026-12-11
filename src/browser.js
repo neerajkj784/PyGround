@@ -23,7 +23,7 @@
     const saved = {};
     const data = curriculum();
     const warmEditor = () => {
-        if (/^#(day|practice)\//.test(location.hash)) window.pygroundRunner.warm();
+        if (/^#(day|practice|theory|project)\//.test(location.hash)) window.pygroundRunner.warm();
     };
     window.addEventListener("hashchange", warmEditor);
     warmEditor();

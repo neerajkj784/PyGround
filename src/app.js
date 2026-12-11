@@ -117,7 +117,9 @@ async function execute(id,action){
     if(busy.has(id))return;
     busy.add(id);
     const code=document.querySelector("textarea").value;
-    outcomes.set(id,{message:"Running Python…"});showResults(id);
+    outcomes.set(id,{message:window.pygroundRunner && !window.pygroundRunner.isReady
+        ? "Preparing Python for this visit… Your code will run as soon as it is ready."
+        : "Running Python…"});showResults(id);
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=true);
     try{
         flush();
