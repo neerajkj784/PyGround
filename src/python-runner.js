@@ -2,11 +2,13 @@
 function createRunner(url, startupLimit, executionLimit) {
     let worker;
     let ready;
+    let isReady = false;
     let queue = Promise.resolve();
     function reset() {
         worker?.terminate();
         worker = undefined;
         ready = undefined;
+        isReady = false;
     }
     function start() {
         if (ready) return ready;
@@ -27,6 +29,7 @@ function createRunner(url, startupLimit, executionLimit) {
                 if (data.error) return fail(data.error);
                 if (data.ready) {
                     clearTimeout(timer);
+                    isReady = true;
                     resolve(instance);
                 }
             };
@@ -56,8 +59,11 @@ function createRunner(url, startupLimit, executionLimit) {
         queue = result.catch(() => {});
         return result;
     }
-    return {run, warm: () => start().catch(() => {})};
+    return {run, warm: () => start().catch(() => {}), get isReady() { return isReady; }};
 }
-window.pygroundRunner = createRunner("./src/workers/python-worker.js",45000,5000);
+window.pygroundRunner = createRunner("./src/workers/python-worker.js?v=startup-3",45000,5000);
 window.pygroundScienceRunner = createRunner("./src/workers/science-worker.js?v=audit-1",120000,20000);
+// Begin while the learner reads the landing page or chooses a topic. Science
+// packages remain on demand; ordinary Python does not need those downloads.
+window.pygroundRunner.warm();
 })();
