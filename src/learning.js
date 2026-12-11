@@ -92,6 +92,7 @@ function bindExperiment() {
         }
     };
     const traceButton = document.createElement('button');
+    window.pygroundAutocomplete?.attach(experimentEditor);
     traceButton.textContent = 'Step through code';
     button.after(traceButton);
     traceButton.onclick = async () => {
