@@ -93,6 +93,7 @@ function bindExperiment() {
     };
     const traceButton = document.createElement('button');
     window.pygroundAutocomplete?.attach(experimentEditor);
+    window.pygroundEditor?.attach(experimentEditor);
     traceButton.textContent = 'Step through code';
     button.after(traceButton);
     traceButton.onclick = async () => {
@@ -176,3 +177,4 @@ function projectView(index) {
         const link = document.createElement('a');link.href=url;link.download='movie-assistant.py';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
 }
+
