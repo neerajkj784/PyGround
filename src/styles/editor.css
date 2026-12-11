@@ -1,0 +1,10 @@
+.pythonEditor{position:relative;display:flex;flex:1;min-width:0;min-height:0;background:#fff;overflow:hidden}
+.pythonEditor textarea,.pythonEditor .pythonHighlight{font:14px/1.55 Consolas,monospace;letter-spacing:normal;tab-size:4;white-space:pre;overflow-wrap:normal;word-break:normal;text-align:left;padding:0;border:0;margin:0;border-radius:0}
+.pythonEditor textarea{position:relative;z-index:1;display:block;width:100%;background:transparent;color:transparent;caret-color:#253451;-webkit-text-fill-color:transparent;overflow:auto}
+.pythonEditor textarea::selection{background:rgba(93,122,203,.25)}
+.pythonEditor .pythonHighlight{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#253451;background:transparent}
+.experiment .pythonEditor textarea,.experiment .pythonEditor .pythonHighlight{padding:12px}
+.py-keyword{color:#7c3ca6}.py-string{color:#176c42}.py-number{color:#a04c00}.py-comment{color:#62736d}.py-builtin{color:#075d9d}.py-definition{color:#975216}.py-operator{color:#634aa0}
+@media(max-width:820px){.pythonEditor textarea,.pythonEditor .pythonHighlight{font-size:16px}}
+@media(forced-colors:active){.pythonEditor textarea{color:CanvasText;-webkit-text-fill-color:CanvasText}.pythonHighlight{visibility:hidden}}
+
