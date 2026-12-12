@@ -30,16 +30,26 @@ const path = require('node:path');
         for (let topic = 1; topic <= 22; topic++) {
             await page.setViewportSize({width:topic%2 ? 375 : 1024,height:850});
             await page.locator('a[href="#video/'+topic+'"]').click();
-            const player = page.locator('iframe');
-            const src = await player.getAttribute('src');
-            assert.match(src,/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/);
-            const id = src.split('/').pop();
-            ids.add(id);
-            assert.equal(await page.getByRole('link',{name:/Watch on YouTube/}).getAttribute('href'),'https://www.youtube.com/watch?v='+id);
-            assert.ok(await player.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+            const steps = page.getByRole('navigation',{name:'Video levels'}).getByRole('link');
+            await steps.first().waitFor();
+            assert.equal(await steps.count(),4);
+            for (const [i,level] of ['beginner','intermediate','advanced','expert'].entries()) {
+                assert.equal(await steps.nth(i).getAttribute('href'),'#video/'+topic+'/'+level);
+                if (i) await steps.nth(i).click();
+                await page.locator('a[aria-current="step"][href="#video/'+topic+'/'+level+'"]').waitFor();
+                const player = page.locator('iframe');
+                assert.equal(await player.count(),1);
+                const src = await player.getAttribute('src');
+                assert.match(src,/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/);
+                const id = src.split('/').pop();
+                ids.add(id);
+                assert.equal(await page.getByRole('link',{name:/Watch on YouTube/}).getAttribute('href'),'https://www.youtube.com/watch?v='+id);
+                assert.ok(await player.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+                assert.equal(await page.getByRole('link',{name:/^Next ·/}).count(), i===3 ? 0 : 1);
+            }
             await page.getByRole('link',{name:'← Topic index',exact:true}).click();
         }
-        assert.equal(ids.size,22);
+        assert.equal(ids.size,88);
         await page.setViewportSize({width:1280,height:720});
         await page.goto(base+'#practice/321');
         await page.waitForURL(base+'#day/2');

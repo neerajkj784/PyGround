@@ -241,37 +241,159 @@ function studyNavigation(topic, active){
 
 // YouTube video ID, lesson title and a question to guide the learner.
 const tutorials = {
-    1: ['khKv-8q7YmY', 'Integers, floats and arithmetic', 'How do /, // and % give you three different answers for 17 and 5?'],
-    2: ['-7xg8pGcP6w', 'Loops in Python', 'When would you choose a while loop over a for loop?'],
-    3: ['hy3sd9MOAcc', 'Regular expressions', 'How can you match a whole string instead of a substring?'],
-    4: ['W8KRzm-HUcc', 'Lists, tuples and sets', 'Which collection would you use to count unique visitors?'],
-    5: ['8lhxIOAfDss', 'Recursion in Python', 'What stops a recursive function from calling itself forever?'],
-    6: ['ZDa-Z5JzLYM', 'Classes and instances', 'How can two instances of the same class hold different values?'],
-    7: ['jTYiNjvnHZY', 'Iterators and iterables', 'What happens when next() reaches the end of an iterator?'],
-    8: ['KD-Yoel6EVQ', 'Reading and writing files', 'What does a with block do for an open file?'],
-    9: ['pd-0G0MigUA', 'Using SQLite from Python', 'How can you pass a value into a query with a placeholder?'],
-    10: ['tb8gHvYlCFs', 'HTTP requests and JSON responses', 'Where can you find the response status and the returned data?'],
-    11: ['LW7g1169v7w', 'Handling exceptions', 'Which exception should you catch when int() receives an invalid number?'],
-    12: ['MztLZWibctI', 'Libraries and command-line arguments', 'What does sys.argv contain when you run a script?'],
-    13: ['IEEhzQoKtQU', 'Concurrent work with Python threads', 'Why can threading help when several tasks spend time waiting?'],
-    14: ['pkYVOmU3MgA', 'Data structures and algorithms in Python', 'Why does binary search need its input to be sorted?'],
-    15: ['txMdrV1Ut64', 'Grouping and aggregating data with pandas', 'How would you calculate a separate mean for each group?'],
-    16: ['hd1W4CyPX58', 'The iris dataset in scikit-learn', 'Which columns describe the flower, and which value are you predicting?'],
-    17: ['aircAruvnKk', 'How a neural network recognizes digits', 'What do the input and output layers represent?'],
-    18: ['wjZofJX0v4M', 'Transformers and language models', 'How can surrounding words change the representation of a token?'],
-    19: ['sVcwVQRHIc8', 'Retrieval-augmented generation in Python', 'How do retrieved passages become context for a language model?'],
-    20: ['jcpZU2vyrf4', 'Building an AI agent in Python', 'How does the agent decide when to call a tool and when to finish?'],
-    21: ['eirjjyP2qcQ', 'Dates, time zones and timedeltas', 'How do you calculate the number of days between two dates?'],
-    22: ['3Xc3CA655Y4', 'Creating your first Matplotlib plots', 'How do axis labels and a legend help readers interpret two lines?']
+    1: [
+        ["7BxUaeROVXI","Operators and expressions","Which part of 2 + 3 * 4 runs first?"],
+        ["khKv-8q7YmY","Integers, floats and arithmetic","How do /, // and % give you three different answers for 17 and 5?"],
+        ["aU81Ba3AONw","Exact decimal arithmetic","Why construct Decimal from a string instead of a float?"],
+        ["bR8OT6dpGps","Inside IEEE 754 floating point","Why does the gap between representable numbers grow with magnitude?"]
+    ],
+    2: [
+        ["DZwmZ8Usvnk","Decisions with if and elif","What happens when two branches both match?"],
+        ["-7xg8pGcP6w","Loops in Python","When would you choose a while loop over a for loop?"],
+        ["3dt4OGnU5sM","Comprehensions and filtering","How would you square only the even numbers in a list?"],
+        ["VXIXhjovhNA","Inspecting Python bytecode","Compare a loop and a comprehension with dis. Which instructions build the result?"]
+    ],
+    3: [
+        ["k9TUPpGqYTo","Working with strings","How do you extract the last three characters?"],
+        ["hy3sd9MOAcc","Regular expressions","How can you match a whole string instead of a substring?"],
+        ["9Od9-DV9kd8","Normalizing Unicode text","How can two spellings of café look identical but compare unequal?"],
+        ["gITmP0IWff0","Regex engine backtracking","Why can nested repetition make a near match slow?"]
+    ],
+    4: [
+        ["W8KRzm-HUcc","Lists, tuples and sets","Which collection would you use to count unique visitors?"],
+        ["daefaLgNkw0","Dictionaries and key lookups","How does get handle a missing key?"],
+        ["IfQ90Gpvv1Y","Specialized collections","When would you use Counter instead of defaultdict?"],
+        ["p33CVV29OG8","Inside the Python dictionary","How can a dictionary preserve order and still support fast lookup?"]
+    ],
+    5: [
+        ["9Os0o3wzS_I","Defining and calling functions","How does returning a value differ from printing it?"],
+        ["QVdf0LgmICw","Scope and name resolution","Which binding changes when you use nonlocal?"],
+        ["8lhxIOAfDss","Recursion in Python","What stops a recursive function from calling itself forever?"],
+        ["CauzQNMwgJU","Closures and decorators","Why use wraps when returning a wrapper function?"]
+    ],
+    6: [
+        ["ZDa-Z5JzLYM","Classes and instances","How can two instances of the same class hold different values?"],
+        ["RSl87lqOXDE","Inheritance and subclasses","When should a subclass call super()?"],
+        ["3ohzBxoFHAY","Special methods and operators","What should __add__ do with an unsupported operand?"],
+        ["mMbVs17Vmo4","The descriptor protocol","How does Python bind a function to an instance?"]
+    ],
+    7: [
+        ["6iF8Xb7Z3wQ","Looping over a sequence","What changes when you break out of a loop?"],
+        ["jTYiNjvnHZY","Iterators and iterables","What happens when next() reaches the end of an iterator?"],
+        ["bD05uGo_sVI","Lazy generators","What state survives between two yield statements?"],
+        ["Qu3dThVy6KQ","Composing iterator pipelines","How would you group a sorted stream without storing every row?"]
+    ],
+    8: [
+        ["WFiAyQQlxm8","Working with paths","How do you join a directory and a file name portably?"],
+        ["KD-Yoel6EVQ","Reading and writing files","What does a with block do for an open file?"],
+        ["9N6a-VLBa2I","Serializing structured data","Which Python types change after a JSON round trip?"],
+        ["QIa-LMbF1eY","Columnar data with Apache Arrow","When can a columnar representation avoid copying data?"]
+    ],
+    9: [
+        ["vHYeChEf2lA","Querying a table","How do WHERE and LIMIT affect the rows returned?"],
+        ["pd-0G0MigUA","Using SQLite from Python","How can you pass a value into a query with a placeholder?"],
+        ["xkYpNfpmbGY","Joining relational tables","Which join keeps customers with no orders?"],
+        ["-qNSXK7s7_w","Database indexes and query plans","When might a sequential scan beat an index lookup?"]
+    ],
+    10: [
+        ["vPpWgK2LqDI","HTTP requests and responses","How does a client know a request succeeded?"],
+        ["tb8gHvYlCFs","HTTP requests and JSON responses","Where can you find the response status and the returned data?"],
+        ["ng2o98k983k","Extracting data with Beautiful Soup","How would you handle an optional element on a page?"],
+        ["e3aI8wHQcwk","Asynchronous HTTP pipelines","How would you limit the number of simultaneous requests?"]
+    ],
+    11: [
+        ["LW7g1169v7w","Handling exceptions","Which exception should you catch when int() receives an invalid number?"],
+        ["NpAeV5BCP_I","Debugging with breakpoints","Where would you pause to inspect an incorrect total?"],
+        ["6tNS--WetLI","Automated unit tests","How would you test that invalid input raises the right exception?"],
+        ["YwYIDpze52s","Property-based testing","What property should hold for every sorted list?"]
+    ],
+    12: [
+        ["CqvZ3vGoGs0","Importing modules","How does Python locate an imported module?"],
+        ["MztLZWibctI","Libraries and command-line arguments","What does sys.argv contain when you run a script?"],
+        ["znuocj_7PMc","Command-line tools with argparse","How do you reject an invalid argument before running the program?"],
+        ["JC5Dex47vxo","Building distributable packages","How would you check that a wheel works outside your project directory?"]
+    ],
+    13: [
+        ["IEEhzQoKtQU","Concurrent work with Python threads","Why can threading help when several tasks spend time waiting?"],
+        ["fKl2JW_qrso","Parallel work with processes","When does transferring data cost more than parallel execution saves?"],
+        ["t5Bo1Je9EmE","Coroutines and asyncio","What happens when a coroutine makes a blocking call?"],
+        ["8I9Rc2Zaos4","Building a concurrency scheduler","How can a scheduler resume tasks when their sockets become ready?"]
+    ],
+    14: [
+        ["GnZ9ppr_zaI","Binary search","Which half of the list can you discard after each comparison?"],
+        ["pkYVOmU3MgA","Data structures and algorithms in Python","Why does binary search need its input to be sorted?"],
+        ["tWVWeAqZ0WU","Graph traversal","Why does breadth-first search find shortest paths in unweighted graphs?"],
+        ["wFP5VHGHFdk","Dynamic programming for knapsack","Which two values define a subproblem, and how can you reuse its answer?"]
+    ],
+    15: [
+        ["-14BImgVENA","Mean, median and mode","Which measure changes least when one salary doubles?"],
+        ["txMdrV1Ut64","Grouping and aggregating data with pandas","How would you calculate a separate mean for each group?"],
+        ["TqOeMYtOc1w","Confidence intervals","What does 95% coverage mean across repeated samples?"],
+        ["guTdrfycW2Q","Bayesian inference","How does the likelihood update a prior distribution?"]
+    ],
+    16: [
+        ["Gv9_4yMHFhI","Learning from examples","What should a model be able to do with unseen examples?"],
+        ["hd1W4CyPX58","The iris dataset in scikit-learn","Which columns describe the flower, and which value are you predicting?"],
+        ["6dbrR-WymjI","Cross-validation and model selection","Why keep a test set separate from the validation folds?"],
+        ["OtD8wVaFm6E","Gradient boosting with XGBoost","How does the next tree correct the predictions so far?"]
+    ],
+    17: [
+        ["aircAruvnKk","How a neural network recognizes digits","What do the input and output layers represent?"],
+        ["IHZwWFHWa-w","Gradient descent","How does the learning rate affect the size of a step?"],
+        ["tIeHLnjs5U8","The calculus of backpropagation","How does the chain rule connect a weight to the loss?"],
+        ["VMj-3S1tku0","Building an automatic differentiation engine","How do you accumulate gradients when a value feeds two branches?"]
+    ],
+    18: [
+        ["fLvJ8VdHLA0","Natural language processing","Why can the same word require different interpretations?"],
+        ["wjZofJX0v4M","Transformers and language models","How can surrounding words change the representation of a token?"],
+        ["eMlx5fFNoYc","Attention step by step","How do queries and keys determine which values matter?"],
+        ["kCc8FmEb1nY","Building GPT from scratch","How does a causal mask prevent the model from seeing future tokens?"]
+    ],
+    19: [
+        ["T-D1OfcDW1M","Why retrieval helps","When should an answer rely on retrieved documents?"],
+        ["sVcwVQRHIc8","Retrieval-augmented generation in Python","How do retrieved passages become context for a language model?"],
+        ["d6ieC2pHikk","Hybrid search and reranking","When might an exact keyword beat a semantic match?"],
+        ["YsasATORlEU","Evaluating a retrieval pipeline","How would you distinguish bad retrieval from an unsupported answer?"]
+    ],
+    20: [
+        ["F8NKVhkZZWI","How AI agents work","What makes a tool useful to an agent?"],
+        ["jcpZU2vyrf4","Building an AI agent in Python","How does the agent decide when to call a tool and when to finish?"],
+        ["3HvIfZzyEzk","Agent workflows with LangGraph","Which state needs to survive between tool calls?"],
+        ["uhJJgc-0iTQ","Designing reliable agent systems","When is a fixed workflow preferable to an autonomous loop?"]
+    ],
+    21: [
+        ["4Kunfm1w8Cc","Parsing and formatting dates","How do strptime and strftime reverse each other?"],
+        ["eirjjyP2qcQ","Dates, time zones and timedeltas","How do you calculate the number of days between two dates?"],
+        ["nrn1pFcO_uw","Ambiguous times with zoneinfo","How can fold distinguish two identical local clock readings?"],
+        ["rYzgroaK8_Q","Time zone rules and edge cases","When does adding one calendar day differ from adding 24 elapsed hours?"]
+    ],
+    22: [
+        ["3Xc3CA655Y4","Creating your first Matplotlib plots","How do axis labels and a legend help readers interpret two lines?"],
+        ["nKxLfUrkLE8","Bar charts from CSV data","How would you order bars to make comparisons easier?"],
+        ["XFZRVnP-MTU","Multiple plots and shared axes","When should two charts share the same scale?"],
+        ["nT16-yQrnFk","Animating plots with Matplotlib","Which artists can you update without redrawing the whole figure?"]
+    ]
 };
 
-function videoView(topic){
-    const [id, title, prompt] = tutorials[topic];
+const videoLevels = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
+
+function videoView(topic, requestedLevel){
+    const lessons = tutorials[topic];
+    const level = Math.max(0, videoLevels.findIndex(name => name.toLowerCase() === requestedLevel));
+    const [id, title, prompt] = lessons[level];
     const track = topicGroups.get(topic)[0].track;
+    const link = i => '#video/' + topic + '/' + videoLevels[i].toLowerCase();
+    const steps = lessons.map((lesson,i) => `
+        <a href="${link(i)}" ${level===i?'aria-current="step"':''}
+           style="padding:12px;border-radius:12px;background:${level===i?'#493782':'#f0edff'};color:${level===i?'white':'#372965'};text-decoration:none;overflow-wrap:anywhere">
+            <strong>${i+1}. ${videoLevels[i]}</strong>
+            <span style="display:block;margin-top:5px;font-size:.9rem">${esc(lesson[1])}</span>
+        </a>`).join('');
     app.innerHTML = toolbar() + `<section class="library box reader"><div class="body">
         <a href="#topics" class="muted">← Topic index</a>
         <h1>${esc(track)}</h1>${studyNavigation(topic, 'video')}
         <article style="max-width:850px;margin:1.5rem auto">
+            <nav aria-label="Video levels" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px">${steps}</nav>
             <h2>${esc(title)}</h2>
             <p>${esc(prompt)}</p>
             <iframe title="${esc(title)}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px"
@@ -279,6 +401,7 @@ function videoView(topic){
                 allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
             <nav class="studyLinks" aria-label="Lesson actions">
                 <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+                ${level+1 < lessons.length ? '<a href="'+link(level+1)+'">Next · '+videoLevels[level+1]+' →</a>' : ''}
                 <a href="#topic/${topic}">Try practice questions →</a>
             </nav>
         </article></div></section>`;
@@ -399,7 +522,7 @@ function route(){
     if(view==="reviews"){reviewsView();return}
     if(view==="project"){projectView(Number(id)||0);return}
     if(view==="topics"){topicIndex();return}
-    if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id));return}
+    if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id),level);return}
     if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);addTheoryExperiment(Number(id),level);return}
     if(view==="topic" && topicGroups.has(Number(id))){pathView(Number(id));return}
     if(view==="path"){pathView();return}
