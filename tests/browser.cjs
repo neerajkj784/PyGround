@@ -23,6 +23,24 @@ const path = require('node:path');
         console.log('Python background startup: ' + (Date.now()-startupBegan) + ' ms');
         await page.goto(base+'#topics');
         await page.getByText('22 topics · 3,758 practice questions',{exact:true}).waitFor();
+        const videos = page.getByRole('link',{name:'Video tutorial',exact:true});
+        assert.equal(await videos.count(),22);
+        const ids = new Set();
+        await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({body:'',contentType:'text/html'}));
+        for (let topic = 1; topic <= 22; topic++) {
+            await page.setViewportSize({width:topic%2 ? 375 : 1024,height:850});
+            await page.locator('a[href="#video/'+topic+'"]').click();
+            const player = page.locator('iframe');
+            const src = await player.getAttribute('src');
+            assert.match(src,/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/);
+            const id = src.split('/').pop();
+            ids.add(id);
+            assert.equal(await page.getByRole('link',{name:/Watch on YouTube/}).getAttribute('href'),'https://www.youtube.com/watch?v='+id);
+            assert.ok(await player.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+            await page.getByRole('link',{name:'← Topic index',exact:true}).click();
+        }
+        assert.equal(ids.size,22);
+        await page.setViewportSize({width:1280,height:720});
         await page.goto(base+'#practice/321');
         await page.waitForURL(base+'#day/2');
         await page.getByRole('heading',{name:'2. A named greeting'}).waitFor();
