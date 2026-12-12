@@ -1,6 +1,6 @@
 # PyGround
 
-A browser-based Python practice studio with a 100-day learning path, 22 topic guides, and 2,200 topic exercises. Each visitor runs Python in a web worker and saves their progress in their own browser.
+A browser-based Python practice studio with a 100-day learning path, 22 topic guides, and 4,400 topic exercises. Each visitor runs Python in a web worker and saves their progress in their own browser.
 
 ## Repository layout
 
