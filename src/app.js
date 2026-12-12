@@ -191,7 +191,7 @@ function landing(){
       ${activityPanel()}<div class="dayProgress"><progress aria-label="Completed days" value="${solved}" max="100"></progress><span>${solved} of 100 days complete</span></div></div>
       <div class="notebookField"><div class="lessonSheet"><div class="binding" aria-hidden="true"></div><div class="sheetMeta">DAY 01 <span>PYTHON</span></div><h2>Hello, Python</h2>
       <code><b>print</b>(<i>"Hello, Python!"</i>)</code><div class="sheetOutput"><small>Output</small><samp>Hello, Python!</samp></div></div></div></section>
-      <section class="fieldGuides"><div class="guideHeading"><div><h2>Explore the topic guides</h2><p>Study the theory, then try 100 graded questions in each topic.</p></div><a href="#topics">All ${topicGroups.size} topics</a></div>
+      <section class="fieldGuides"><div class="guideHeading"><div><h2>Explore the topic guides</h2><p>Study the theory, then try 200 graded questions in each topic.</p></div><a href="#topics">All ${topicGroups.size} topics</a></div>
       <div class="guideShelf">${guides.map(([id,name,desc,mark])=>`<a class="guideTile" href="#theory/${id}"><span class="guideMark" aria-hidden="true">${mark}</span><h3>${name}</h3><p>${desc}</p></a>`).join("")}</div></section></div>`;
     window.scrollTo(0,0);
 }
@@ -361,6 +361,3 @@ initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.
         topicGroups.get(d.topic).push(d);
     }
     route();window.addEventListener("hashchange",route)}).catch(()=>{app.innerHTML='Could not load the studio. Check your connection and reload, or <a href="./account.html">open your account</a>.'});
-
-
-
