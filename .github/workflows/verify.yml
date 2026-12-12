@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: python tests/curriculum.py
       - run: python tests/editorial.py
+      - run: python tests/course.py
       - run: node --test tests/runner.cjs
       - run: node --test tests/autocomplete.cjs tests/editor.cjs
       - run: node --check src/learning.js && node --check src/app.js && node --check src/python-runner.js
@@ -43,9 +44,9 @@ jobs:
           mkdir _site
           cp index.html account.html reset-password.html .nojekyll _site/
           cp -r src curriculum licenses _site/
+          node tools/build.cjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - uses: actions/deploy-pages@v4
         id: deployment
-
