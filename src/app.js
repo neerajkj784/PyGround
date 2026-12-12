@@ -9,7 +9,28 @@ const busy = new Set();
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num = id => String(id).padStart(2,"0");
 const dayLink = id => (id>100 ? "#practice/" : "#day/") + id;
-const complete = id => Boolean(progress[id]?.completed);
+const canonicalIds = new Map();
+const equivalentIds = new Map();
+let practiceBank;
+const canonicalId = id => canonicalIds.get(Number(id)) ?? Number(id);
+function savedCode(id) {
+    for (const key of equivalentIds.get(canonicalId(id)) || [id]) {
+        if (progress[key]?.code !== undefined) return progress[key].code;
+    }
+}
+const complete = id => (equivalentIds.get(canonicalId(id)) || [id]).some(key => progress[key]?.completed);
+function indexBank(questions) {
+    const first = new Map();
+    for (const q of questions) {
+        const key = JSON.stringify([q.args, q.task.trim(), q.solution.trim()]);
+        if (!first.has(key)) first.set(key, q);
+        const id = first.get(key).id;
+        canonicalIds.set(q.id, id);
+        if (!equivalentIds.has(id)) equivalentIds.set(id, []);
+        equivalentIds.get(id).push(q.id);
+    }
+    return [...first.values()];
+}
 
 const practiceDates = new Set();
 let activityCollection, activityStore;
@@ -23,7 +44,7 @@ function streakLength(today) {
     return count;
 }
 function activityMarkup() {
-    const xp = days.filter(d => complete(d.id)).length * 10;
+    const xp = practiceBank.filter(d => complete(d.id)).length * 10;
     const streak = streakLength(dayNumber());
     return '<span class="pill" title="Earn 10 XP the first time you solve an exercise.">' + xp.toLocaleString() + ' XP</span> '
         + '<span class="pill" title="Submit a passing solution each day. Reviews count toward your streak.">' + streak + '-day streak</span>';
@@ -154,14 +175,15 @@ function progressLabel(question){
     return bank.filter(item=>complete(item.id)).length+" / "+bank.length+" solved";
 }
 function continuation(id){
-    const question=days[id-1], next=days[id];
+    const question=days[id-1], bank=bankFor(question), next=bank[bank.indexOf(question)+1];
     if(!next || next.topic!==question.topic) return "";
     const label=question.topic?"Next question":"Continue to day "+next.id;
     return '<a class="button" href="'+dayLink(next.id)+'">'+label+' →</a>';
 }
 function toolbar(question){
     const navigation = question ? [-1,1].map(offset=>{
-        const target=days[question.id-1+offset];
+        const bank=bankFor(question);
+        const target=bank[bank.indexOf(question)+offset];
         if(!target || target.topic!==question.topic) return "";
         return '<a class="button" href="'+dayLink(target.id)+'" aria-label="'+(offset<0?"Previous":"Next")+' problem">'+(offset<0?"‹":"›")+'</a>';
     }).join("") : "";
@@ -174,7 +196,7 @@ function landing(){
     const solved = path.filter(d=>complete(d.id)).length;
     let recent = lastProblem;
     try { recent ??= Number(localStorage.getItem(recentKey())); } catch {}
-    const draft = days.find(d=>progress[d.id]?.code && !complete(d.id));
+    const draft = practiceBank.find(d=>savedCode(d) && !complete(d.id));
     const next = (days[recent-1] && !complete(recent) && days[recent-1]) || draft || path.find(d=>!complete(d.id));
     const nextLabel = !next ? "Review the 100-day path" : next.topic ? "Resume topic practice" :
         (recent || draft || solved ? "Continue with day " : "Start day ")+next.id;
@@ -191,12 +213,12 @@ function landing(){
       ${activityPanel()}<div class="dayProgress"><progress aria-label="Completed days" value="${solved}" max="100"></progress><span>${solved} of 100 days complete</span></div></div>
       <div class="notebookField"><div class="lessonSheet"><div class="binding" aria-hidden="true"></div><div class="sheetMeta">DAY 01 <span>PYTHON</span></div><h2>Hello, Python</h2>
       <code><b>print</b>(<i>"Hello, Python!"</i>)</code><div class="sheetOutput"><small>Output</small><samp>Hello, Python!</samp></div></div></div></section>
-      <section class="fieldGuides"><div class="guideHeading"><div><h2>Explore the topic guides</h2><p>Study the theory, then try 200 graded questions in each topic.</p></div><a href="#topics">All ${topicGroups.size} topics</a></div>
+      <section class="fieldGuides"><div class="guideHeading"><div><h2>Explore the topic guides</h2><p>Study the theory, then practice questions at three difficulty levels.</p></div><a href="#topics">All ${topicGroups.size} topics</a></div>
       <div class="guideShelf">${guides.map(([id,name,desc,mark])=>`<a class="guideTile" href="#theory/${id}"><span class="guideMark" aria-hidden="true">${mark}</span><h3>${name}</h3><p>${desc}</p></a>`).join("")}</div></section></div>`;
     window.scrollTo(0,0);
 }
 function topicIndex(){
-    app.innerHTML=toolbar()+'<section class="library box"><div class="body"><h1>Python topic index</h1><p class="muted">'+topicGroups.size+' topics · '+(days.length-100).toLocaleString()+' practice questions</p><div class="filters"><input id="search" type="search" placeholder="Find a topic or skill, e.g. recursion" aria-label="Search topics and skills"></div><div id="topicCards" class="topicCards"></div></div></section>';
+    app.innerHTML=toolbar()+'<section class="library box"><div class="body"><h1>Python topic index</h1><p class="muted">'+topicGroups.size+' topics · '+(practiceBank.length-100).toLocaleString()+' practice questions</p><div class="filters"><input id="search" type="search" placeholder="Find a topic or skill, e.g. recursion" aria-label="Search topics and skills"></div><div id="topicCards" class="topicCards"></div></div></section>';
     function filter(){
         const term=$("#search").value.trim().toLowerCase();
         const cards=[];
@@ -217,9 +239,9 @@ function theoryView(topic, requestedLevel){
     const bank=topicGroups.get(topic), guide=theory[topic];
     const prose=text=>esc(text).replace(/\^([^\^]+)\^/g,"<code>$1</code>");
     const sections=guide.sections.map((part,i)=>'<section id="chapter-'+i+'"><h2>'+esc(part.heading)+'</h2>'+part.paras.map(p=>'<p>'+prose(p)+'</p>').join("")+'</section>').join("");
-    const conceptQuestions=bank.filter(q=>!q.title.includes(" · "));
+    const conceptQuestions=days.filter(q=>q.topic===topic).filter(q=>!q.title.includes(" · "));
     const codeSample=q=>'<pre><code>'+esc(codeFor(q))+'</code></pre><pre class="exampleRun">'+esc(q.sample.call+'\n→ '+q.sample.expected_text)+'</pre>';
-    const practice=q=>'<a class="theoryLink" href="'+dayLink(q.id)+'">Practice '+esc(q.title)+' →</a>';
+    const practice=q=>'<a class="theoryLink" href="'+dayLink(canonicalId(q.id))+'">Practice '+esc(q.title)+' →</a>';
     const examples=guide.examples.map(([name,walkthrough])=>{
         const q=conceptQuestions.find(item=>item.title===name);
         return '<section class="worked"><h3>'+esc(name)+'</h3><p>'+prose(walkthrough)+'</p>'+codeSample(q)+practice(q)+'</section>';
@@ -295,7 +317,7 @@ function lesson(d){
     $("#args").oninput=capture;$("#expected").oninput=capture;
     function consoleTab(id){select(["case","result"],id);$("#test").hidden=id!=="case";$(".results").hidden=id!=="result"}
     $("#case").onclick=()=>consoleTab("case");$("#result").onclick=()=>consoleTab("result");
-    const editor=$("textarea");editor.value=progress[d.id]?.code??starter(d);
+    const editor=$("textarea");editor.value=savedCode(d.id)??starter(d);
     function gutter(){$(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");$(".gutter").scrollTop=editor.scrollTop}
     gutter();editor.onscroll=()=>{$(".gutter").scrollTop=editor.scrollTop};
     editor.oninput=()=>{gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
@@ -331,6 +353,10 @@ function route(){
     if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);addTheoryExperiment(Number(id),level);return}
     if(view==="topic" && topicGroups.has(Number(id))){pathView(Number(id));return}
     if(view==="path"){pathView();return}
+    if ((view==="day" || view==="practice") && canonicalId(id)!==Number(id) && days[Number(id)-1]) {
+        location.replace(dayLink(canonicalId(id)));
+        return;
+    }
     if((view==="day" || view==="practice") && Number.isInteger(Number(id)) && days[Number(id)-1])lesson(days[Number(id)-1]);
     else location.replace(dayLink((days.slice(0,100).find(d=>!complete(d.id))||days[99]).id));
 }
@@ -343,8 +369,8 @@ window.addEventListener("fieldwork-sync",()=>{
     const [view,key]=location.hash.slice(1).split("/");
     if(["day","practice"].includes(view)){
         const editor=document.querySelector("textarea"), id=Number(key);
-        if(editor && document.activeElement!==editor && !pending.has(id) && progress[id]?.code!==undefined){
-            editor.value=progress[id].code;
+        if(editor && document.activeElement!==editor && !pending.has(id) && savedCode(id)!==undefined){
+            editor.value=savedCode(id);
             window.pygroundEditor?.refresh(editor);
             document.querySelector(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");
         }
@@ -353,9 +379,10 @@ window.addEventListener("fieldwork-sync",()=>{
 });
 const initialData = window.offlineStudio ? Promise.resolve(window.offlineStudio.data) : fetch("/api/studio").then(r=>r.json());
 initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.theory;
+    practiceBank=indexBank(days);
     await startActivity();
     startReviews().catch(() => { reviewSyncStatus = "Review sync unavailable"; });
-    for(const d of days){
+    for(const d of practiceBank){
         if(!d.topic) continue;
         if(!topicGroups.has(d.topic)) topicGroups.set(d.topic,[]);
         topicGroups.get(d.topic).push(d);
