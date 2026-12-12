@@ -42,6 +42,19 @@ const path = require('node:path');
         assert.equal(await page.getByRole('button',{name:'Download project.py',exact:true}).count(),10);
         await page.goto(base+'#backup');
         await page.getByRole('button',{name:'Download backup'}).waitFor();
+        const file = await Promise.all([
+            page.waitForEvent('download'),
+            page.getByRole('button',{name:'Download backup'}).click()
+        ]).then(([download])=>download.path());
+        const backup=JSON.parse(fs.readFileSync(file,'utf8'));
+        assert.ok(backup.entries['pyground-lab-guest-1-debug'].includes('Day'));
+        backup.entries['pyground-v1-day-10']=JSON.stringify({completed:false,code:'# restored locally'});
+        page.once('dialog',dialog=>dialog.accept());
+        const reload=page.waitForEvent('load');
+        await page.locator('#restoreGuest').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+        await reload;
+        await page.goto(base+'#day/10');
+        assert.equal(await page.getByRole('textbox',{name:'Python code editor'}).inputValue(),'# restored locally');
         await page.goto(base+'#topics');
         await page.getByText('22 topics · 3,758 practice questions',{exact:true}).waitFor();
         const videos = page.getByRole('link',{name:'Video tutorial',exact:true});
@@ -160,7 +173,7 @@ const path = require('node:path');
         assert.equal(await page.locator('#experimentOutput mark').count(),2);
         for (const width of [320,768,1024]) {
             await page.setViewportSize({width,height:900});
-            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0']) {
+            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
                 await page.goto(base+route);
                 await page.getByRole('heading').first().waitFor();
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route);

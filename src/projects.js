@@ -55,6 +55,7 @@ function backupPlan(data,existing){
 function backupView(){
     if(window.offlineStudio.account){location.hash='#home';return}
     app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Guest backup</h1><p>Save drafts, completions, reviews, practice dates and lab work to a private file. Your code may contain personal information. Import files you created yourself. Existing drafts win conflicts, and earned completions are kept.</p><button id="exportGuest">Download backup</button><h2>Restore on this device</h2><input type="file" id="restoreGuest" accept=".json"><p role="status" id="backupStatus"></p></div></section>';
+    $('#restoreGuest').style.maxWidth='100%';
     $('#exportGuest').onclick=async()=>{await flush();downloadFile('PyGround-guest.json',JSON.stringify(guestSnapshot()),'application/json')};
     $('#restoreGuest').onchange=async e=>{
         const file=e.target.files[0], status=$('#backupStatus');
