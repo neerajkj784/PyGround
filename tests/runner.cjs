@@ -37,6 +37,7 @@ test('cloud save failures propagate but pending writes do not block execution', 
         location:{hash:''},localStorage:{getItem(){return null;}},
         fieldworkAccount:{openProgress:async()=>account},
         fetch:async url=>({ok:true,json:async()=>url.endsWith('lessons.json')?[{id:1,cases:[{args:[],expected:''}]}]:[]})};
+    vm.runInNewContext(fs.readFileSync('src/extra-questions.js','utf8'),context);
     vm.runInNewContext(fs.readFileSync('src/browser.js','utf8'),context);
     const studio=context.window.offlineStudio;
     await studio.data;
