@@ -21,6 +21,11 @@ const path = require('node:path');
         await page.goto(base + '#home');
         await page.waitForFunction(() => window.pygroundRunner?.isReady === true);
         console.log('Python background startup: ' + (Date.now()-startupBegan) + ' ms');
+        await page.goto(base+'#topics');
+        await page.getByText('22 topics · 3,758 practice questions',{exact:true}).waitFor();
+        await page.goto(base+'#practice/321');
+        await page.waitForURL(base+'#day/2');
+        await page.getByRole('heading',{name:'2. A named greeting'}).waitFor();
         await page.goto(base + '#day/1');
         const codeEditor=page.getByRole('textbox',{name:'Python code editor',exact:true});
         assert.equal(await page.getByRole('button',{name:'Indent',exact:true}).count(),0);
@@ -132,4 +137,3 @@ const path = require('node:path');
         console.log('Passed execution, Shift+Enter, drafts, responsive layouts and sign-in form checks');
     } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
-
