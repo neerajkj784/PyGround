@@ -8,13 +8,13 @@
     }
     async function curriculum() {
         const [daily, topics, theory] = await Promise.all(["lessons.json", "topics.json", "theory.json"].map(load));
-        lessons = daily.concat(topics);
+        lessons = daily.concat(topics, window.expandTopicQuestions(topics));
         account = await fieldworkAccount.openProgress(initial);
         for (const lesson of lessons) {
             const value = !account && localStorage.getItem(prefix + lesson.id);
             if (value) initial[lesson.id] = JSON.parse(value);
-            lesson.sample = lesson.cases[0];
-            lesson.caseCount = lesson.cases.length;
+            lesson.sample ??= lesson.cases[0];
+            lesson.caseCount ??= lesson.cases.length;
         }
         Object.assign(saved, JSON.parse(JSON.stringify(initial)));
         return {days: lessons, progress: initial, theory};
