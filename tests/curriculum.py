@@ -41,6 +41,15 @@ for index, question in enumerate(chain(questions, expanded_questions()), 1):
         '\n'.join('    ' + line for line in question['solution'].split('\n')))
     results = json.loads(scope['check']({'day': question['id'], 'code': code, 'cases': cases}))
     assert all(row['passed'] for row in results), (question['id'], results)
+    if question['title'].endswith(' · Branching revision history'):
+        sample = question['sample']
+        revisions, queries = sample['args']
+        assert [parent for parent, _ in revisions] == [0, 1, 1], question['id']
+        assert queries == [3, 0, 2, 3], question['id']
+        assert [len(history) for history in sample['expected']] == [2, 0, 2, 2], question['id']
+        assert cases[0]['args'][1] == [] and cases[0]['expected'] == [], question['id']
+        sample_results = json.loads(scope['check']({'day': question['id'], 'code': code, 'cases': [sample]}))
+        assert all(row['passed'] for row in sample_results), (question['id'], sample_results)
     total += len(cases)
 for topic in counts:
     assert {q['difficulty'] for q in questions if q.get('topic') == topic} == {'Easy','Medium','Hard'}

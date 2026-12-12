@@ -52,14 +52,14 @@
             task: 'Version zero is an empty history. Each [parent, call] creates the next numbered version by copying that earlier version and appending the call result. Return the history for each queried version, in query order. A branch must never change its parent or siblings.',
             hint: 'Store each version as a parent pointer plus one result. Walk backward from a query and reverse the collected results.',
             body: 'versions = [(None, None)]\nfor parent, call in revisions:\n    versions.append((parent, compute(*call)))\nanswer = []\nfor version in queries:\n    path = []\n    while version:\n        version, value = versions[version]\n        path.append(value)\n    answer.append(path[::-1])\nreturn answer',
-            example(rows, i) {
+            example(rows, i, visible = false) {
                 const histories = [[]], revisions = [];
                 rows.forEach((row, n) => {
-                    const parent = i%3 === 0 ? n : (i+n*3) % (n+1);
+                    const parent = visible ? Math.min(n, 1) : (i%3 === 0 ? n : (i+n*3) % (n+1));
                     revisions.push([parent, row.args]);
                     histories.push([...histories[parent], row.expected]);
                 });
-                const queries = i%9 === 0 ? [] : [rows.length, 0, Math.floor(rows.length/2), rows.length];
+                const queries = visible ? [3, 0, 2, 3] : (i%9 === 0 ? [] : [rows.length, 0, Math.floor(rows.length/2), rows.length]);
                 return [[revisions, queries], queries.map(n => histories[n])];
             }
         }
@@ -71,6 +71,13 @@
         if (typeof value === 'object') return '{' + Object.entries(value).map(([k,v]) => literal(k)+': '+literal(v)).join(', ') + '}';
         return JSON.stringify(value);
     }
+    function formatExample(test) {
+        return {
+            ...test,
+            call: 'solve(' + test.args.map(literal).join(', ') + ')',
+            expected_text: literal(test.expected)
+        };
+    }
     function expand(topics) {
         const result = [];
         const topicIds = [...new Set(topics.map(q => q.topic))];
@@ -80,15 +87,14 @@
             let number = 100;
             for (const activity of activities) {
                 for (const base of originals) {
-                    function test(i) {
+                    function test(i, visible = false) {
                         const length = i === 1 ? 0 : i === 0 ? 3 : 1 + i % 7;
                         const rows = Array.from({length}, (_, n) => base.cases[(i+n*7)%base.cases.length]);
-                        const [args, expected] = activity.example(rows,i);
+                        const [args, expected] = activity.example(rows, i, visible);
                         return {args,expected};
                     }
-                    const sample = test(0);
-                    sample.call = 'solve(' + sample.args.map(literal).join(', ') + ')';
-                    sample.expected_text = literal(sample.expected);
+                    // Keep the teaching example separate from the unchanged grading cases.
+                    const sample = formatExample(test(0, true));
                     result.push({
                         id:++id, topic, number:++number, track:base.track,
                         title:base.title+' · '+activity.title, args:activity.args,
@@ -96,7 +102,7 @@
                         task:'For each call, use this rule: '+base.task+' Each call contains the arguments ('+base.args+') in that order. '+activity.task,
                         lesson:activity.hint, sample, caseCount:50,
                         solution:'def compute('+base.args+'):\n'+base.solution.split('\n').map(line=>'    '+line).join('\n')+'\n\n'+activity.body,
-                        get cases() {return Array.from({length:50}, (_, i) => i === 0 ? sample : test(i));}
+                        get cases() {return Array.from({length:50}, (_, i) => i === 0 ? formatExample(test(i)) : test(i));}
                     });
                 }
             }
