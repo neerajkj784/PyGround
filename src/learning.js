@@ -34,7 +34,15 @@ async function startReviews() {
     }, () => { reviewSyncStatus = 'Review sync failed. Your device copy is available.'; if(location.hash === '#reviews') reviewsView(); });
 }
 function readReviews() {
-    try { return JSON.parse(localStorage.getItem(reviewKey()) || '{}'); } catch { return {}; }
+    try {
+        const stored = JSON.parse(localStorage.getItem(reviewKey()) || '{}');
+        const reviews = {};
+        for (const [id, record] of Object.entries(stored)) {
+            const key = canonicalId(id);
+            if (!reviews[key] || Number(id) === key || (!stored[key] && record.due < reviews[key].due)) reviews[key] = record;
+        }
+        return reviews;
+    } catch { return {}; }
 }
 async function scheduleReview(id, passed) {
     const records = readReviews();
@@ -177,4 +185,3 @@ function projectView(index) {
         const link = document.createElement('a');link.href=url;link.download='movie-assistant.py';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
 }
-
