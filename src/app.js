@@ -262,7 +262,7 @@ const tutorials = {
     19: ['sVcwVQRHIc8', 'Retrieval-augmented generation in Python', 'How do retrieved passages become context for a language model?'],
     20: ['jcpZU2vyrf4', 'Building an AI agent in Python', 'How does the agent decide when to call a tool and when to finish?'],
     21: ['eirjjyP2qcQ', 'Dates, time zones and timedeltas', 'How do you calculate the number of days between two dates?'],
-    22: ['0No92UJPOhA', 'Creating your first Matplotlib plots', 'How do axis labels and a legend help readers interpret two lines?']
+    22: ['3Xc3CA655Y4', 'Creating your first Matplotlib plots', 'How do axis labels and a legend help readers interpret two lines?']
 };
 
 function videoView(topic){
