@@ -65,6 +65,23 @@ const path = require('node:path');
         await page.getByText('Run · 1 / 1 passed',{exact:true}).waitFor();
         await page.reload();
         assert.match(await page.getByRole('textbox',{name:'Python code editor',exact:true}).inputValue(),/Hello, Python/);
+        await page.goto(base+'#practice/2381');
+        await page.getByRole('heading',{name:/Branching revision history/}).waitFor();
+        const sampleCall = page.getByRole('textbox',{name:'Function call',exact:true});
+        assert.equal(await sampleCall.inputValue(),'solve([[0, [17, 5]], [1, [-3, -2]], [1, [-6, -6]]], [3, 0, 2, 3])');
+        assert.notEqual(await page.getByRole('textbox',{name:'Expected output',exact:true}).inputValue(),'[]');
+        await codeEditor.fill('def solve(revisions, queries):\n    return []');
+        await codeEditor.press('Shift+Enter');
+        await page.getByText('Run · 0 / 1 passed',{exact:true}).waitFor();
+        await codeEditor.fill([
+            'def solve(revisions, queries):',
+            '    histories = [[]]',
+            '    for parent, (n, divisor) in revisions:',
+            '        histories.append(histories[parent] + [list(divmod(n, divisor))])',
+            '    return [histories[version] for version in queries]',
+        ].join('\n'));
+        await codeEditor.press('Shift+Enter');
+        await page.getByText('Run · 1 / 1 passed',{exact:true}).waitFor();
         await page.goto(base+'#project/0');
         const experimentEditor=page.getByRole('textbox',{name:'Experiment code',exact:true});
         await experimentEditor.fill('for item in []:');
