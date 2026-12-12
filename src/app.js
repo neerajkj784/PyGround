@@ -226,14 +226,63 @@ function topicIndex(){
             if(!bank.some(q=>(q.track+" "+q.title).toLowerCase().includes(term)))continue;
             const counts=levels.map(level=>'<span class="'+level.toLowerCase()+'">'+bank.filter(q=>q.difficulty===level).length+' '+level+'</span>').join(' · ');
             const solved=bank.filter(q=>complete(q.id)).length;
-            cards.push('<article class="topicCard"><h2><a href="#topic/'+id+'">'+esc(bank[0].track)+'</a></h2><div>'+counts+'</div><progress max="'+bank.length+'" value="'+solved+'"></progress><small>'+solved+' / '+bank.length+' solved</small><nav class="studyLinks"><a href="#theory/'+id+'">Read theory</a><a href="#topic/'+id+'">Practice questions →</a></nav></article>');
+            cards.push('<article class="topicCard"><h2><a href="#topic/'+id+'">'+esc(bank[0].track)+'</a></h2><div>'+counts+'</div><progress max="'+bank.length+'" value="'+solved+'"></progress><small>'+solved+' / '+bank.length+' solved</small><nav class="studyLinks"><a href="#theory/'+id+'">Theory</a><a href="#video/'+id+'">Video tutorial</a><a href="#topic/'+id+'">Practice questions →</a></nav></article>');
         }
         $("#topicCards").innerHTML=cards.join("") || "No matching topics.";
     }
     $("#search").oninput=filter;filter();
 }
-function studyNavigation(topic,reading){
-    return '<nav class="studyLinks chapterTabs" aria-label="Topic sections"><a href="#theory/'+topic+'" '+(reading?'aria-current="page"':'')+'>Theory</a><a href="#topic/'+topic+'" '+(reading?'':'aria-current="page"')+'>Practice questions</a></nav>';
+function studyNavigation(topic, active){
+    const tabs = [['theory','Theory'], ['video','Video tutorial'], ['topic','Practice questions']];
+    const links = tabs.map(([route, label]) =>
+        '<a href="#'+route+'/'+topic+'"'+(route === active ? ' aria-current="page"' : '')+'>'+label+'</a>');
+    return '<nav class="studyLinks chapterTabs" aria-label="Topic sections">'+links.join('')+'</nav>';
+}
+
+// YouTube video ID, lesson title and a question to guide the learner.
+const tutorials = {
+    1: ['khKv-8q7YmY', 'Integers, floats and arithmetic', 'How do /, // and % give you three different answers for 17 and 5?'],
+    2: ['-7xg8pGcP6w', 'Loops in Python', 'When would you choose a while loop over a for loop?'],
+    3: ['hy3sd9MOAcc', 'Regular expressions', 'How can you match a whole string instead of a substring?'],
+    4: ['W8KRzm-HUcc', 'Lists, tuples and sets', 'Which collection would you use to count unique visitors?'],
+    5: ['8lhxIOAfDss', 'Recursion in Python', 'What stops a recursive function from calling itself forever?'],
+    6: ['ZDa-Z5JzLYM', 'Classes and instances', 'How can two instances of the same class hold different values?'],
+    7: ['jTYiNjvnHZY', 'Iterators and iterables', 'What happens when next() reaches the end of an iterator?'],
+    8: ['KD-Yoel6EVQ', 'Reading and writing files', 'What does a with block do for an open file?'],
+    9: ['pd-0G0MigUA', 'Using SQLite from Python', 'How can you pass a value into a query with a placeholder?'],
+    10: ['tb8gHvYlCFs', 'HTTP requests and JSON responses', 'Where can you find the response status and the returned data?'],
+    11: ['LW7g1169v7w', 'Handling exceptions', 'Which exception should you catch when int() receives an invalid number?'],
+    12: ['MztLZWibctI', 'Libraries and command-line arguments', 'What does sys.argv contain when you run a script?'],
+    13: ['IEEhzQoKtQU', 'Concurrent work with Python threads', 'Why can threading help when several tasks spend time waiting?'],
+    14: ['pkYVOmU3MgA', 'Data structures and algorithms in Python', 'Why does binary search need its input to be sorted?'],
+    15: ['txMdrV1Ut64', 'Grouping and aggregating data with pandas', 'How would you calculate a separate mean for each group?'],
+    16: ['hd1W4CyPX58', 'The iris dataset in scikit-learn', 'Which columns describe the flower, and which value are you predicting?'],
+    17: ['aircAruvnKk', 'How a neural network recognizes digits', 'What do the input and output layers represent?'],
+    18: ['wjZofJX0v4M', 'Transformers and language models', 'How can surrounding words change the representation of a token?'],
+    19: ['sVcwVQRHIc8', 'Retrieval-augmented generation in Python', 'How do retrieved passages become context for a language model?'],
+    20: ['jcpZU2vyrf4', 'Building an AI agent in Python', 'How does the agent decide when to call a tool and when to finish?'],
+    21: ['eirjjyP2qcQ', 'Dates, time zones and timedeltas', 'How do you calculate the number of days between two dates?'],
+    22: ['0No92UJPOhA', 'Creating your first Matplotlib plots', 'How do axis labels and a legend help readers interpret two lines?']
+};
+
+function videoView(topic){
+    const [id, title, prompt] = tutorials[topic];
+    const track = topicGroups.get(topic)[0].track;
+    app.innerHTML = toolbar() + `<section class="library box reader"><div class="body">
+        <a href="#topics" class="muted">← Topic index</a>
+        <h1>${esc(track)}</h1>${studyNavigation(topic, 'video')}
+        <article style="max-width:850px;margin:1.5rem auto">
+            <h2>${esc(title)}</h2>
+            <p>${esc(prompt)}</p>
+            <iframe title="${esc(title)}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px"
+                src="https://www.youtube-nocookie.com/embed/${id}" referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <nav class="studyLinks" aria-label="Lesson actions">
+                <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+                <a href="#topic/${topic}">Try practice questions →</a>
+            </nav>
+        </article></div></section>`;
+    window.scrollTo(0,0);
 }
 function theoryView(topic, requestedLevel){
     const bank=topicGroups.get(topic), guide=theory[topic];
@@ -271,14 +320,14 @@ function theoryView(topic, requestedLevel){
         body=reference;
     }
     const next=level<3?'<a href="'+link(level+1)+'">Continue to '+names[level+1]+' →</a>':'<a href="#topic/'+topic+'">Open practice questions →</a>';
-    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><a href="#topics" class="muted">← Topic index</a><h1>'+esc(bank[0].track)+'</h1>'+studyNavigation(topic,true)+'<div class="readerLayout"><nav class="contents studyLevels" aria-label="Theory levels"><strong>Learning path</strong>'+menu+'</nav><article class="chapter"><span class="levelLabel">'+names[level]+'</span><h2>'+esc(titles[level])+'</h2>'+body+'<nav class="studyLinks levelFooter">'+next+'</nav></article></div></div></section>';
+    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><a href="#topics" class="muted">← Topic index</a><h1>'+esc(bank[0].track)+'</h1>'+studyNavigation(topic,'theory')+'<div class="readerLayout"><nav class="contents studyLevels" aria-label="Theory levels"><strong>Learning path</strong>'+menu+'</nav><article class="chapter"><span class="levelLabel">'+names[level]+'</span><h2>'+esc(titles[level])+'</h2>'+body+'<nav class="studyLinks levelFooter">'+next+'</nav></article></div></div></section>';
     window.scrollTo(0,0);
 }
 function pathView(topic){
     const bank = topic ? topicGroups.get(topic) : days.slice(0,100);
     const title = topic ? bank[0].track : "100 Days of Python";
     app.innerHTML=toolbar()+'<section class="library box"><div class="body">'+(topic?'<a href="#topics" class="muted">← Topic index</a>':'')+'<h1>'+esc(title)+'</h1><div class="muted">'+progressLabel(bank[0])+'</div><div class="filters"><input id="search" type="search" placeholder="Search questions" aria-label="Search questions"><select id="level" aria-label="Filter by difficulty"><option value="">All difficulties</option>'+levels.map(level=>'<option>'+level+'</option>').join("")+'</select><select id="status" aria-label="Filter by status"><option>All statuses</option><option>Unsolved</option><option>Solved</option></select></div><div id="rows"></div></div></section>';
-    if(topic) $(".library h1").insertAdjacentHTML("afterend",studyNavigation(topic,false));
+    if(topic) $(".library h1").insertAdjacentHTML("afterend",studyNavigation(topic,'topic'));
     function filter(){
         const term=$("#search").value.trim().toLowerCase(),level=$("#level").value,status=$("#status").value;
         const visible=bank.filter(d=>((d.number||d.id)+" "+d.title+" "+d.track).toLowerCase().includes(term) && (!level || difficulty(d.id)===level) && (status==="All statuses" || complete(d.id)===(status==="Solved")));
@@ -350,6 +399,7 @@ function route(){
     if(view==="reviews"){reviewsView();return}
     if(view==="project"){projectView(Number(id)||0);return}
     if(view==="topics"){topicIndex();return}
+    if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id));return}
     if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);addTheoryExperiment(Number(id),level);return}
     if(view==="topic" && topicGroups.has(Number(id))){pathView(Number(id));return}
     if(view==="path"){pathView();return}
