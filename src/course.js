@@ -144,7 +144,9 @@ function lessonReading(d) {
         section.paras.map(s=>'<p>'+prose(s)+'</p>').join('')+'</details>'+
         '<h3>Worked example</h3><p>'+esc(lab.goal)+'</p><pre>n = 3\nprint('+esc(lab.expr)+')\n# Output: '+esc(lab.example)+'</pre>'+
         '<p>Replace 3 with 7. Before running it, decide which part of the expression changes and which values stay fixed. Check your prediction in the lab. If the output surprises you, print one intermediate value at a time to find the first difference.</p>'+
-        '<div class="studyLinks"><a href="#lab/'+d.id+'">Open daily lab →</a><a href="#theory/'+lab.topic+'">Theory</a><a href="#video/'+lab.topic+'">Video lessons</a></div>';
+        '<div class="studyLinks"><a href="#lab/'+d.id+'">Open daily lab →</a><a href="#theory/'+lab.topic+'">Theory</a><a href="#video/'+lab.topic+'">Video lessons</a></div>'+
+        (extras[d.id]?'<p class="prior"><a href="#lab/'+d.id+'/extra">'+esc(extras[d.id][0])+' →</a></p>':'')+
+        (d.id%10===0?'<p class="prior"><a href="#projects/'+d.id+'">Build on your computer · '+esc(localProjects[d.id/10-1][1])+' →</a></p>':'');
 }
 function lessonInfo(d,tab,brief){
     const sample=d.sample, code=codeFor(d);
@@ -155,7 +157,7 @@ function lessonInfo(d,tab,brief){
     }
     if(tab==='hint'){
         const outline = d.topic ? d.lesson : workshopDay(d.id).note;
-        const partial=code.split('\n').map((line,i)=>i===0&&d.id!==1?line:line.replace(/(return|print)\b.*$/, '$1 …')).join('\n');
+        const partial=d.id===1?'print("…")':code.split('\n').map((line,i)=>i===0?line:line.replace(/(return|print)\b.*$/, '$1 …')).join('\n');
         const hints=[esc(d.topic?theory[d.topic].intro:d.lesson),
             esc(outline)+'<pre>'+esc(sample.call+' → '+sample.expected_text)+'</pre>',
             '<pre>'+esc(partial)+'</pre><p>Complete the missing expression. Check the type of the expected result before submitting.</p>'];
@@ -208,6 +210,9 @@ function labView(id,mode){
         '<p>'+ (mode==='extra'?'Expected result · '+esc(extra[2]):'Standard input is one integer n from 1 to 50. Example for 3 → <code>'+esc(lab.example)+'</code>. Read the digit text with input() and use int() to convert it to a number.')+'</p><label>Python program<textarea rows="9" spellcheck="false" maxlength="16000" id="labCode"></textarea></label>')+
         '<button id="labRun">'+(prediction?'Check prediction':mode==='extra'?'Run and compare':'Check 50 inputs')+'</button> <button id="labReset">Reset example</button><pre role="status" id="labStatus">Your lab draft stays on this device.</pre></section><div class="studyLinks"><a href="'+(next?'#lab/'+id+'/'+next:'#day/'+id)+'">'+(next?'Next · '+modes[next]:'Return to challenge')+' →</a><a href="#projects">Local projects</a></div></div></section>';
     const editor=$('#labCode'),result=$('#labStatus'),button=$('#labRun');
+    if(!prediction && mode!=='extra'){
+        result.insertAdjacentHTML('afterend','<details><summary>Need help?</summary><p>'+esc(lab.note)+'</p><details><summary>Show one possible program</summary><pre>'+esc(start+'print('+lab.expr+')')+'</pre></details></details>');
+    }
     editor.value=localStorage.getItem(key)??source[mode]??'';
     editor.oninput=()=>{try{localStorage.setItem(key,editor.value)}catch{result.textContent='Could not save this lab draft.'}};
     $('#labReset').onclick=()=>{if(confirm('Replace this lab draft with the starter?')){editor.value=source[mode]??'';editor.oninput();result.textContent='Starter restored.'}};

@@ -30,6 +30,23 @@ for(const topic of new Set(base.map(q=>q.topic))){
 const catalog=JSON.stringify({list,topics});
 const manifest='catalog-'+hash(catalog)+'.json';
 write('curriculum/'+manifest,catalog);
+// Exercise the same lazy loader that runs in the published site.
+async function verifyBanks(){
+    const ctx={window:{document:{querySelector:()=>({content:manifest})},addEventListener(){},
+        expandTopicQuestions:require('../src/extra-questions.js'),pygroundRunner:{warm(){}}},
+        fieldworkAccount:{openProgress:async()=>null},localStorage:{getItem:()=>null},location:{hash:''},
+        fetch:async file=>({ok:true,json:async()=>JSON.parse(read(file))})};
+    require('node:vm').runInNewContext(read('src/browser.js').toString(),ctx);
+    const api=ctx.window.offlineStudio, {days}=await api.data;
+    for(const topic of Object.keys(topics))await api.openTopic(Number(topic));
+    const active=days.filter(q=>q.canonical===q.id);
+    if(active.length!==3758||new Set(active.map(q=>q.title)).size!==active.length)throw Error('Check duplicate titles');
+    for(const [i,q] of days.entries()){
+        const source=all[i];
+        if(q.id!==i+1||q.solution!==source.solution||q.task!==source.task||!q.sample||q.lesson.startsWith('Try the smallest'))throw Error('Mismatch at '+q.id);
+    }
+}
+verifyBanks().catch(error=>{console.error(error);process.exitCode=1});
 let html=read('index.html').toString().replace('<head>','<head><meta name="catalog" content="'+manifest+'">');
 let runner=read('src/python-runner.js').toString().replace(/(src\/workers\/[\w-]+\.js)\?v=[\w-]+/g,(_,file)=>file+'?v='+hash(read(file)));
 write('src/python-runner.js',runner);

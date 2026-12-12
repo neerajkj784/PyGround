@@ -518,7 +518,11 @@ async function route(){
     if(view==="topics"){topicIndex();return}
     if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id),level);return}
     if(view==="lab" && /^[1-9]\d?$|^100$/.test(id)){labView(Number(id),level);return}
-    if(view==="projects"){projectsView();return}
+    if(view==="projects"){
+        projectsView();
+        if(/^(?:[1-9]0|100)$/.test(id))app.querySelectorAll('[data-starter]')[Number(id)/10-1]?.closest('article')?.scrollIntoView();
+        return;
+    }
     if(view==="backup"){backupView();return}
     const topicToLoad = view==='theory' && topicGroups.has(Number(id)) ? Number(id) :
         (view==='practice'||view==='day') && canonicalId(id)===Number(id) ? days[Number(id)-1]?.topic : null;
