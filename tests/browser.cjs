@@ -31,6 +31,7 @@ const path = require('node:path');
             await page.setViewportSize({width:topic%2 ? 375 : 1024,height:850});
             await page.locator('a[href="#video/'+topic+'"]').click();
             const steps = page.getByRole('navigation',{name:'Video levels'}).getByRole('link');
+            await steps.first().waitFor();
             assert.equal(await steps.count(),4);
             for (const [i,level] of ['beginner','intermediate','advanced','expert'].entries()) {
                 assert.equal(await steps.nth(i).getAttribute('href'),'#video/'+topic+'/'+level);
