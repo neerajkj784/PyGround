@@ -8,7 +8,7 @@ function guestSnapshot(){
     const entries={};
     for(let i=0;i<localStorage.length;i++){
         const key=localStorage.key(i);
-        if(!/^(?:pyground-practical-v1-guest-(?:day|topic)\d+|pyground-practice-date-\d+|pyground-reviews-guest|pyground-lab-guest-\d+-(?:predict|debug|program|blank|extra)|pyground-experiment-guest-#(?:theory|project)\/[\w/-]+|pyground-last-problem)$/.test(key))continue;
+        if(!/^(?:pyground-dataset-guest-(?:digits|wine|iris|search)|pyground-practical-v1-guest-(?:day|topic)\d+|pyground-practice-date-\d+|pyground-reviews-guest|pyground-lab-guest-\d+-(?:predict|debug|program|blank|extra)|pyground-experiment-guest-#(?:theory|project)\/[\w/-]+|pyground-last-problem)$/.test(key))continue;
         entries[key]=localStorage.getItem(key);
     }
     for(const q of days){
@@ -33,6 +33,8 @@ function backupPlan(data,existing){
                 if(row.completed&&!old.completed)writes.push([key,JSON.stringify({...old,completed:true})]);
                 continue;
             }
+        }else if(/^pyground-dataset-guest-(digits|wine|iris|search)$/.test(key)){
+            if(value.length>24000)throw Error('Invalid data project draft.');
         }else if(key.startsWith('pyground-practical-v1-guest-')){
             const id=key.slice('pyground-practical-v1-guest-'.length), row=JSON.parse(value);
             if(!examFor(id)||!row||typeof row.code!=='string'||row.code.length>24000||typeof (row.passed??false)!=='boolean')throw Error('Invalid assessment backup.');
@@ -327,7 +329,7 @@ function projectTest(p){
     return 'from project import '+p[4].split('(')[0].slice(4)+(p[0]===100?', summarize':'')+'\n\ndef test_project():\n    '+p[5].split('\n').join('\n    ')+'\n';
 }
 function projectsView(){
-    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Build on your computer</h1><p>Use a separate folder for each project. Download both files into that folder. Open a terminal there, install the listed packages once, and edit project.py. The test file is an automatic checker. You only need to edit project.py. Run the tests until they pass, then run the full program.</p>'+
+    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Build on your computer</h1><p><a href="#labs/model">Build a local AI tutor with retrieval and tool calling →</a></p><p>Use a separate folder for each project. Download both files into that folder. Open a terminal there, install the listed packages once, and edit project.py. The test file is an automatic checker. You only need to edit project.py. Run the tests until they pass, then run the full program.</p>'+
     localProjects.concat(portfolio).map(([day,name,task,pkg],i)=>(i===10?'<h2>Portfolio projects</h2>':'')+'<article class="worked"><a href="#day/'+day+'">Day '+day+'</a><h2>'+esc(name)+'</h2><p>'+esc(projectNotes[day]||'Use the included example to test your work on your computer.')+'</p>'+(day===10?'':'<p>Replace raise NotImplementedError with your function body. This placeholder stops unfinished code. The __name__ check runs the demo only when you start the file directly.</p>')+'<p>'+esc(task)+'</p><pre>python -m pip install pytest '+pkg+'\npython -m pytest -q\npython project.py</pre><div class="studyLinks"><button data-starter="'+i+'">Download project.py</button><button data-tests="'+i+'">Download test_project.py</button></div></article>').join('')+'</div></section>';
     app.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>downloadFile('project.py',localProjects.concat(portfolio)[b.dataset.starter][4]));
     app.querySelectorAll('[data-tests]').forEach(b=>b.onclick=()=>downloadFile('test_project.py',projectTest(localProjects.concat(portfolio)[b.dataset.tests])));

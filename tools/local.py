@@ -1,5 +1,7 @@
 """Start a guest practice server on this computer. Optional offline science pack."""
 import argparse
+import os
+import sys
 import hashlib
 import http.server
 import json
@@ -69,7 +71,10 @@ def main():
         if args.science:
             science(site / "src/workers")
         if shutil.which("node"):
-            subprocess.run(["node", "tools/build.cjs", directory], cwd=ROOT, check=True)
+            subprocess.run(["node", "tools/build.cjs", directory], cwd=ROOT, check=True, env={**os.environ,"PYGROUND_PYTHON":sys.executable})
+        else:
+            from applied import materialize
+            materialize(site / "curriculum")
         if args.prepare_only:
             return
 

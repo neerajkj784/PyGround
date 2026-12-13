@@ -34,7 +34,9 @@ for(const topic of new Set(base.map(q=>q.topic))){
     write('curriculum/'+name,json);
     topics[topic]=name;
 }
-const catalog=JSON.stringify({list,topics});
+require('node:child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tools/applied.py',path.join(dir,'curriculum')],{stdio:'inherit'});
+const applied=JSON.parse(read('curriculum/applied.json'));
+const catalog=JSON.stringify({list,topics,applied});
 const manifest='catalog-'+hash(catalog)+'.json';
 write('curriculum/'+manifest,catalog);
 // Exercise the same lazy loader that runs in the published site.
@@ -46,9 +48,16 @@ async function verifyBanks(){
     require('node:vm').runInNewContext(read('src/browser.js').toString(),ctx);
     const api=ctx.window.offlineStudio, {days}=await api.data;
     for(const topic of Object.keys(topics))await api.openTopic(Number(topic));
-    const active=days.filter(q=>q.canonical===q.id);
+    const active=days.slice(0,4500).filter(q=>q.canonical===q.id);
     if(active.length!==3758||new Set(active.map(q=>q.title)).size!==active.length)throw Error('Check duplicate titles');
-    for(const [i,q] of days.entries()){
+    if(days.length!==8640)throw Error('Missing applied topics');
+    const main=active.filter(q=>!q.title.includes(' · ')).concat(days.slice(4500));
+    if(main.length!==4400||new Set(main.map(q=>q.title)).size!==4400)throw Error('Check current questions');
+    for(let id=1;id<=22;id++){
+        const group=main.filter(q=>q.topic===id);
+        if(group.length!==200||group.some(q=>!q.sample||!q.solution))throw Error('Incomplete topic '+id);
+    }
+    for(const [i,q] of days.slice(0,4500).entries()){
         const source=all[i];
         if(q.id!==i+1||q.solution!==source.solution||q.task!==source.task||!q.sample||q.lesson.startsWith('Try the smallest'))throw Error('Mismatch at '+q.id);
     }

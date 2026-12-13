@@ -13,7 +13,7 @@ function feedback(error){
         "auth/too-many-requests":"Too many attempts. Try again later.",
         "auth/network-request-failed":"Could not reach the account service. Check your connection."
     };
-    el("notice").textContent=messages[error.code] || error.message;
+    el("notice").textContent=messages[error.code] || (error.message||"Please try again.").replace(/python-fieldwork/gi,"PyGround");
 }
 function showUser(user){
     form.hidden=true;

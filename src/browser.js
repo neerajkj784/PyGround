@@ -304,11 +304,32 @@ function loadCases(day,size=20000){
             }
         }
     }
+    function pythonValue(value){
+        if(Array.isArray(value))return '['+value.map(pythonValue).join(', ')+']';
+        return value===null?'None':JSON.stringify(value);
+    }
+    const opening=new Map();
     async function openTopic(topic){
+        if(!opening.has(topic))opening.set(topic,(async()=>{
+            const entries=lessons.filter(q=>q.topic===topic&&q.id>4500);
+            const [pack]=await Promise.all([entries.length?load(entries[0].file):null,openLegacy(topic)]);
+            if(!pack)return;
+            if(pack.questions.length!==entries.length||pack.inputs.length!==50)throw Error('Missing questions');
+            entries.forEach((target,i)=>{
+                const {outputs,example,...row}=pack.questions[i];
+                if(row.id!==target.id||row.title!==target.title||outputs.length!==50)throw Error('Mismatched exercise');
+                const cases=outputs.map((expected,k)=>({args:[pack.inputs[k]],expected}));
+                const sample={...cases[example],call:'solve('+pythonValue(pack.inputs[example])+')',expected_text:pythonValue(outputs[example])};
+                Object.assign(target,row,{cases,sample,caseCount:cases.length});
+            });
+        })().catch(err=>{opening.delete(topic);throw err}));
+        return opening.get(topic);
+    }
+    async function openLegacy(topic){
         if(!files || !files[topic])return;
         if(!loading.has(topic))loading.set(topic,load(files[topic]).then(rows=>{
             const group=rows.concat(window.expandTopicQuestions(rows));
-            const targets=lessons.filter(q=>q.topic===topic).sort((a,b)=>a.number-b.number);
+            const targets=lessons.filter(q=>q.topic===topic&&q.id<=4500).sort((a,b)=>a.number-b.number);
             if(group.length!==targets.length||group.some((q,i)=>q.title!==targets[i].title||q.number!==targets[i].number))throw Error('Inconsistent topic data');
             group.forEach((q,i)=>{
                 const target=targets[i];
@@ -323,11 +344,19 @@ function loadCases(day,size=20000){
         const [daily, bank, theory] = await Promise.all(["lessons.json", manifest || "topics.json", "theory.json"].map(load));
         files=bank.topics;
         lessons = files ? daily.concat(bank.list) : daily.concat(bank, window.expandTopicQuestions(bank));
+        if(lessons.length===4500){
+            const more=bank.applied||await load('applied.json');
+            const tracks=new Map(lessons.map(q=>[q.topic,q.track]));
+            for(const q of more){
+                if(q.id!==lessons.length+1)throw Error('Unexpected question order');
+                lessons.push({...q,canonical:q.id,track:tracks.get(q.topic)});
+            }
+        }
         account = await pygroundAccount.openProgress(initial);
         for (const lesson of lessons) {
             const value = !account && (localStorage.getItem(prefix + lesson.id) ?? localStorage.getItem("python-fieldwork-v1-day-" + lesson.id));
             if (value) initial[lesson.id] = JSON.parse(value);
-            if (!files || !lesson.topic) prepare(lesson);
+            if (lesson.id<=4500 && (!files || !lesson.topic)) prepare(lesson);
             if(largeSuites[lesson.id])lesson.caseCount+=loadCases(lesson.id,4).length;
         }
         Object.assign(saved, JSON.parse(JSON.stringify(initial)));

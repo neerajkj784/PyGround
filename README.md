@@ -1,6 +1,6 @@
 # PyGround
 
-A browser-based Python practice studio with a 100-day learning path, 22 topic guides, and 3,758 topic exercises. Each visitor runs Python in a web worker and saves their progress in their own browser.
+A browser-based Python practice studio with a 100-day learning path, 22 topic guides, and 4,400 current topic exercises. Each visitor runs Python in a web worker and saves their progress in their own browser.
 
 ## Repository layout
 
@@ -17,7 +17,7 @@ A browser-based Python practice studio with a 100-day learning path, 22 topic gu
 
 ## Hosting
 
-GitHub Actions verifies the curriculum, builds a catalog with on-demand topic files and publishes the static site. The source contains 4,400 topic entries. Equivalent entries share progress and redirect to their original exercise, leaving 3,758 active questions. Cases and reference answers are public for self-study.
+GitHub Actions verifies the curriculum, builds a catalog with on-demand topic files and publishes the static site. The main bank contains 200 entries per topic. It keeps 260 original exercises and combines domain rules with distinct analysis goals for 4,140 new ones. The compiler rejects identical titles, prompts, reference implementations and output sequences among new problems. Each has 50 fixtures. The original practice links, XP and drafts remain available. Reference solutions and expected outputs come from the same specifications, so passing the regression suite does not constitute an independent editorial audit. Cases and reference answers are public for self-study.
 
 ## Study locally
 
@@ -31,6 +31,14 @@ Each day links to a lab for predicting, debugging, completing and writing progra
 
 Open Assessments for 14 weekly reviews, the Day 100 final and a separate applied challenge for each of the 22 topics. A review requires three correct responses and a passing practical. Course mastery combines 100 daily problems with all 15 assessments. The four science assessments use pandas, NumPy and scikit-learn. The Iris and wine examples use datasets bundled with scikit-learn. The 15 downloadable projects include five additional portfolio projects.
 
-Assessment attempts and completion records are local to each browser and profile. Guest backups include assessment work. Account sync covers regular exercises, not assessment history. These exercises use public reference programs for formative self-assessment. They are unsuitable for proctored testing.
+Assessment code and passes sync for signed-in learners using existing owner-scoped progress records. Guest backups include assessment work and dataset project drafts. Local project code stays on the device. These exercises use public reference programs for formative self-assessment. They are unsuitable for proctored testing.
 
 Thirteen daily problems have additional scale checks generated on submission. Reported time includes worker startup and data transfer. It is a local diagnostic, not a cross-device ranking or a proof of asymptotic complexity.
+
+## Math and AI labs
+
+Open Math & AI labs for 23 interactive calculations, three real scikit-learn datasets, a documentation search project and a downloadable Python assistant. The assistant has search, model chat, retrieval-grounded answers and a bounded tool router. It connects to a local Ollama instance. No hosted model key is needed. Use the model instructions in the lab and verify answers against the displayed evidence.
+
+Build using Python 3.10 or newer and Node 22 or newer. The launcher automatically compiles the applied bank and loads one topic at a time. Raw hosting of the source directory without a build is unsupported. Run the tests from the repository root. The browser test compiles and checks the generated bank as well as the original exercises.
+
+Problem IDs 1–4500 retain existing meaning. Applied IDs occupy 4501–8640. Assessment IDs use 9000 plus day or 9200 plus topic. Keep these ranges separate when adding content. The Firebase project identifier and compatibility reads for prior browser storage are retained deliberately.

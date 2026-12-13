@@ -375,6 +375,8 @@ function lessonReading(d) {
         section.paras.map(s=>'<p>'+prose(s)+'</p>').join('')+'</details>'+
         '<h3>Worked example</h3><p>'+esc(lab.goal)+'</p><pre>n = '+(d.id<=2?"'3'":"3")+'\nprint('+esc(lab.expr)+')\n# Output: '+esc(lab.example)+'</pre>'+
         '<p>Replace 3 with 7. Before running it, decide which part of the expression changes and which values stay fixed. Check your prediction in the lab. If the output surprises you, print one intermediate value at a time to find the first difference.</p>'+
+        (mathLabs.some(row=>row[0]===d.id)?'<p><a class="button" href="#labs/'+d.id+'">Explore the interactive math lab →</a></p>':'')+
+        (d.id>=41?'<p><a href="#labs/'+(d.id<51?'wine':d.id<61?'iris':d.id<71?'digits':d.id<86?'search':'model')+'">Try the applied project →</a></p>':'')+
         '<div class="studyLinks"><a href="#lab/'+d.id+'">Open daily lab →</a><a href="#theory/'+lab.topic+'">Theory</a><a href="#video/'+lab.topic+'">Video lessons</a></div>'+
         (extras[d.id]?'<p class="prior"><a href="#lab/'+d.id+'/extra">'+esc(extras[d.id][0])+' →</a></p>':'')+
         ((d.id%7===0||d.id===100)?'<p>'+examLink(examFor('day'+d.id))+'</p>':'')+
