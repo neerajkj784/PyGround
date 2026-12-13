@@ -8,6 +8,7 @@ const path = require('node:path');
     const generated=fs.mkdtempSync(path.join(require('os').tmpdir(),'pyground-test-'));
     require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tools/applied.py',generated]);
     require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tests/applied.py',generated]);
+    require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tests/review.py',generated],{stdio:'inherit'});
     require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['src/pyground_ai.py','--self-test']);
     const server = http.createServer((request, response) => {
         const urlPath=new URL(request.url,'http://localhost').pathname;
@@ -42,6 +43,8 @@ const path = require('node:path');
         assert.equal(await page.locator('#rows .problem').count(),200);
         await page.goto(base+'#practice/4501');
         await page.getByRole('heading',{name:/12\. /}).first().waitFor();
+        await page.getByRole('heading',{name:'Worked example'}).waitFor();
+        assert.match(await page.locator('#brief').innerText(),/scores in input order/);
         await page.getByRole('button',{name:'Solution',exact:true}).click();
         await page.getByRole('button',{name:'Reveal full solution'}).click();
         await page.getByRole('textbox',{name:'Python code editor',exact:true}).fill(await page.locator('#brief pre').innerText());

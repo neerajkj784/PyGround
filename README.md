@@ -17,7 +17,21 @@ A browser-based Python practice studio with a 100-day learning path, 22 topic gu
 
 ## Hosting
 
-GitHub Actions verifies the curriculum, builds a catalog with on-demand topic files and publishes the static site. The main bank contains 200 entries per topic. It keeps 260 original exercises and combines domain rules with distinct analysis goals for 4,140 new ones. The compiler rejects identical titles, prompts, reference implementations and output sequences among new problems. Each has 50 fixtures. The original practice links, XP and drafts remain available. Reference solutions and expected outputs come from the same specifications, so passing the regression suite does not constitute an independent editorial audit. Cases and reference answers are public for self-study.
+GitHub Actions verifies the curriculum, builds a catalog with on-demand topic files and publishes the static site. The main bank contains 200 entries per topic. It keeps 260 original exercises and combines domain rules with distinct analysis goals for 4,140 new ones. The compiler rejects identical titles, prompts, reference implementations and output sequences among new problems. Each has 50 fixtures. The original practice links, XP and drafts remain available. Each published ID is pinned to a calculation and a report in `tools/exercise-map.txt`. The second implementation in `tests/review.py` checks all 207,000 expected outputs and the displayed example calculations independently of the generator. Cases and reference answers are public for self-study.
+
+## Reproduce the applied exercise review
+
+Use Python 3.12 or later and Node.js 22 or later from the repository root.
+
+```sh
+python tools/applied.py work/review
+python tests/review.py work/review
+python tests/applied.py work/review
+```
+
+The review writes one row per question to `work/review/review.csv`. It checks each combination of a row calculation and a report against separately implemented calculations. The reference test also executes the programs displayed in the editor. Exercises intentionally share skills. The labels estimate difficulty within each topic.
+
+This revision corrects the top tier for charges of 30. Bias update now uses a third of the residual to distinguish it from Smoothed forecast. Raw argument bytes counts UTF-8 bytes. Earlier drafts and credits stay with their original IDs. Check the updated rules before submitting earlier answers again.
 
 ## Study locally
 
@@ -25,7 +39,7 @@ Run `python tools/local.py` from the repository root. The launcher opens a loopb
 
 For offline science labs, run `python tools/local.py --science` once online and use the same command offline. It checks cached packages against the bundled Pyodide checksums. Use guest mode for offline study. Accounts and embedded videos require internet. To keep a guest copy, use Backup on the homepage before clearing browser storage. Lab drafts are local and separate from synced exercise submissions.
 
-Each day links to a lab for predicting, debugging, completing and writing programs. Check the optional library and model labs on days 41, 42, 45, 48, 55, 59, 64, 79, 86, 90, 93 and 100. Local projects includes starter files and pytest exercises for each ten-day track. Use a separate folder and virtual environment for each project.
+Each day links to a lab for predicting, debugging, completing and writing programs. Check the optional library and model labs on days 41, 42, 45, 48, 55, 59, 64, 79, 86, 90, 93 and 100. Local projects include starter files and pytest exercises for each ten-day track. Use a separate folder and virtual environment for each project.
 
 ## Course mastery
 

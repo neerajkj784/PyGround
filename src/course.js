@@ -413,6 +413,15 @@ function lessonInfo(d,tab,brief){
         btn.onclick=()=>{btn.insertAdjacentHTML('beforebegin','<h3>Hint '+(i+1)+(i===1?' · Outline':' · Near solution')+'</h3>'+hints[i++]);if(i===3)btn.remove();else btn.textContent='Show near solution'};
         return;
     }
+    const source=days[d.id-1];
+    if(d.topic && source.trace){
+        const [input,rule,output]=d.task.split('\n');
+        brief.innerHTML='<h3>Input</h3><p>'+esc(input)+'</p><h3>How to score each row</h3><p>'+esc(rule)+
+            '</p><h3>What to print</h3><p>'+esc(output)+'</p><h3>Worked example</h3><pre>'+esc(sample.call)+
+            '</pre><p>'+esc(source.trace)+'</p><p>Expected output</p><pre>'+esc(sample.expected_text)+
+            '</pre><p>'+examLink(examFor('topic'+d.topic))+'</p>';
+        return;
+    }
     brief.innerHTML=(d.topic?'<p>'+esc(d.lesson)+'</p><p>'+examLink(examFor('topic'+d.topic))+'</p>':lessonReading(d))+
         '<h3>Your challenge</h3><p>'+esc(d.task)+'</p><h3>Example 1</h3><pre>'+esc('Input: '+sample.call+'\nOutput: '+sample.expected_text)+'</pre>';
     const demo=brief.querySelector('[data-demo]');
