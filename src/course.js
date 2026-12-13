@@ -206,12 +206,114 @@ const dayPreparation = [
     /* 100 */ [[90,96,97,98],"Running a bounded agent","An agent processes a plan one tool request at a time. A step budget limits how many entries it may inspect. Start paused so an exhausted budget leaves that status intact. Stop on a finish instruction or an unapproved action. For approved searches collect only evidence found in the supplied notes. Return the final status alongside that evidence.","notes = {'a':'blue'}\nkeys = ['a','b','a']\nbudget = 2\nprint([notes[k] for k in keys[:budget] if k in notes])","['blue']"],
 ];
 
+const dailyPitfalls = [
+    "Leaving off either closing quote stops Python from reading the line. Compare the letters, punctuation and spaces inside the quotes with the requested message.",
+    "Writing 'name' prints four fixed letters. Read your line twice, first imagining that the supplied value is Ada and then imagining that it is Sam.",
+    "Multiplying '2' by three repeats a string. Multiplying 2 by three gives six. Check the value you start with before choosing an operation.",
+    "Rounding the total before dividing can change a share. Keep the original amount until the last step. Compare one third with two thirds.",
+    "String methods produce new text. Calling strip and then ignoring its result leaves the original spaces intact. Chain the calls or save each result.",
+    "A single equals sign assigns a value. A comparison needs two. Check zero as well as an even number and an odd number.",
+    "Two separate if statements can both run. Trace the branch at each cutoff and verify that exactly one temperature label appears.",
+    "Accessing position zero before checking for an empty list raises an error. Try the empty case first and make sure only the fallback runs.",
+    "Setting the total to zero inside the loop discards earlier deposits. Try two different amounts, then no deposits at all.",
+    "When cash equals the bill the correct change is zero. Test equality separately from insufficient cash. Round the bill before deciding which branch runs.",
+    "Appending outside the condition keeps failing scores too. Trace scores just below, exactly at and just above the cutoff. Preserve repeated passing scores.",
+    "The stop index is excluded. A slice ending at two contains at most two items when it starts at zero. Try a shorter input too.",
+    "A negative index alone reads one item. A negative step in a slice can read the entire sequence backwards. Try a word with unequal ends.",
+    "Splitting on one literal space creates empty pieces between repeated spaces. Test a line containing just spaces and a line with two adjacent spaces.",
+    "Reading a missing key with square brackets fails. A fallback handles absence without changing prices that are already zero.",
+    "Assigning one on every visit loses repeated votes. Trace a name that appears, disappears for one turn and then appears again.",
+    "Removing duplicates by changing case merges distinct names. Test two identical names alongside another with different capitalization.",
+    "Sorting from largest to smallest puts the slowest time first. Keep equal times and check that the smallest time comes first.",
+    "Printing inside a conversion function leaves the caller without the converted number. Return the value from the function and print the collected list once.",
+    "Zero can be a real score. Keep it separate from the missing marker. An empty report still needs all three keys.",
+    "Stopping after the first mismatch misses later matches. Start with the missing result and change it only when the target appears.",
+    "Saving only the final total loses earlier balances. Record each updated balance, including any repeated balance after a zero change.",
+    "Reversing before normalizing only one side can make a mixed-case word fail. Compare two versions built from the same cleaned text.",
+    "Sorting distinct values changes their arrival order. Try an input where the last alphabetical item appears first and repeats at the end.",
+    "Joining both sets keeps names present on just one side. Check a name unique to each inventory and a name repeated in both.",
+    "Adding an item before checking its complement lets it pair with itself. A single five cannot reach ten, but two separate fives can.",
+    "Equal counts alone allow a closing mark before its partner. Stop at the first negative balance even when the final count would be zero.",
+    "Keeping the same middle index as the lower bound can trap the loop on a single element. Each iteration must shrink the remaining interval.",
+    "Subtracting the width from the length gives the last valid start. Include that position. A window as wide as the input produces one result.",
+    "Marking a stop only after removing it from the queue can add it repeatedly. Mark on arrival and test a cycle and an unreachable stop.",
+    "Taking everything after the first dot fails on archive.tar.gz. A hidden name can begin with a dot and still have no extension.",
+    "Splitting every row at commas breaks quoted item names. Test a quoted field that contains a comma and a quantity with multiple digits.",
+    "Looking up a key in the original string searches text. Decode first. A missing setting and a setting with an empty value behave differently.",
+    "Catching every exception can hide mistakes in your code. Limit recovery to the conversion and check a negative integer alongside invalid text.",
+    "Subtracting day numbers alone fails across months. Check a leap day and reverse the start and end to verify the sign.",
+    "Manually replacing spaces misses literal plus signs and ampersands. Check the encoded form of a value containing both punctuation and spaces.",
+    "Appending each list creates a list of lists. Compare a missing page, an empty page and two pages containing repeated items.",
+    "Creating a new counter on each update discards its earlier state. Create it once and send all changes to that same instance.",
+    "Joining a threshold directly into SQL mixes data with commands. Bind the value with a placeholder. A one-item tuple needs a trailing comma.",
+    "Splitting on every separator can divide the message itself. Split once and inspect both the separator and the trimmed level before counting.",
+    "Filtering by truth alone discards zero. Check a blank, a missing entry, zero and a numeric string in the same sample.",
+    "Dividing by the count before checking for an empty list raises an error. Zero mean is a real result and differs from a missing mean.",
+    "Choosing the center of the original order can select an extreme. Sort mentally first and average both central values when the count is even.",
+    "Rounding to the nearest edge moves some values into the next bin. Floor division sends negative values toward the lower edge too.",
+    "Resetting a regional total when another region appears loses earlier sales. Try alternating two regions so each appears twice.",
+    "Squaring the average deviation gives zero even for spread-out values. Square each difference first. For 2 and 6 the deviations are −2 and 2.",
+    "Dividing by the largest value only works when the minimum is zero. Check a negative minimum and a constant column separately.",
+    "Dividing a short final slice by the full width biases the result. Count complete windows first and leave out any partial tail.",
+    "Looking up a missing customer before checking membership fails. Keep orders with repeated customer IDs in the order they arrived.",
+    "Computing a count before cleaning and a mean after cleaning mixes populations. Use the same filtered list for every statistic.",
+    "Learning even a single average from all rows leaks test information. Change a held-out value and check that the training rows stay fixed.",
+    "A frequency tie can depend on input order. Compare both counts and label names. Reversing the input should preserve the chosen label.",
+    "Multiplying the bias by the feature changes the intercept. Test a zero input first. Its prediction should equal the bias.",
+    "Averaging signed errors lets opposite mistakes cancel. Predictions two above and two below the truth have a mean absolute error of two.",
+    "A zero denominator means every training input is identical. Choose zero slope and the mean output. Check that the line passes through both means.",
+    "Using a strict greater-than test excludes a probability exactly at the cutoff. Include one case on each side and one on the boundary.",
+    "Swapping actual and predicted labels exchanges false alarms and misses. Trace a real zero predicted as one before counting a full batch.",
+    "Precision and recall answer different questions. A system finding two of four positives with no false alarms has precision one and recall one half.",
+    "Adding coordinate differences before squaring can hide an error. Square each difference separately. Equal distances must preserve training order.",
+    "Updating a forecast with a test observation changes the experiment. Fit once and use that same value for every held-out observation.",
+    "Multiplying the sums includes unwanted cross-products. For [1, 0] and [0, 1] each aligned product is zero, so their dot product is zero.",
+    "A zero vector has no direction. Check the denominator before dividing. For [3, 4], the squared length is 9 + 16 and the length is five.",
+    "Applying the activation before adding the bias changes the result. Combine all inputs first. A score of two and bias of −3 must give zero.",
+    "Exponentiating a large raw score can overflow. For [1000, 1000], subtracting the maximum gives [0, 0]. Both exponential weights are one, so each probability is one half.",
+    "Adding a positive gradient climbs the loss curve. Take the step in the opposite direction. A learning rate of zero should leave the weight unchanged.",
+    "A zero score needs an update here. Compute the original dot product once before changing any coordinate, then update the full vector together.",
+    "Returning the nearest center value loses its position. Use centers with values far from their indices and test a point midway between them.",
+    "Dividing an empty cluster by zero fails. Preserve its previous center. Compute every new center from the same assignments before the next round.",
+    "Choosing the largest action name on a tie changes the policy. Use two equal rewards and check that alphabetical order resolves the tie.",
+    "Replacing the estimate with the target ignores the learning rate. Rate zero keeps the old estimate. Rate one moves all the way to the target.",
+    "Splitting only on spaces leaves punctuation attached. Compare two words separated by a comma without any space between them.",
+    "Enumerating an unordered set can assign different IDs. Sort before numbering. Repeated occurrences of a word must keep their original ID.",
+    "Dropping unknown tokens shifts every later position. Insert the reserved ID and check that the output length matches the input length.",
+    "Counting the last token as having a successor adds a nonexistent transition. Four tokens make three pairs, including overlapping pairs.",
+    "Looking up a missing successor directly can crash generation. Handle an empty row before asking for its best candidate.",
+    "Slicing from negative zero returns the full list. Check limits of zero, one and more than the number of available tokens.",
+    "Moving by one position creates overlap. Move by the chunk size. Five words split into pairs should produce groups of two, two and one.",
+    "Dividing by all tokens shrinks the average when some embeddings are unknown. Divide by the number of known vectors and keep the expected dimension.",
+    "A second division by the number of vectors shrinks an already weighted sum. Weights of 0.75 and 0.25 applied to 4 and 8 yield 3 + 2, which is five.",
+    "Always predicting from the seed repeats the first transition. Use the newest output token each time and stop when no continuation exists.",
+    "Dividing by the number of unique terms inflates frequent words. For a nonempty document the relative frequencies should sum to approximately one.",
+    "Appending a document ID for every occurrence creates repeated hits. Remove duplicates within each document while preserving IDs across documents.",
+    "Counting repeated query words inflates a match. Compare sets first and check that a zero-overlap document never fills an empty result slot.",
+    "Using a zero-based index as the divisor fails on the first hit. A first-place result scores one and a second-place result scores one half.",
+    "Stopping at the first oversized passage can miss a shorter passage later. Reduce the budget only after accepting a passage.",
+    "Adding a newline after every excerpt can insert an extra blank line. Use a separator between excerpts and check the final question boundary.",
+    "Successful parsing alone does not guarantee the expected structure. Test a valid list, a dictionary with a number and a dictionary with text.",
+    "An empty set is a subset of every set. Require a nonempty citation list as well as checking that every source was retrieved.",
+    "Remembering only the prompt mixes different models. Test the same prompt with two models and repeat the first complete request.",
+    "Replacing the best note on an equal score gives priority to later sources. Update only on a strict improvement over the current score.",
+    "Searching for a command anywhere in text can misroute a request. The word find inside a longer word is not a standalone command.",
+    "An integer check using isinstance alone accepts a Boolean. Test True, a digit string, a missing key and an actual integer separately.",
+    "Calling the function while building the registry stores its result. Store the callable itself and invoke it only after checking the requested name.",
+    "Taking the newest events before filtering roles can leave too few turns. Remove internal messages first and then apply the limit.",
+    "Recording a step before checking its requirements allows a step to satisfy its own dependency. Validate first and record success second.",
+    "Counting only failures misses the successful attempt. Check success on the first try, on the last allowed try and just beyond the limit.",
+    "Treating an unfamiliar name as approved can trigger an unintended action. Match the complete action name and send unknown names for review.",
+    "Responding to an event without checking the current state can allow an impossible transition. Try a result before any call and a repeated finish.",
+    "Dropping failed calls from the duration hides real waiting time. Count every call and use the success flag only for the failure total.",
+    "Counting only successful searches lets failed lookups escape the budget. Every inspected step consumes one unit, including misses and stop instructions.",
+];
 function prepareReading(id) {
     const [prior,title,explanation,code,output] = dayPreparation[id-1];
     const links = prior.map(n=>'<a href="#day/'+n+'">Day '+n+' · '+esc(days[n-1].title)+'</a>');
     return '<section class="preparation"><h3>'+esc(title)+'</h3>'+
         (links.length?'<p>Review if needed · '+links.join(' · ')+'</p>':'')+
-        '<p>'+esc(explanation)+'</p><pre>'+esc(code)+'</pre><p>Output</p><pre>'+esc(output)+'</pre></section>';
+        '<p>'+esc(explanation)+'</p><pre>'+esc(code)+'</pre><p>Output</p><pre>'+esc(output)+'</pre><p><strong>Common mistake</strong> · '+esc(dailyPitfalls[id-1])+'</p></section>';
 }
 
 const extraPreparation = {
@@ -267,6 +369,7 @@ function lessonReading(d) {
 
     return prepareReading(d.id)+checkpoint(d.id)+(d.id>=61?'<p class="pill">Stretch track · '+esc(days[d.id-1].track)+'</p>':'')+
 
+        '<button type="button" data-demo>Run worked example</button><pre role="status" data-demo-result hidden></pre>'+
         '<h3>Learn the concept</h3><p>'+esc(d.lesson)+'</p><p>'+esc(lab.note)+'</p>'+
         '<details><summary>Optional further reading · '+esc(section.heading)+'</summary><p>'+prose(guide.intro)+'</p>'+
         section.paras.map(s=>'<p>'+prose(s)+'</p>').join('')+'</details>'+
@@ -274,7 +377,20 @@ function lessonReading(d) {
         '<p>Replace 3 with 7. Before running it, decide which part of the expression changes and which values stay fixed. Check your prediction in the lab. If the output surprises you, print one intermediate value at a time to find the first difference.</p>'+
         '<div class="studyLinks"><a href="#lab/'+d.id+'">Open daily lab →</a><a href="#theory/'+lab.topic+'">Theory</a><a href="#video/'+lab.topic+'">Video lessons</a></div>'+
         (extras[d.id]?'<p class="prior"><a href="#lab/'+d.id+'/extra">'+esc(extras[d.id][0])+' →</a></p>':'')+
+        ((d.id%7===0||d.id===100)?'<p>'+examLink(examFor('day'+d.id))+'</p>':'')+
         (d.id%10===0?'<p class="prior"><a href="#projects/'+d.id+'">Build on your computer · '+esc(localProjects[d.id/10-1][1])+' →</a></p>':'');
+}
+function contrastHint(d){
+    const source=days[d.id-1], sample=source.sample;
+    const different=source.cases.filter(c=>JSON.stringify(c.expected)!==JSON.stringify(sample.expected));
+    const value=x=>x===null?'None':typeof x==='boolean'?(x?'True':'False'):
+        Array.isArray(x)?'['+x.map(value).join(', ')+']':
+        typeof x==='object'?'{'+Object.entries(x).map(([k,v])=>value(k)+': '+value(v)).join(', ')+'}':JSON.stringify(x);
+    const example=different.sort((a,b)=>JSON.stringify(a.args).length-JSON.stringify(b.args).length)[0];
+    if(!example)return 'Trace the sample by hand. Check that your printed result has the expected type and order.';
+    const changed=d.args.split(',').filter((_,i)=>JSON.stringify(example.args[i])!==JSON.stringify(sample.args[i]));
+    return 'Change '+changed.map(s=>s.trim()).join(', ')+' and compare the result with the original example. Predict this case first: '+
+        d.args+' = '+example.args.map(value).join(', ')+' → '+value(example.expected);
 }
 function lessonInfo(d,tab,brief){
     const sample=d.sample, code=codeFor(d);
@@ -284,9 +400,9 @@ function lessonInfo(d,tab,brief){
         return;
     }
     if(tab==='hint'){
-        const outline = d.topic ? d.lesson : workshopDay(d.id).note;
+        const outline = d.topic ? contrastHint(d) : workshopDay(d.id).note;
         const partial=code.split('\n').map(line=>line.replace(/^(\s*)print\(.*$/, '$1print(…)').replace(/^(\s*)return\b.*$/, '$1return …')).join('\n');
-        const hints=[esc(d.topic?theory[d.topic].intro:d.lesson),
+        const hints=[esc(d.lesson),
             esc(outline)+'<pre>'+esc(sample.call+' → '+sample.expected_text)+'</pre>',
             '<pre>'+esc(partial)+'</pre><p>Complete the missing expression. Check the type of the expected result before submitting.</p>'];
         brief.innerHTML=(d.topic?'':prepareReading(d.id))+'<h3>Hint 1 · Nudge</h3><p>'+hints[0]+'</p><button>Show outline</button>';
@@ -295,8 +411,19 @@ function lessonInfo(d,tab,brief){
         btn.onclick=()=>{btn.insertAdjacentHTML('beforebegin','<h3>Hint '+(i+1)+(i===1?' · Outline':' · Near solution')+'</h3>'+hints[i++]);if(i===3)btn.remove();else btn.textContent='Show near solution'};
         return;
     }
-    brief.innerHTML=(d.topic?'<p>'+esc(d.lesson)+'</p>':lessonReading(d))+
+    brief.innerHTML=(d.topic?'<p>'+esc(d.lesson)+'</p><p>'+examLink(examFor('topic'+d.topic))+'</p>':lessonReading(d))+
         '<h3>Your challenge</h3><p>'+esc(d.task)+'</p><h3>Example 1</h3><pre>'+esc('Input: '+sample.call+'\nOutput: '+sample.expected_text)+'</pre>';
+    const demo=brief.querySelector('[data-demo]');
+    if(demo)demo.onclick=async()=>{
+        const result=brief.querySelector('[data-demo-result]');
+        result.hidden=false;
+        result.textContent='Running…';
+        demo.disabled=true;
+        try{
+            const [row]=await window.pygroundRunner.run({day:1,code:dayPreparation[d.id-1][3],cases:[{args:[],expected:dayPreparation[d.id-1][4]}]});
+            result.textContent=row.error||row.output;
+        }catch(e){result.textContent=e.message}finally{demo.disabled=false}
+    };
     brief.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{
         const out=b.parentElement.querySelector('p');
         out.textContent=(b.dataset.quiz==='true'?'Correct. ':'Try again. ')+out.dataset.reason;

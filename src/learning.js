@@ -12,7 +12,7 @@ let reviewSyncStatus = 'Reviews saved on this device';
 async function startReviews() {
     const account = window.offlineStudio?.account;
     if (!account) return;
-    const {db,store} = await window.fieldworkAccount.connect();
+    const {db,store} = await window.pygroundAccount.connect();
     const collection = store.collection(db,'learners',account.uid,'reviews');
     reviewConnection = {db,store,collection};
     const existing = readReviews();

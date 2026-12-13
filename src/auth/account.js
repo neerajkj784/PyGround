@@ -1,7 +1,7 @@
 const form=document.querySelector("#authForm");
 const el=id=>document.getElementById(id);
 let creating=false;
-const api=window.fieldworkAccount;
+const api=window.pygroundAccount;
 function feedback(error){
     const messages={
         "auth/popup-blocked":"Allow pop-ups for PyGround, then try again.",

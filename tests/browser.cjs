@@ -21,6 +21,23 @@ const path = require('node:path');
         await page.goto(base + '#home');
         await page.waitForFunction(() => window.pygroundRunner?.isReady === true);
         console.log('Python background startup: ' + (Date.now()-startupBegan) + ' ms');
+        await page.goto(base+'#assessment/day7');
+        await page.locator('#gradePractical').click();
+        await page.getByText(/Quiz 0 \/ 3/).waitFor();
+        await page.locator('#gradePractical:enabled').waitFor();
+        for (const label of ['weight <= 2','1','int']) await page.getByLabel(label,{exact:true}).check();
+        await page.locator('#practicalCode').fill('print(4 if weight <= 2 else 8 if weight <= 5 else 12)');
+        await page.locator('#gradePractical').click();
+        await page.getByText(/Assessment passed/).waitFor();
+        await page.reload();
+        await page.getByText(/Previously passed/).waitFor();
+        await page.goto(base+'#topic/1');
+        await page.locator('details.prior summary').first().waitFor();
+        await page.locator('#search').fill('branching revision history');
+        assert.ok(await page.locator('#rows .problem').count()>0);
+        await page.goto(base+'#day/64');
+        await page.locator('[data-demo]').click();
+        await page.locator('[data-demo-result]').filter({hasText:'[0.5, 0.5]'}).waitFor();
         await page.goto(base+'#lab/1/debug');
         const labEditor=page.getByRole('textbox',{name:'Python program'});
         await labEditor.waitFor();
@@ -39,7 +56,7 @@ const path = require('node:path');
         await page.getByRole('heading',{name:'Python solution'}).waitFor();
         await page.goto(base+'#projects');
         await page.getByRole('heading',{name:'Build on your computer'}).waitFor();
-        assert.equal(await page.getByRole('button',{name:'Download project.py',exact:true}).count(),10);
+        assert.equal(await page.getByRole('button',{name:'Download project.py',exact:true}).count(),15);
         await page.goto(base+'#backup');
         await page.getByRole('button',{name:'Download backup'}).waitFor();
         const file = await Promise.all([
@@ -47,6 +64,7 @@ const path = require('node:path');
             page.getByRole('button',{name:'Download backup'}).click()
         ]).then(([download])=>download.path());
         const backup=JSON.parse(fs.readFileSync(file,'utf8'));
+        assert.equal(JSON.parse(backup.entries['pyground-practical-v1-guest-day7']).passed,true);
         assert.ok(backup.entries['pyground-lab-guest-1-debug'].includes('Day'));
         backup.entries['pyground-v1-day-10']=JSON.stringify({completed:false,code:'# restored locally'});
         page.once('dialog',dialog=>dialog.accept());
@@ -196,7 +214,7 @@ const path = require('node:path');
         assert.equal(await page.locator('#experimentOutput mark').count(),2);
         for (const width of [320,768,1024]) {
             await page.setViewportSize({width,height:900});
-            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
+            for (const route of ['#home','#assessment','#assessment/day7','#assessment/topic4','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
                 await page.goto(base+route);
                 await page.getByRole('heading').first().waitFor();
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route);
@@ -216,9 +234,9 @@ const path = require('node:path');
         // Exercise signed-in profile UI without changing a real learner account.
         await page.route('**/src/auth/cloud.js', route => route.fulfill({
             contentType:'text/javascript',
-            body:`localStorage.setItem('fieldwork-account-enabled','1');
+            body:`localStorage.setItem('pyground-account-enabled','1');
             const profileUser={email:'learner@example.com',displayName:localStorage.getItem('test-name')||'',providerData:[]};
-            window.fieldworkAccount={marker:'fieldwork-account-enabled',connect:async()=>({
+            window.pygroundAccount={marker:'pyground-account-enabled',connect:async()=>({
                 auth:{currentUser:profileUser},authSdk:{reload:async()=>{},updateProfile:async(user,patch)=>{
                     if(patch.displayName==='Network failure') throw {code:'auth/network-request-failed'};
                     user.displayName=patch.displayName;localStorage.setItem('test-name',patch.displayName);

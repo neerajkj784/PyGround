@@ -7,6 +7,13 @@ const first=new Map(),list=[];
 const hash=data=>crypto.createHash('sha256').update(data).digest('hex').slice(0,16);
 const write=(name,value)=>fs.writeFileSync(path.join(dir,name),value);
 const read=name=>fs.readFileSync(path.join(dir,name));
+// Serve the lockfile-verified science runtime from the same origin on Pages.
+// Local builds opt into this separately using tools/local.py --science.
+if(process.env.GITHUB_ACTIONS==='true' && dir==='_site'){
+    require('node:child_process').execFileSync('python',[
+        '-c','from pathlib import Path; from tools.local import science; science(Path("_site/src/workers"))'
+    ],{stdio:'inherit'});
+}
 const topics={};
 for(const q of all){
     const key=JSON.stringify([q.args,q.task.trim(),q.solution.trim()]);
@@ -34,7 +41,7 @@ write('curriculum/'+manifest,catalog);
 async function verifyBanks(){
     const ctx={window:{document:{querySelector:()=>({content:manifest})},addEventListener(){},
         expandTopicQuestions:require('../src/extra-questions.js'),pygroundRunner:{warm(){}}},
-        fieldworkAccount:{openProgress:async()=>null},localStorage:{getItem:()=>null},location:{hash:''},
+        pygroundAccount:{openProgress:async()=>null},localStorage:{getItem:()=>null},location:{hash:''},
         fetch:async file=>({ok:true,json:async()=>JSON.parse(read(file))})};
     require('node:vm').runInNewContext(read('src/browser.js').toString(),ctx);
     const api=ctx.window.offlineStudio, {days}=await api.data;

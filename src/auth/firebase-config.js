@@ -1,5 +1,5 @@
 // Public Firebase web app configuration. Access to learner data is enforced by Firestore rules.
-window.fieldworkFirebaseConfig = {
+window.pygroundFirebaseConfig = {
     apiKey: "AIzaSyAoQwIlIy5SWCf8rfzo78zpHT08uy1Ykxo",
     authDomain: "python-fieldwork.firebaseapp.com",
     projectId: "python-fieldwork",

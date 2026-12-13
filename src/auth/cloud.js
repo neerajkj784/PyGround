@@ -1,15 +1,22 @@
 (() => {
     const base = "https://www.gstatic.com/firebasejs/11.10.0/";
-    const marker = "fieldwork-account-enabled";
+    const marker = "pyground-account-enabled";
+    try {
+        const old="fieldwork-account-enabled";
+        if(localStorage.getItem(old)){
+            localStorage.setItem(marker,"1");
+            localStorage.removeItem(old);
+        }
+    } catch { /* A blocked storage provider must not prevent the page loading. */ }
     let connecting;
     function connect() {
         if (!connecting) connecting = initialize().catch(error => { connecting = undefined; throw error; });
         return connecting;
     }
     async function initialize() {
-        if (!window.fieldworkFirebaseConfig) throw Error("Account setup is still in progress. Guest practice is available.");
+        if (!window.pygroundFirebaseConfig) throw Error("Account setup is still in progress. Guest practice is available.");
         const [core, authSdk, store] = await Promise.all(["app","auth","firestore"].map(name => import(base+"firebase-"+name+".js")));
-        const app = core.initializeApp(window.fieldworkFirebaseConfig);
+        const app = core.initializeApp(window.pygroundFirebaseConfig);
         const auth = authSdk.getAuth(app);
         await auth.authStateReady();
         const db = store.initializeFirestore(app, {localCache:store.persistentLocalCache({
@@ -27,7 +34,7 @@
         });
         const collection = store.collection(db,"learners",user.uid,"problems");
         let status = "Connecting to account";
-        const notify = () => window.dispatchEvent(new Event("fieldwork-sync"));
+        const notify = () => window.dispatchEvent(new Event("pyground-sync"));
         await new Promise((resolve,reject) => {
             store.onSnapshot(collection,{includeMetadataChanges:true},snapshot => {
                 for (const change of snapshot.docChanges()) {
@@ -52,5 +59,5 @@
             }
         };
     }
-    window.fieldworkAccount = {marker,connect,openProgress};
+    window.pygroundAccount = {marker,connect,openProgress};
 })();
