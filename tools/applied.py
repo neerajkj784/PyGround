@@ -156,7 +156,7 @@ Path depth|the number of nonempty path segments|len([x for x in urlsplit(a).path
 Response family|the hundreds digit of status|b//100
 Error bytes|the URL length in characters for status at least 400, zero otherwise|len(a) if b>=400 else 0
 Decoded path|the length of the percent-decoded path|len(unquote(urlsplit(a).path))
-Cache key|the length of URL without its fragment or fragment delimiter|len(urldefrag(a)[0])
+Cache key|the length of URL without its fragment or fragment delimiter|len(a.partition('#')[0])
 Host weight|the length of the hostname multiplied by status family|len(urlsplit(a).hostname)*(b//100)
 Query count|the number of parsed query pairs including blanks and duplicates|len(parse_qsl(urlsplit(a).query,keep_blank_values=True))
 Redirect budget|the path length for a 3xx response or status modulo 100 otherwise|len(urlsplit(a).path) if b//100==3 else b%100
@@ -608,7 +608,7 @@ def merge_cost(values):
     return hits[-1]-hits[0]+1 if hits else 0"""
 }
 IMPORTS={'collections':'Counter','itertools':'accumulate chain combinations groupby product permutations pairwise count compress dropwhile islice cycle takewhile zip_longest',
-         'statistics':'median harmonic_mean','pathlib':'PurePosixPath','urllib.parse':'urlsplit parse_qsl quote unquote urldefrag',
+         'statistics':'median harmonic_mean','pathlib':'PurePosixPath','urllib.parse':'urlsplit parse_qsl quote unquote',
          'functools':'partial reduce','difflib':'SequenceMatcher','os.path':'commonprefix','bisect':'bisect_left',
          'datetime':'date timedelta','calendar':'monthrange'}
 def prefix(code):
