@@ -29,6 +29,43 @@ test('workers are reused, jobs are serialized and failures recover', async () =>
     assert.equal(instances.length,2);
 });
 
+test('two signed-in devices sync assessments, preserve passes and isolate guest drafts',async()=>{
+    const progress={};
+    function device(uid){
+        const rows=new Map();
+        const account=uid?{uid,serverReady:true,async save(id,code,passed){
+            assert.ok(id>9000&&id<=9222);
+            progress[id]={code,completed:!!(passed||progress[id]?.completed)};
+        }}:null;
+        const testEnv={window:{offlineStudio:{account}},progress,setTimeout(){},
+            localStorage:{getItem:k=>rows.get(k),setItem:(k,v)=>rows.set(k,v)}};
+        vm.runInNewContext(fs.readFileSync('src/assessments.js','utf8'),testEnv);
+        return {rows,...testEnv};
+    }
+    const phone=device('student'),laptop=device('student'),guest=device(null);
+    phone.saveExam('day7',{code:'answer',passed:true},null,true);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(laptop.examState('day7').passed,true);
+    assert.equal(laptop.examState('day7').code,'answer');
+    laptop.saveExam('day7',{code:'revision'},null,true);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(phone.examState('day7').code,'revision');
+    assert.equal(phone.examState('day7').passed,true);
+    guest.saveExam('day7',{code:'guest only'},null,true);
+    assert.equal(guest.examState('day7').code,'guest only');
+    assert.equal(laptop.examState('day7').code,'revision');
+    phone.saveExam('topic22',{code:'queued'},null);
+    assert.equal(laptop.examState('topic22').code,undefined);
+    phone.flushAssessments();
+    assert.equal(laptop.examState('topic22').code,'queued');
+    const key='pyground-practical-v1-student-day7';
+    phone.rows.set(key,JSON.stringify({code:'offline version',pending:true}));
+    phone.migrateAssessments();
+    assert.equal(phone.rows.get(key+'-recovery'),'offline version');
+    assert.equal(progress[9007].code,'revision');
+    assert.equal(phone.examState('day7').code,'revision');
+});
+
 test('cloud save failures propagate but pending writes do not block execution', async () => {
     let rejectSave;
     let mode='pending';

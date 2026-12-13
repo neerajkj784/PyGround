@@ -3,6 +3,16 @@ const days=require('../curriculum/lessons.json'), theory=require('../curriculum/
 const context={days,theory,esc:String,complete:()=>false,JSON,Object};
 vm.createContext(context);
 context.window={};
+vm.runInContext(fs.readFileSync('src/labs.js','utf8'),context);
+const charts=vm.runInContext('mathLabs',context);
+assert.equal(charts.length,23);
+for(const [day,name,label,min,max,step,initial,lesson,advanced,question,answer,fn] of charts){
+    for(let i=0;i<=Math.round((max-min)/step);i++){
+        const result=fn(Number((min+i*step).toFixed(6)));
+        assert.ok(Object.values(result).every(Number.isFinite),name);
+    }
+}
+assert.equal(charts.find(r=>r[0]===65).at(-1)(0.5)['New loss'],0);
 vm.runInContext(fs.readFileSync('src/assessments.js','utf8'),context);
 const assessmentTests=vm.runInContext('practicals.map(q=>[q.id,scienceExams.has(q.id), practicalProgram(q,q.solution), practicalProgram(q,q.start), practicalProgram(q,q.solution,true),q.quiz.length])',context);
 assert.equal(new Set(assessmentTests.map(q=>q[0])).size,37);

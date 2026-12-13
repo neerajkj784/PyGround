@@ -41,8 +41,88 @@ const practicals = [
 const examFor = id => practicals.find(q=>q.id===id);
 const scienceExams = new Set(['day49','day56','day63','day70']);
 const examKey = id => 'pyground-practical-v1-'+(window.offlineStudio.account?.uid||'guest')+'-'+id;
-function examState(id){
+// IDs 9001..9100 and 9201..9222 are outside both question banks.
+// Reuse the owner-scoped, monotonic completion records used for daily work.
+const examNumber = id => (id.startsWith('day')?9000:9200)+Number(id.replace(/\D/g,''));
+const assessmentQueue=new Map();
+let activeAssessment=null;
+function localExam(id){
     try{return JSON.parse(localStorage.getItem(examKey(id)))||{}}catch{return {}}
+}
+function examState(id){
+    const local=localExam(id);
+    if(!window.offlineStudio?.account)return local;
+    const cloud=progress[examNumber(id)];
+    return {code:local.pending?local.code:(cloud?.code??local.code),passed:!!(cloud?.completed||local.passed)};
+}
+function storeExam(id,row){
+    try{localStorage.setItem(examKey(id),JSON.stringify(row));return true}catch{return false}
+}
+function flushAssessments(){
+    for(const send of [...assessmentQueue.values()])send();
+}
+function saveExam(id,state,notice,immediate=false){
+    const account=window.offlineStudio.account;
+    const key=examKey(id), number=examNumber(id);
+    const code=state.code,passed=!!(state.passed||examState(id).passed);
+    const saved=storeExam(id,{code,passed,pending:!!account});
+    if(notice)notice.textContent=account?'Waiting to sync…':saved?'Saved in this browser.':'Storage unavailable. Copy your program before leaving.';
+    if(!account)return;
+    const send=()=>{
+        if(assessmentQueue.get(key)!==send)return;
+        assessmentQueue.delete(key);
+        const done=()=>{
+            const current=localExam(id);
+            if(assessmentQueue.has(key)||current.pending&&current.code!==code)return;
+            const row=progress[number];
+            storeExam(id,{code:row?.code??code,passed:!!(row?.completed||passed),migrated:true});
+            if(notice)notice.textContent='Synced to PyGround.';
+        };
+        const fail=()=>{
+            if(notice)notice.textContent=saved?'Saved locally. Edit or reconnect to retry sync.':'Sync failed. Copy your code before leaving.';
+        };
+        try{Promise.resolve(account.save(number,code,passed)).then(done,fail)}catch{fail()}
+    };
+    assessmentQueue.set(key,send);
+    if(immediate)send();else setTimeout(send,650);
+}
+function migrateAssessments(){
+    const account=window.offlineStudio?.account;
+    if(!account||!account.serverReady)return;
+    for(const q of practicals){
+        const old=localExam(q.id), remote=progress[examNumber(q.id)];
+        if(typeof old.code!=='string'||assessmentQueue.has(examKey(q.id)))continue;
+        if(!remote||old.pending||old.passed&&!remote.completed||(!old.migrated&&remote.code!==old.code)){
+            // Preserve both drafts when an older device reconnects after a remote edit.
+            if(remote&&remote.code!==old.code){
+                try{localStorage.setItem(examKey(q.id)+'-recovery',old.code)}catch{continue}
+            }
+            if(remote&&remote.code!==old.code&&(!old.passed||remote.completed)){
+                storeExam(q.id,{code:remote.code,passed:!!remote.completed,migrated:true});
+                continue;
+            }
+            saveExam(q.id,{code:remote?.code??old.code,passed:old.passed||remote?.completed},null,true);
+        }
+    }
+}
+function refreshAssessment(){
+    if(!window.offlineStudio.account)return;
+    if(location.hash==='#assessment'){examIndex();return}
+    if(!activeAssessment)return;
+    const {id,editor,notice,status}=activeAssessment;
+    const row=progress[examNumber(id)];
+    if(!row||!document.contains(editor)||assessmentQueue.has(examKey(id)))return;
+    if(localExam(id).pending&&localExam(id).code!==row.code)return;
+    if(row.code!==editor.value){
+        if(document.activeElement===editor){
+            notice.textContent='A newer draft is available. Leave the editor to load it, or edit to keep this version.';
+            return;
+        }
+        editor.value=row.code;
+        window.pygroundEditor?.refresh(editor);
+    }
+    if(row.completed)status.textContent='✓ Previously passed';
+    notice.textContent=window.offlineStudio.account.status;
 }
 function examLink(q){
     const label=q.id.startsWith('topic')?'Applied challenge':q.id==='day100'?'Final exam':'Week '+Number(q.id.slice(3))/7+' review';
@@ -57,7 +137,7 @@ function examIndex(){
         '<p>Finish each week with a review session. Answer three questions and pass the practical before continuing. Revisit any week without resetting your daily work.</p>'+
         '<h2>'+(passed===15 && solved===100?'Course mastered':'Course progress')+'</h2><p>'+solved+' / 100 daily problems · '+passed+' / 15 assessments</p>'+
         '<progress aria-label="Course progress" max="115" value="'+(solved+passed)+'"></progress>'+
-        '<p>Mastery requires all daily problems, all 14 reviews and the final exam, including four library assessments. Assessment drafts and scores stay in this browser. This is a self-study record.</p>'+
+        '<p>Mastery requires all daily problems, all 14 reviews and the final exam, including four library assessments. '+(window.offlineStudio.account?'Drafts and passes sync to your PyGround account.':'Guest work stays in this browser. Use Backup before clearing your data.')+' This is a self-study record.</p>'+
         '<h2>Weekly reviews and final</h2>'+list(exams)+'<h2>Applied topic challenges</h2>'+list(practicals.filter(q=>!q.quiz.length))+'</div></section>';
 }
 function practicalProgram(q,code,sample=false){
@@ -135,13 +215,25 @@ function practicalView(id){
     const feedback=Array.from(app.querySelectorAll('[data-feedback]'));
     const buttons=[$('#tryPractical'),$('#gradePractical')];
     editor.value=state.code??q.start;
-    const save=()=>{
+    const save=(immediate=false)=>{
         state.code=editor.value;
-        try{localStorage.setItem(key,JSON.stringify(state));notice.textContent='Saved in this browser.'}
-        catch{notice.textContent='Browser storage unavailable. Copy your program before leaving.'}
+        saveExam(id,state,notice,immediate===true);
     };
     status.textContent=state.passed?'✓ Previously passed':'Shift + Enter runs the sample.';
+    activeAssessment={id,editor,notice,status};
     editor.oninput=save;
+    editor.onblur=()=>{if(assessmentQueue.has(key))flushAssessments();else if(window.offlineStudio.account)refreshAssessment()};
+    if(window.offlineStudio.account){
+        notice.textContent=window.offlineStudio.account.status;
+        let recovery;
+        try{recovery=localStorage.getItem(key+'-recovery')}catch{}
+        if(recovery&&recovery!==editor.value){
+            const b=document.createElement('button');
+            b.textContent='Restore earlier device draft';
+            b.onclick=()=>{if(confirm('Replace this editor with the earlier draft?')){editor.value=recovery;window.pygroundEditor?.refresh(editor);save();b.remove()}};
+            notice.after(b);
+        }
+    }
     window.pygroundAutocomplete?.attach(editor);
     window.pygroundEditor?.attach(editor);
     async function run(sample){
@@ -163,7 +255,7 @@ function practicalView(id){
             if(report.passed){
                 const success=!sample&&score===q.quiz.length;
                 status.textContent=intro+(sample?'Sample passed\n'+report.actual:report.passed+' practical checks passed. '+(success?'✓ Assessment passed':'Complete the quiz and submit again.'));
-                if(success&&document.contains(editor)){state.passed=true;save()}
+                if(success&&document.contains(editor)){state.passed=true;save(true)}
             }else status.textContent=intro+(report.inputs?'Input '+report.inputs+'\n':'')+(report.error||'Expected '+report.expected+'\nReceived '+report.actual);
         }catch(error){status.textContent=intro+error.message}
         finally{buttons.forEach(b=>b.disabled=false)}

@@ -5,9 +5,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 (async () => {
     const root = path.resolve(__dirname, '..');
+    const generated=fs.mkdtempSync(path.join(require('os').tmpdir(),'pyground-test-'));
+    require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tools/applied.py',generated]);
+    require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tests/applied.py',generated]);
+    require('child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['src/pyground_ai.py','--self-test']);
     const server = http.createServer((request, response) => {
-        const filename = path.resolve(root, '.' + new URL(request.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
-        if (!filename.startsWith(root + path.sep) || !fs.existsSync(filename)) return response.writeHead(404).end();
+        const urlPath=new URL(request.url,'http://localhost').pathname;
+        const applied=/^\/curriculum\/applied(?:-\d+-[0-9a-f]+)?\.json$/.test(urlPath);
+        const filename = applied ? path.join(generated,path.basename(urlPath)) : path.resolve(root, '.' + new URL(request.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
+        if (!applied && !filename.startsWith(root + path.sep) || !fs.existsSync(filename)) return response.writeHead(404).end();
         response.setHeader('Content-Type', {'.wasm':'application/wasm','.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css'}[path.extname(filename)] || 'application/octet-stream');
         fs.createReadStream(filename).pipe(response);
     });
@@ -32,6 +38,19 @@ const path = require('node:path');
         await page.reload();
         await page.getByText(/Previously passed/).waitFor();
         await page.goto(base+'#topic/1');
+        await page.getByText('200 problems',{exact:false}).first().waitFor();
+        assert.equal(await page.locator('#rows .problem').count(),200);
+        await page.goto(base+'#practice/4501');
+        await page.getByRole('heading',{name:/12\. /}).first().waitFor();
+        await page.getByRole('button',{name:'Solution',exact:true}).click();
+        await page.getByRole('button',{name:'Reveal full solution'}).click();
+        await page.getByRole('textbox',{name:'Python code editor',exact:true}).fill(await page.locator('#brief pre').innerText());
+        await page.locator('#submit').click();
+        await page.getByText('Accepted · 50 / 50 passed',{exact:true}).waitFor();
+        await page.goto(base+'#labs/65');
+        await page.locator('#parameter').fill('0.5');
+        assert.match(await page.locator('#mathPlot').innerText(),/New loss · 0/);
+        await page.goto(base+'#archive/1');
         await page.locator('details.prior summary').first().waitFor();
         await page.locator('#search').fill('branching revision history');
         assert.ok(await page.locator('#rows .problem').count()>0);
@@ -74,7 +93,7 @@ const path = require('node:path');
         await page.goto(base+'#day/10');
         assert.equal(await page.getByRole('textbox',{name:'Python code editor'}).inputValue(),'# restored locally');
         await page.goto(base+'#topics');
-        await page.getByText('22 topics · 3,758 practice questions',{exact:true}).waitFor();
+        await page.getByText('22 topics · 4,400 practice questions',{exact:true}).waitFor();
         const videos = page.getByRole('link',{name:'Video tutorial',exact:true});
         assert.equal(await videos.count(),22);
         const ids = new Set();
@@ -214,7 +233,7 @@ const path = require('node:path');
         assert.equal(await page.locator('#experimentOutput mark').count(),2);
         for (const width of [320,768,1024]) {
             await page.setViewportSize({width,height:900});
-            for (const route of ['#home','#assessment','#assessment/day7','#assessment/topic4','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
+            for (const route of ['#home','#labs','#labs/79','#labs/model','#labs/digits','#assessment','#assessment/day7','#assessment/topic4','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
                 await page.goto(base+route);
                 await page.getByRole('heading').first().waitFor();
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route);
@@ -255,5 +274,5 @@ const path = require('node:path');
         await page.getByText('Could not reach the account service. Check your connection.',{exact:true}).waitFor();
         assert.equal(await page.locator('#profileName').innerText(),'Ada Lovelace');
         console.log('Passed execution, Shift+Enter, drafts, responsive layouts and sign-in form checks');
-    } finally { await browser.close(); server.close(); }
+    } finally { await browser.close(); server.close(); for(const item of fs.readdirSync(generated))fs.unlinkSync(path.join(generated,item)); fs.rmdirSync(generated); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

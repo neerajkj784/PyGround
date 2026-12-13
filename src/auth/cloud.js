@@ -33,7 +33,7 @@
             if (current?.uid !== user.uid) location.reload();
         });
         const collection = store.collection(db,"learners",user.uid,"problems");
-        let status = "Connecting to account";
+        let status = "Connecting to account", serverReady=false;
         const notify = () => window.dispatchEvent(new Event("pyground-sync"));
         await new Promise((resolve,reject) => {
             store.onSnapshot(collection,{includeMetadataChanges:true},snapshot => {
@@ -42,6 +42,7 @@
                     if (change.type === "removed") delete records[id];
                     else records[id] = change.doc.data();
                 }
+                if(!snapshot.metadata.fromCache)serverReady=true;
                 status = snapshot.metadata.hasPendingWrites ? "Changes waiting to sync" :
                     snapshot.metadata.fromCache ? "Showing saved device copy" : "Synced to your account";
                 notify();
@@ -49,7 +50,7 @@
             }, error => {status="Account sync unavailable"; notify(); reject(error);});
         });
         return {
-            uid:user.uid, get status(){return status;},
+            uid:user.uid, get serverReady(){return serverReady;}, get status(){return status;},
             save(day,code,completed) {
                 if (auth.currentUser?.uid !== user.uid) throw Error("Sign in again before saving.");
                 const update = completed ? {code,completed:true} : {code};
