@@ -85,20 +85,17 @@ function backupView(){
 
 // Project day, name, assignment, optional dependencies, starter and independent checks.
 const localProjects = [
-[10,'Café checkout','Read prices until a blank line and print the total with two decimal places. Finish the total function first.','',`def total(prices):
-    # Return the sum rounded to cents.
-    raise NotImplementedError
+[10,'Café checkout','Read two prices on separate lines. Print their total rounded to two decimal places. For 2.50 and 1.25 print 3.75.','',`first = float(input())
+second = float(input())
+# Replace zero with the rounded total.
+print(0)
+`,`import subprocess
+import sys
 
-if __name__ == "__main__":
-    prices = []
-    while True:
-        item = input("Price or Enter to finish: ")
-        if not item:
-            break
-        prices.append(float(item))
-    print(f"{total(prices):.2f}")
-`,`assert total([]) == 0
-assert total([1.111, 2.222]) == 3.33`],
+for prices, expected in [("2.50\\n1.25\\n", "3.75"), ("1.111\\n2.222\\n", "3.33"), ("0\\n4\\n", "4.0")]:
+    result = subprocess.run([sys.executable, "project.py"], input=prices, text=True, capture_output=True, check=True, timeout=5)
+    assert result.stdout.strip() == expected
+`],
 [20,'Turtle pattern','Draw a regular polygon. Return the exterior angle for polygons with at least three sides.','',`def turn(sides):
     raise NotImplementedError
 
@@ -211,12 +208,25 @@ if __name__ == "__main__":
 assert retrieve("Tokyo", []) == "Unknown"
 assert summarize("one") == "Example evidence: one"`]
 ];
+const projectNotes = {
+    10:'input() reads one line of text. float converts it into a decimal number. For example, float("1.25") gives 1.25. Add the prices before rounding with round(value, 2).',
+    20:'A full turn is 360 degrees. Divide it equally among the sides. import turtle loads drawing tools. input can display a prompt. range(sides) repeats the loop once per side and _ holds an unused counter. forward draws a line, left turns by an angle and done keeps the window open.',
+    30:'Get minutes with // 60 and remaining seconds with % 60. str(5).zfill(2) gives "05". Join fields with a colon. Tk opens a window. Label adds text, pack places it, config updates it and after schedules the next call in milliseconds. mainloop handles window events.',
+    40:'An endpoint answers a request at a particular path. Flask creates a web app. The @app.get line connects a path to the function below it. request.args holds query fields. Flask turns the returned dictionary into a structured response. Use split and len to count words.',
+    50:'StringIO lets read_csv read a table from text. A pandas DataFrame holds rows and columns. dropna removes rows with missing values. groupby("station") groups rows, ["value"] selects the numeric column, mean() averages each group and to_dict() produces a dictionary.',
+    60:'LinearRegression().fit(rows, targets) fits a line. Each row is a list of features. predict([[x]]) estimates one observation. Select element zero to get the number. The tests allow an error below 1e-6, or one millionth.',
+    70:'An epoch is a training pass. Keep a running total of losses and divide by the count so far at each step. In matplotlib, plot adds a line, xlabel names the horizontal axis, legend displays labels and show opens the chart.',
+    80:'Use lower and split to clean text. " ".join(words) puts one space between words. Selenium controls a browser. A with block closes it automatically. get opens the supplied page. The h1 tag marks a heading. find_element selects it and .text reads its contents.',
+    90:'EmailMessage builds a draft. Assign the subject with a dictionary-style key and set_content supplies the body. Check strip() to skip blank entries and use a newline as the join separator.',
+    100:'Compare lowercase strings with in for a substring match. return stops the function on the first match. The optional model defaults to None. The star expands command-line arguments from sys.argv. json.dumps and encode turn a request into bytes. urlopen sends it to a local service, with closes the response and json.load reads it.'
+};
 function projectTest(p){
+    if(p[0]===10)return 'def test_checkout():\n    '+p[5].trimEnd().split('\n').join('\n    ')+'\n';
     return 'from project import '+p[4].split('(')[0].slice(4)+(p[0]===100?', summarize':'')+'\n\ndef test_project():\n    '+p[5].split('\n').join('\n    ')+'\n';
 }
 function projectsView(){
-    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Build on your computer</h1><p>Use a separate folder for each project. Download both files into that folder. Open a terminal there, install the listed packages once, and edit project.py. The starter deliberately leaves a function unfinished. Run the tests until they pass, then run the full program.</p>'+
-    localProjects.map(([day,name,task,pkg],i)=>'<article class="worked"><a href="#day/'+day+'">Day '+day+'</a><h2>'+esc(name)+'</h2><p>'+esc(task)+'</p><pre>python -m pip install pytest '+pkg+'\npython -m pytest -q\npython project.py</pre><div class="studyLinks"><button data-starter="'+i+'">Download project.py</button><button data-tests="'+i+'">Download test_project.py</button></div></article>').join('')+'</div></section>';
+    app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Build on your computer</h1><p>Use a separate folder for each project. Download both files into that folder. Open a terminal there, install the listed packages once, and edit project.py. The test file is an automatic checker. You only need to edit project.py. Run the tests until they pass, then run the full program.</p>'+
+    localProjects.map(([day,name,task,pkg],i)=>'<article class="worked"><a href="#day/'+day+'">Day '+day+'</a><h2>'+esc(name)+'</h2><p>'+esc(projectNotes[day])+'</p>'+(day===10?'':'<p>Replace raise NotImplementedError with your function body. This placeholder stops unfinished code. The __name__ check runs the demo only when you start the file directly.</p>')+'<p>'+esc(task)+'</p><pre>python -m pip install pytest '+pkg+'\npython -m pytest -q\npython project.py</pre><div class="studyLinks"><button data-starter="'+i+'">Download project.py</button><button data-tests="'+i+'">Download test_project.py</button></div></article>').join('')+'</div></section>';
     app.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>downloadFile('project.py',localProjects[b.dataset.starter][4]));
     app.querySelectorAll('[data-tests]').forEach(b=>b.onclick=()=>downloadFile('test_project.py',projectTest(localProjects[b.dataset.tests])));
 }
