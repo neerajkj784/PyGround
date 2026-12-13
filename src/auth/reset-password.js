@@ -9,7 +9,7 @@
         button.textContent = 'Sending…';
         notice.textContent = '';
         try {
-            const {auth, authSdk} = await window.fieldworkAccount.connect();
+            const {auth, authSdk} = await window.pygroundAccount.connect();
             await authSdk.sendPasswordResetEmail(auth, form.elements.email.value.trim());
             notice.textContent = 'If an account uses this email, you’ll receive a password reset link. Check your inbox and spam folder.';
         } catch (error) {

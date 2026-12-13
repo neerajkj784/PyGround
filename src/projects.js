@@ -8,7 +8,7 @@ function guestSnapshot(){
     const entries={};
     for(let i=0;i<localStorage.length;i++){
         const key=localStorage.key(i);
-        if(!/^(?:pyground-practice-date-\d+|pyground-reviews-guest|pyground-lab-guest-\d+-(?:predict|debug|program|blank|extra)|pyground-experiment-guest-#(?:theory|project)\/[\w/-]+|pyground-last-problem)$/.test(key))continue;
+        if(!/^(?:pyground-practical-v1-guest-(?:day|topic)\d+|pyground-practice-date-\d+|pyground-reviews-guest|pyground-lab-guest-\d+-(?:predict|debug|program|blank|extra)|pyground-experiment-guest-#(?:theory|project)\/[\w/-]+|pyground-last-problem)$/.test(key))continue;
         entries[key]=localStorage.getItem(key);
     }
     for(const q of days){
@@ -33,6 +33,12 @@ function backupPlan(data,existing){
                 if(row.completed&&!old.completed)writes.push([key,JSON.stringify({...old,completed:true})]);
                 continue;
             }
+        }else if(key.startsWith('pyground-practical-v1-guest-')){
+            const id=key.slice('pyground-practical-v1-guest-'.length), row=JSON.parse(value);
+            if(!examFor(id)||!row||typeof row.code!=='string'||row.code.length>24000||typeof (row.passed??false)!=='boolean')throw Error('Invalid assessment backup.');
+            const old=JSON.parse(existing[key]||'{}');
+            writes.push([key,JSON.stringify({code:old.code??row.code,passed:!!(old.passed||row.passed)})]);
+            continue;
         }else if(key==='pyground-reviews-guest'){
             const reviews=JSON.parse(value);
             if(!reviews||Object.getPrototypeOf(reviews)!==Object.prototype)throw Error('Invalid reviews.');
@@ -220,13 +226,109 @@ const projectNotes = {
     90:'EmailMessage builds a draft. Assign the subject with a dictionary-style key and set_content supplies the body. Check strip() to skip blank entries and use a newline as the join separator.',
     100:'Compare lowercase strings with in for a substring match. return stops the function on the first match. The optional model defaults to None. The star expands command-line arguments from sys.argv. json.dumps and encode turn a request into bytes. urlopen sends it to a local service, with closes the response and json.load reads it.'
 };
+// A separate portfolio track reuses the two-file project format.
+const portfolio = [
+[29,'Signal hunt','Build a number guessing game. Return "higher", "lower" or "found" by comparing a guess with the secret. The loop allows six attempts. random.randint includes both endpoints. Enter a whole number on each turn.','',`def hint(guess, secret):
+    raise NotImplementedError
+
+if __name__ == "__main__":
+    import random
+    secret = random.randint(1, 50)
+    for turn in range(6):
+        result = hint(int(input("Guess 1 to 50: ")), secret)
+        print(result)
+        if result == "found":
+            break
+    print("Signal at", secret)
+`,`assert hint(5, 7) == "higher"
+assert hint(9, 7) == "lower"
+assert hint(7, 7) == "found"`],
+[35,'Study planner','Use Tkinter to make a study planner. Return a trimmed list of unique nonblank task names in their original order. Entry.get reads input and Listbox.insert displays a row.','',`def clean(tasks):
+    raise NotImplementedError
+
+if __name__ == "__main__":
+    import tkinter as tk
+    root = tk.Tk()
+    root.title("Study planner")
+    field = tk.Entry(root)
+    field.pack()
+    box = tk.Listbox(root)
+    box.pack()
+    def add():
+        tasks = clean(list(box.get(0, "end")) + [field.get()])
+        box.delete(0, "end")
+        for task in tasks:
+            box.insert("end", task)
+        field.delete(0, "end")
+    tk.Button(root, text="Add task", command=add).pack()
+    root.mainloop()
+`,`assert clean([" B ", "A", "B", " "]) == ["B", "A"]
+assert clean([]) == []`],
+[44,'Book catalogue scraper','Parse the sample HTML locally with BeautifulSoup. Use select("article h2") and get_text(strip=True) to extract nonempty book headings in order. Try a saved HTML file as the optional command-line argument.','beautifulsoup4',`def headings(html):
+    from bs4 import BeautifulSoup
+    page = BeautifulSoup(html, "html.parser")
+    raise NotImplementedError
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    html = "<article><h2>Orchard</h2></article>"
+    if len(sys.argv) > 1:
+        html = Path(sys.argv[1]).read_text(encoding="utf-8")
+    print(headings(html))
+`,`assert headings("<h2>Skip</h2><article><h2> Sea </h2><h2> </h2></article>") == ["Sea"]
+assert headings("<article><h2>A</h2><h2>B</h2></article>") == ["A","B"]
+assert headings("") == []`],
+[57,'Flower field notebook','Explore the Iris measurements. Select the species and sepal length (cm) columns, drop missing rows and return a dictionary of mean lengths by species. The demo creates a Seaborn box plot. Compare the medians with your means.','seaborn pandas matplotlib scikit-learn',`def summarize_flowers(frame):
+    raise NotImplementedError
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_iris
+    import seaborn as sns
+    import matplotlib.pyplot as plt
+    data = load_iris(as_frame=True)
+    frame = data.frame.copy()
+    frame["species"] = data.target_names[data.target]
+    print(summarize_flowers(frame))
+    sns.boxplot(data=frame, x="species", y="sepal length (cm)")
+    plt.tight_layout()
+    plt.savefig("flowers.png")
+    plt.show()
+`,`import pandas as pd
+frame = pd.DataFrame({"species":["A","B","A","B"],"sepal length (cm)":[4,7,6,None]})
+assert summarize_flowers(frame) == {"A":5,"B":7}
+assert summarize_flowers(frame.iloc[:0]) == {}`],
+[68,'Model evaluation report','Fit a StandardScaler and LogisticRegression in a scikit-learn pipeline on training rows only. Return the fitted pipeline. The demo predicts held-out wine classes and prints precision, recall and F1 by class. F1 combines precision and recall using their harmonic mean.','scikit-learn',`def train_model(features, labels):
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LogisticRegression
+    # Compose the scaler and classifier, then call fit(features, labels).
+    raise NotImplementedError
+
+if __name__ == "__main__":
+    from sklearn.datasets import load_wine
+    from sklearn.model_selection import train_test_split
+    from sklearn.metrics import classification_report
+    x, y = load_wine(return_X_y=True)
+    a, b, c, d = train_test_split(x, y, random_state=42, stratify=y)
+    model = train_model(a, c)
+    print(classification_report(d, model.predict(b)))
+`,`from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+model = train_model([[0],[1],[9],[10]], [0,0,1,1])
+assert isinstance(model, Pipeline)
+assert isinstance(model.steps[0][1], StandardScaler)
+assert isinstance(model.steps[-1][1], LogisticRegression)
+assert list(model.predict([[0],[10]])) == [0,1]`]
+];
 function projectTest(p){
     if(p[0]===10)return 'def test_checkout():\n    '+p[5].trimEnd().split('\n').join('\n    ')+'\n';
     return 'from project import '+p[4].split('(')[0].slice(4)+(p[0]===100?', summarize':'')+'\n\ndef test_project():\n    '+p[5].split('\n').join('\n    ')+'\n';
 }
 function projectsView(){
     app.innerHTML=toolbar()+'<section class="library box reader"><div class="body"><h1>Build on your computer</h1><p>Use a separate folder for each project. Download both files into that folder. Open a terminal there, install the listed packages once, and edit project.py. The test file is an automatic checker. You only need to edit project.py. Run the tests until they pass, then run the full program.</p>'+
-    localProjects.map(([day,name,task,pkg],i)=>'<article class="worked"><a href="#day/'+day+'">Day '+day+'</a><h2>'+esc(name)+'</h2><p>'+esc(projectNotes[day])+'</p>'+(day===10?'':'<p>Replace raise NotImplementedError with your function body. This placeholder stops unfinished code. The __name__ check runs the demo only when you start the file directly.</p>')+'<p>'+esc(task)+'</p><pre>python -m pip install pytest '+pkg+'\npython -m pytest -q\npython project.py</pre><div class="studyLinks"><button data-starter="'+i+'">Download project.py</button><button data-tests="'+i+'">Download test_project.py</button></div></article>').join('')+'</div></section>';
-    app.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>downloadFile('project.py',localProjects[b.dataset.starter][4]));
-    app.querySelectorAll('[data-tests]').forEach(b=>b.onclick=()=>downloadFile('test_project.py',projectTest(localProjects[b.dataset.tests])));
+    localProjects.concat(portfolio).map(([day,name,task,pkg],i)=>(i===10?'<h2>Portfolio projects</h2>':'')+'<article class="worked"><a href="#day/'+day+'">Day '+day+'</a><h2>'+esc(name)+'</h2><p>'+esc(projectNotes[day]||'Use the included example to test your work on your computer.')+'</p>'+(day===10?'':'<p>Replace raise NotImplementedError with your function body. This placeholder stops unfinished code. The __name__ check runs the demo only when you start the file directly.</p>')+'<p>'+esc(task)+'</p><pre>python -m pip install pytest '+pkg+'\npython -m pytest -q\npython project.py</pre><div class="studyLinks"><button data-starter="'+i+'">Download project.py</button><button data-tests="'+i+'">Download test_project.py</button></div></article>').join('')+'</div></section>';
+    app.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>downloadFile('project.py',localProjects.concat(portfolio)[b.dataset.starter][4]));
+    app.querySelectorAll('[data-tests]').forEach(b=>b.onclick=()=>downloadFile('test_project.py',projectTest(localProjects.concat(portfolio)[b.dataset.tests])));
 }

@@ -58,7 +58,7 @@ function activityPanel() {
 const guestDayPrefix = "pyground-practice-date-";
 async function startActivity() {
     if (window.offlineStudio?.account) {
-        const {db, store} = await window.fieldworkAccount.connect();
+        const {db, store} = await window.pygroundAccount.connect();
         activityStore = store;
         activityCollection = store.collection(db, "learners", window.offlineStudio.account.uid, "practiceDays");
         store.onSnapshot(activityCollection, snapshot => {
@@ -153,7 +153,7 @@ function showResults(id){
     if(data.message){box.textContent=data.message;return}
     const count=data.results.filter(r=>r.passed).length;
     const firstFailure = data.results.find(r=>!r.passed);
-    box.innerHTML='<p class="'+(count===data.results.length?'ok':'fail')+'">'+(data.completed?'Accepted · ':data.sample?'Run · ':'Submission · ')+count+' / '+data.results.length+' passed</p>'+(firstFailure?'<aside class="prior"><strong>What to try next</strong><p>'+esc(failureAdvice(firstFailure))+'</p></aside>':'')+data.results.map((r,i)=>'<details '+(!r.passed?'open':'')+'><summary>Case '+(i+1)+' · '+(r.passed?'Passed':'Try again')+'</summary><pre class="case">'+esc('Input: '+r.call+'\nExpected: '+r.expected_text+'\n'+(r.error || 'Actual: '+r.actual)+(r.output?'\nConsole: '+r.output:''))+'</pre></details>').join('')+(data.completed ? continuation(id) : "");
+    box.innerHTML='<p class="'+(count===data.results.length?'ok':'fail')+'">'+(data.completed?'Accepted · ':data.sample?'Run · ':'Submission · ')+count+' / '+data.results.length+' passed</p>'+(data.benchmark?'<p class="muted">Includes '+data.benchmark.count+' scale test(s) at 20,000 units · '+data.benchmark.elapsed+' ms for this submission including worker overhead. Times vary by device.</p>':'')+(firstFailure?'<aside class="prior"><strong>What to try next</strong><p>'+esc(failureAdvice(firstFailure))+'</p></aside>':'')+data.results.map((r,i)=>'<details '+(!r.passed?'open':'')+'><summary>Case '+(i+1)+' · '+(r.passed?'Passed':'Try again')+'</summary><pre class="case">'+esc('Input: '+r.call+'\nExpected: '+r.expected_text+'\n'+(r.error || 'Actual: '+r.actual)+(r.output?'\nConsole: '+r.output:''))+'</pre></details>').join('')+(data.completed ? continuation(id) : "");
 }
 async function execute(id,action){
     if(busy.has(id))return;
@@ -197,6 +197,13 @@ function progressLabel(question){
 }
 function continuation(id){
     const question=days[id-1], bank=bankFor(question), next=bank[bank.indexOf(question)+1];
+    if(!question.topic && (id%7===0||id===100))return examLink(examFor('day'+id));
+    if(question.topic){
+        const skill=q=>q.title.split(' · ')[0];
+        const first=bank.filter((q,i)=>bank.findIndex(x=>skill(x)===skill(q))===i);
+        const following=first[first.findIndex(q=>skill(q)===skill(question))+1];
+        return following?'<a class="button" href="'+dayLink(following.id)+'">Next skill · '+esc(skill(following))+' →</a>':examLink(examFor('topic'+question.topic));
+    }
     if(!next || next.topic!==question.topic) return "";
     const label=question.topic?"Next question":"Continue to day "+next.id;
     return '<a class="button" href="'+dayLink(next.id)+'">'+label+' →</a>';
@@ -227,7 +234,7 @@ function landing(){
         [18,"Language models","Follow text from tokens to predictions and causal attention.","[ ]"]
     ];
     app.innerHTML = `<div class="fieldHome">
-      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a><a href="#reviews">Reviews</a><a href="#project">Movie project</a><a href="#projects">Local projects</a>${window.offlineStudio.account?'':'<a href="#backup">Backup</a>'}${accountLink()}</nav></header>
+      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a><a href="#assessment">Assessments</a><a href="#reviews">Reviews</a><a href="#project">Movie project</a><a href="#projects">Local projects</a>${window.offlineStudio.account?'':'<a href="#backup">Backup</a>'}${accountLink()}</nav></header>
       <section class="fieldHero"><div class="heroCopy"><h1>Learn Python,<br><em>one day at a time.</em></h1>
       <p>Write your first line of Python, then build toward data science, machine learning and AI agents through daily practice.</p>
       <div class="heroActions"><a class="startLesson" href="${next?dayLink(next.id):'#path'}">${next && (recent || draft || solved) ? "Continue learning" : esc(nextLabel)}</a><a class="seePath" href="#path">Explore the path</a></div>
@@ -471,11 +478,21 @@ function pathView(topic){
     const bank = topic ? topicGroups.get(topic) : days.slice(0,100);
     const title = topic ? bank[0].track : "100 Days of Python";
     app.innerHTML=toolbar()+'<section class="library box"><div class="body">'+(topic?'<a href="#topics" class="muted">← Topic index</a>':'')+'<h1>'+esc(title)+'</h1><div class="muted">'+progressLabel(bank[0])+'</div><div class="filters"><input id="search" type="search" placeholder="Search questions" aria-label="Search questions"><select id="level" aria-label="Filter by difficulty"><option value="">All difficulties</option>'+levels.map(level=>'<option>'+level+'</option>').join("")+'</select><select id="status" aria-label="Filter by status"><option>All statuses</option><option>Unsolved</option><option>Solved</option></select></div><div id="rows"></div></div></section>';
-    if(topic) $(".library h1").insertAdjacentHTML("afterend",studyNavigation(topic,'topic'));
+    const families = new Map();
+    for(const d of bank){
+        const key=d.title.split(' · ')[0];
+        if(!families.has(key))families.set(key,[]);
+        families.get(key).push(d);
+    }
+    $(".library h1").insertAdjacentHTML("afterend",topic?
+        studyNavigation(topic,'topic')+'<p>'+examLink(examFor('topic'+topic))+'</p><p>Start with one exercise per skill. Expand a skill for variations or search all exercises below.</p>':
+        '<p><a class="button" href="#assessment">Weekly assessments and final exam →</a></p>');
     function filter(){
         const term=$("#search").value.trim().toLowerCase(),level=$("#level").value,status=$("#status").value;
         const visible=bank.filter(d=>((d.number||d.id)+" "+d.title+" "+d.track).toLowerCase().includes(term) && (!level || difficulty(d.id)===level) && (status==="All statuses" || complete(d.id)===(status==="Solved")));
-        $("#rows").innerHTML=visible.map(d=>'<a class="problem" href="'+dayLink(d.id)+'"><span>'+ (complete(d.id)?'✓':'○')+'</span><span>'+(d.number||d.id)+'. '+esc(d.title)+'</span><span class="muted">'+esc(d.track)+'</span><span class="'+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span></a>').join("") || "No matching questions.";
+        const problem=d=>'<a class="problem" href="'+dayLink(d.id)+'"><span>'+ (complete(d.id)?'✓':'○')+'</span><span>'+(d.number||d.id)+'. '+esc(d.title)+'</span><span class="muted">'+esc(d.track)+'</span><span class="'+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span></a>';
+        const group=topic&&!term&&!level&&status==='All statuses';
+        $("#rows").innerHTML=(group?Array.from(families.values(),items=>problem(items[0])+(items.length>1?'<details class="prior"><summary>'+esc(items[0].title.split(' · ')[0])+' · '+(items.length-1)+' variations</summary>'+items.slice(1).map(problem).join('')+'</details>':'')).join(''):visible.map(d=>problem(d)+(!topic&&(d.id%7===0||d.id===100)?'<p>'+examLink(examFor('day'+d.id))+'</p>':'')).join('')) || 'No matching questions.';
     }
     $("#search").oninput=filter;$("#status").onchange=filter;$("#level").onchange=filter;filter();
 }
@@ -545,6 +562,7 @@ async function route(){
     if(view==="topics"){topicIndex();return}
     if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id),level);return}
     if(view==="lab" && /^[1-9]\d?$|^100$/.test(id)){labView(Number(id),level);return}
+    if(view==="assessment"){practicalView(id);return}
     if(view==="projects"){
         projectsView();
         if(/^(?:[1-9]0|100)$/.test(id))app.querySelectorAll('[data-starter]')[Number(id)/10-1]?.closest('article')?.scrollIntoView();
@@ -577,7 +595,7 @@ async function route(){
     else location.replace(dayLink((days.slice(0,100).find(d=>!complete(d.id))||days[99]).id));
 }
 
-window.addEventListener("fieldwork-sync",()=>{
+window.addEventListener("pyground-sync",()=>{
     if(!days) return;
     updateActivity();
     const status=document.getElementById("cloudStatus");

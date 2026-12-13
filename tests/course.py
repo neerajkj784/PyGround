@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import subprocess
+import time
 
 data = json.loads(subprocess.check_output(["node", "tests/course.cjs"]))
 syntax = {
@@ -56,7 +57,30 @@ for i, (lab, good, broken, answer, starter) in enumerate(data["labs"], 1):
     except (ArithmeticError, ValueError, IndexError):
         failed = True
     assert failed, i
+for day, cases in data["suites"]:
+    source = data["labs"][day-1][3]
+    with open("curriculum/lessons.json", encoding="utf8") as file:
+        names = json.load(file)[day-1]["args"].split(",")
+    for case in cases:
+        answers = []
+        scope = dict(zip(map(str.strip, names), case["args"]))
+        start = time.perf_counter()
+        exec(source, {**scope, "print":answers.append})
+        elapsed = time.perf_counter()-start
+        assert answers == [case["expected"]], (day, case["label"])
+        assert elapsed < 5, (day, elapsed)
+        print(f"Day {day} scale check {case['label']} {elapsed:.4f}s")
+for name, science, solution, starter_code, sample, quiz_count in data["assessmentTests"]:
+    for index, program in enumerate([solution, starter_code, sample]):
+        compile(program, "assessment.py", "exec")
+        if science:
+            continue  # Exercised separately in the science worker.
+        result = io.StringIO()
+        with contextlib.redirect_stdout(result):
+            exec(program, {})
+        report = json.loads(result.getvalue())
+        assert bool(report.get("passed")) == (index != 1), (name, index, report)
 for starter, tests in data["projects"]:
     compile(starter, "project.py", "exec")
     compile(tests, "test_project.py", "exec")
-print("Checked 100 lesson sequences and examples, 5000 program cases, 100 broken programs, guest imports and 10 project file pairs")
+print("Checked 100 lesson sequences and examples, 5000 program cases, 100 broken programs, guest imports and 15 project file pairs and 33 core practicals")

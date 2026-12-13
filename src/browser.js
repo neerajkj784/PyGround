@@ -261,6 +261,25 @@ const skillHints = {
     "Stack heights": "Keep a separate cumulative base for each bar and advance it after placing each segment.",
     "Line gaps": "Treat a missing value as a break in the line. Preserve zero readings and avoid joining across missing points."
 };
+    // Generate only on submission. The core worker enforces its normal execution limit.
+const largeSuites = {
+    16:n=>[[[Array.from({length:n},(_,i)=>i%2?'a':'b')],{a:n/2,b:n/2},'alternating votes a and b']],
+    17:n=>[[[Array.from({length:n},(_,i)=>'guest'+(i%(n/2)))],n/2,'two copies of each name']],
+    21:n=>[[[Array.from({length:n},(_,i)=>i),n-1],n-1,'last value in ascending range']],
+    23:n=>[[['A'.repeat(n)+'b'+'a'.repeat(n)],true,'mixed-case palindrome']],
+    24:n=>[[[Array.from({length:n},(_,i)=>'item'+i%100)],Array.from({length:100},(_,i)=>'item'+i),'100 rotating labels']],
+    25:n=>[[[Array.from({length:n},(_,i)=>'a'+i),Array.from({length:n},(_,i)=>'b'+i)],[],'disjoint inventories']],
+    26:n=>{const values=Array.from({length:n},(_,i)=>i);return [[[values,-1],false,'range starting at zero, target −1'],[[values,2*n-3],true,'last two distinct values']]},
+    27:n=>[[['('.repeat(n)+')'.repeat(n)],true,'deep balanced nesting'],[[')('.repeat(n)],false,'invalid first close']],
+    28:n=>[[[Array.from({length:n},(_,i)=>2*i),2*n-1],false,'odd target after even range']],
+    29:n=>[[[Array(n).fill(1),n-1],[n-1,n-1],'all ones, width one below length']],
+    30:n=>[[[Object.fromEntries(Array.from({length:n},(_,i)=>['s'+i,['s'+(i+1),'s0']])),'s0','s'+n],n,'chain with cycles back to start']],
+    83:n=>[[[['blue'],Array.from({length:n},(_,i)=>[i===n-1?'blue':'red']),1],[n-1],'only last document matches']],
+    95:n=>[[[Array.from({length:n},(_,i)=>({id:i,needs:i?[i-1]:[]}))],true,'ordered dependency chain']]
+};
+function loadCases(day,size=20000){
+    return (largeSuites[day]?.(size)||[]).map(([args,expected,label])=>({args,expected,label}));
+}
     const initial = {};
     let lessons, account;
     async function load(name) {
@@ -304,12 +323,12 @@ const skillHints = {
         const [daily, bank, theory] = await Promise.all(["lessons.json", manifest || "topics.json", "theory.json"].map(load));
         files=bank.topics;
         lessons = files ? daily.concat(bank.list) : daily.concat(bank, window.expandTopicQuestions(bank));
-        account = await fieldworkAccount.openProgress(initial);
+        account = await pygroundAccount.openProgress(initial);
         for (const lesson of lessons) {
             const value = !account && (localStorage.getItem(prefix + lesson.id) ?? localStorage.getItem("python-fieldwork-v1-day-" + lesson.id));
             if (value) initial[lesson.id] = JSON.parse(value);
             if (!files || !lesson.topic) prepare(lesson);
-            if(lesson.id===26)lesson.caseCount+=2;
+            if(largeSuites[lesson.id])lesson.caseCount+=loadCases(lesson.id,4).length;
         }
         Object.assign(saved, JSON.parse(JSON.stringify(initial)));
         return {days: lessons, progress: initial, theory};
@@ -338,26 +357,30 @@ const skillHints = {
         save(day,code).catch(() => {});
         const lesson = lessons[day-1];
         let cases = action === "run" ? [lesson.sample] : lesson.cases;
-        if(action==='submit' && day===26){
-            const values=Array.from({length:20000},(_,i)=>i);
-            cases=cases.concat([{args:[values,-1],expected:false},{args:[values,39997],expected:true}]);
-        }
+        const extra=action==='submit'?loadCases(day):[];
+        if(extra.length)cases=cases.concat(extra);
         const programs=window.programs;
         const script=day!==1 && programs;
         const payloadCode=script && !programs.legacy(code)?programs.wrap(lesson,code):code;
         const example=action==='run' && sample ? {...sample,call:script?'solve('+sample.call+')':sample.call} : null;
+        const started=performance.now();
         const results = await runPython({day,code:payloadCode,cases,python_sample:example});
-        if(day===26 && action==='submit') for(const row of results.slice(-2)) row.call='solve(list(range(20000)), '+row.args[1]+')';
+        const elapsed=Math.round(performance.now()-started);
         if(script) for(const row of results){
             row.call=programs.display(lesson,row.call);
             if(row.error?.startsWith('Invalid testcase.'))row.error='Enter Python values in order, separated by commas. Put quotes around text. Use a Python value for the expected output.';
         }
+        extra.forEach((item,i)=>{
+            const row=results[results.length-extra.length+i];
+            row.call='Scale test · 20,000 units · '+item.label;
+            delete row.args;
+        });
         const completed=action==="submit" && results.every(row=>row.passed);
         if(completed) save(day,code,true).catch(() => {});
-        return {results,completed};
+        return {results,completed,benchmark:extra.length?{elapsed,count:extra.length}:null};
     }
     window.offlineStudio={data,save,post,openTopic,get account(){return account;}};
     window.addEventListener("storage", event=>{
-        if(event.key===fieldworkAccount.marker) location.reload();
+        if(event.key===pygroundAccount.marker) location.reload();
     });
 })();

@@ -35,7 +35,7 @@ test('cloud save failures propagate but pending writes do not block execution', 
     const account={save:()=>mode==='pending'?new Promise(()=>{}):Promise.reject(Error('sync denied'))};
     const context={window:{addEventListener() {},pygroundRunner:{warm(){},run:async()=>[{passed:true}]}},
         location:{hash:''},localStorage:{getItem(){return null;}},
-        fieldworkAccount:{openProgress:async()=>account},
+        performance,pygroundAccount:{openProgress:async()=>account},
         fetch:async url=>({ok:true,json:async()=>url.endsWith('lessons.json')?[{id:1,cases:[{args:[],expected:''}]}]:[]})};
     vm.runInNewContext(fs.readFileSync('src/extra-questions.js','utf8'),context);
     vm.runInNewContext(fs.readFileSync('src/browser.js','utf8'),context);
