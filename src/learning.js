@@ -3,8 +3,8 @@ function failureAdvice(row) {
         const tips = {SyntaxError: 'Check punctuation, quotes and the colon after a function or loop.', IndentationError: 'Indent the statements inside each function, condition and loop consistently.', NameError: 'Check the spelling of the variable and assign it a value before using it.', TypeError: 'Check the types of the values you combine and the arguments passed to the function.', IndexError: 'A list of length n has indexes from 0 to n - 1. Check empty lists too.', KeyError: 'Check that the dictionary contains this key before reading it.'};
         return tips[row.error.split(':')[0]] || 'Read the error and line number, then run the smallest input that reproduces it.';
     }
-    if (row.actual === 'None') return 'Your function returned None. Use return to send the answer back to the caller. print writes to the console. A function without a return statement returns None.';
-    return 'Trace this input through your code. Compare the expected value with the returned value, including its type, order and punctuation.';
+    if (row.actual === 'None') return 'Your result was None. Check which value you printed. Some methods, including list.sort(), change a value in place and produce None.';
+    return 'Trace this input through your code. Compare the expected value with the printed value, including its type, order and punctuation.';
 }
 const reviewKey = () => 'pyground-reviews-' + (window.offlineStudio?.account?.uid || 'guest');
 let reviewConnection;

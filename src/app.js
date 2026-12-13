@@ -100,8 +100,35 @@ function recordPracticeDay() {
     updateActivity();
 }
 
-const starter = d => d.id === 1 ? '# Change the message inside the quotes.\nprint("Hi!")\n' : "def solve(" + d.args + "):\n    # Write your answer here.\n    pass\n";
-function codeFor(d){return d.id===1 ? d.solution : "def solve("+d.args+"):\n"+d.solution.split("\n").map(l=>"    "+l).join("\n")}
+const starter = d=>window.programs.start(d);
+function draftFor(d){
+    const code=savedCode(d.id);
+    if(d.id===1||!window.programs.legacy(code))return code??starter(d);
+    return starter(d);
+}
+function previousProgram(d,editor){
+    if(d.id===1)return;
+    const key='pyground-prior-'+(window.offlineStudio.account?.uid||'guest')+'-'+d.id;
+    let code=savedCode(d.id);
+    try{
+        if(window.programs.legacy(code)){
+            if(!/^def solve\([^\n]*\):\s*(?:# Write your answer here\.\s*)?pass\s*$/.test(code))localStorage.setItem(key,code);
+        }
+        code=localStorage.getItem(key);
+    }catch{if(window.programs.legacy(code))editor.value=code;return}
+    if(!code||document.getElementById('priorCode'))return;
+    const button=document.createElement('button');
+    button.id='priorCode';
+    button.textContent='Load previous draft';
+    button.onclick=()=>{
+        if(editor.value!==starter(d)&&!confirm('Replace the current editor contents with your previous draft?'))return;
+        editor.value=code;
+        editor.dispatchEvent(new Event('input',{bubbles:true}));
+        button.remove();
+    };
+    document.querySelector('.lang').append(' ',button);
+}
+function codeFor(d){return window.programs.answer(d)}
 async function post(action, day, code){
     return window.offlineStudio.post(action, day, code, custom.get(day));
 }
@@ -406,13 +433,13 @@ function theoryView(topic, requestedLevel){
     const prose=text=>esc(text).replace(/\^([^\^]+)\^/g,"<code>$1</code>");
     const sections=guide.sections.map((part,i)=>'<section id="chapter-'+i+'"><h2>'+esc(part.heading)+'</h2>'+part.paras.map(p=>'<p>'+prose(p)+'</p>').join("")+'</section>').join("");
     const conceptQuestions=days.filter(q=>q.topic===topic).filter(q=>!q.title.includes(" · "));
-    const codeSample=q=>'<pre><code>'+esc(codeFor(q))+'</code></pre><pre class="exampleRun">'+esc(q.sample.call+'\n→ '+q.sample.expected_text)+'</pre>';
+    const codeSample=q=>'<pre><code>'+esc(codeFor(q))+'</code></pre><pre class="exampleRun">'+esc(window.programs.display(q,q.sample.call)+'\n→ '+q.sample.expected_text)+'</pre>';
     const practice=q=>'<a class="theoryLink" href="'+dayLink(canonicalId(q.id))+'">Practice '+esc(q.title)+' →</a>';
     const examples=guide.examples.map(([name,walkthrough])=>{
         const q=conceptQuestions.find(item=>item.title===name);
         return '<section class="worked"><h3>'+esc(name)+'</h3><p>'+prose(walkthrough)+'</p>'+codeSample(q)+practice(q)+'</section>';
     }).join("");
-    const reference=conceptQuestions.map(q=>'<details><summary>'+esc(q.title)+'</summary><p>'+esc(q.task)+'</p>'+codeSample(q)+practice(q)+'</details>').join("");
+    const reference=conceptQuestions.map(q=>'<details><summary>'+esc(q.title)+'</summary><p>'+esc(window.programs.view(q).task)+'</p>'+codeSample(q)+practice(q)+'</details>').join("");
     const checks=guide.checks.map(([prompt,answer])=>'<p>'+prose(prompt)+'</p><details><summary>Reveal answer</summary><p>'+prose(answer)+'</p></details>').join("");
     const names=["Beginner","Intermediate","Advanced","Expert","Skill reference"];
     const keys=["beginner","intermediate","advanced","expert","reference"];
@@ -460,7 +487,7 @@ function lesson(d){
     const sample=d.sample;
     const account=window.offlineStudio?.account;
     const tabs=(items)=>'<div class="tabs">'+items.map(([id,text],i)=>'<button id="'+id+'" class="'+(i?'':'active')+'">'+text+'</button>').join('')+'</div>';
-    app.innerHTML=toolbar(d)+'<div class="layout"><section class="box">'+tabs([['desc','▤ &nbsp;Description'],['hint','Hint'],['solution','Solution']])+'<div class="body"><h1>'+(d.number||d.id)+'. '+esc(d.title)+'</h1><div class="tags"><span class="pill '+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span><span class="pill">'+esc(d.track)+'</span><span class="ok" id="daystatus">'+(complete(d.id)?'✓ Solved':'')+'</span></div>'+activityPanel()+'<div id="brief"></div></div></section><div class="right"><section class="box"><div class="bar"><b>&lt;/&gt;</b> &nbsp;Code</div><div class="lang">Python 3</div><div class="editing"><div aria-hidden="true" class="gutter"></div><textarea wrap="off" spellcheck="false" maxlength="32000" aria-label="Python code editor"></textarea></div><div class="saved" id="saved">Python 3</div></section><section class="box">'+tabs([['case','☑ &nbsp;Testcase'],['result','Test Result']])+'<div class="bottom"><div id="test"><strong>Case 1</strong><label>Function call<input id="args" class="field"></label><label>Expected output<input id="expected" class="field"></label></div><div class="results" role="status" hidden></div></div></section></div></div>';
+    app.innerHTML=toolbar(d)+'<div class="layout"><section class="box">'+tabs([['desc','▤ &nbsp;Description'],['hint','Hint'],['solution','Solution']])+'<div class="body"><h1>'+(d.number||d.id)+'. '+esc(d.title)+'</h1><div class="tags"><span class="pill '+difficulty(d.id).toLowerCase()+'">'+difficulty(d.id)+'</span><span class="pill">'+esc(d.track)+'</span><span class="ok" id="daystatus">'+(complete(d.id)?'✓ Solved':'')+'</span></div>'+activityPanel()+'<div id="brief"></div></div></section><div class="right"><section class="box"><div class="bar"><b>&lt;/&gt;</b> &nbsp;Code</div><div class="lang">Python 3</div><div class="editing"><div aria-hidden="true" class="gutter"></div><textarea wrap="off" spellcheck="false" maxlength="32000" aria-label="Python code editor"></textarea></div><div class="saved" id="saved">Python 3</div></section><section class="box">'+tabs([['case','☑ &nbsp;Testcase'],['result','Test Result']])+'<div class="bottom"><div id="test"><strong>Case 1</strong><label>Input<input id="args" class="field"></label><label>Expected output<input id="expected" class="field"></label></div><div class="results" role="status" hidden></div></div></section></div></div>';
     if(account){
         const status=document.createElement("span");
         status.id="cloudStatus";
@@ -473,17 +500,17 @@ function lesson(d){
     function select(ids,selected){for(const id of ids)$("#"+id).classList.toggle("active",id===selected)}
     function info(tab){
         select(["desc","hint","solution"],tab);
-        lessonInfo(d,tab,brief);
+        lessonInfo(window.programs.view(d),tab,brief);
     }
     for(const id of ["desc","hint","solution"])$("#"+id).onclick=()=>info(id);
     info("desc");
-    const inputs=custom.get(d.id) || {call:sample.call,expected:sample.expected_text};
-    $("#args").value=inputs.call;$("#args").readOnly=d.id===1;$("#args").parentElement.firstChild.textContent=d.id===1?"Input":"Function call";$("#expected").value=inputs.expected;
+    const inputs=custom.get(d.id) || {call:window.programs.raw(sample.call),expected:sample.expected_text};
+    $("#args").value=inputs.call;$("#args").readOnly=d.id===1;$("#args").parentElement.firstChild.textContent=d.id===1?"Input":"Input · "+d.args+" =";$("#expected").value=inputs.expected;
     function capture(){custom.set(d.id,{call:$("#args").value,expected:$("#expected").value})}
     $("#args").oninput=capture;$("#expected").oninput=capture;
     function consoleTab(id){select(["case","result"],id);$("#test").hidden=id!=="case";$(".results").hidden=id!=="result"}
     $("#case").onclick=()=>consoleTab("case");$("#result").onclick=()=>consoleTab("result");
-    const editor=$("textarea");editor.value=savedCode(d.id)??starter(d);
+    const editor=$("textarea");editor.value=draftFor(d);previousProgram(d,editor);
     function gutter(){$(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");$(".gutter").scrollTop=editor.scrollTop}
     gutter();editor.onscroll=()=>{$(".gutter").scrollTop=editor.scrollTop};
     editor.oninput=()=>{gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
@@ -559,7 +586,7 @@ window.addEventListener("fieldwork-sync",()=>{
     if(["day","practice"].includes(view)){
         const editor=document.querySelector("textarea"), id=Number(key);
         if(editor && document.activeElement!==editor && !pending.has(id) && savedCode(id)!==undefined){
-            editor.value=savedCode(id);
+            editor.value=draftFor(days[id-1]);previousProgram(days[id-1],editor);
             window.pygroundEditor?.refresh(editor);
             document.querySelector(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");
         }

@@ -342,8 +342,16 @@ const skillHints = {
             const values=Array.from({length:20000},(_,i)=>i);
             cases=cases.concat([{args:[values,-1],expected:false},{args:[values,39997],expected:true}]);
         }
-        const results = await runPython({day, code, cases, python_sample: action === "run" ? sample : null});
+        const programs=window.programs;
+        const script=day!==1 && programs;
+        const payloadCode=script && !programs.legacy(code)?programs.wrap(lesson,code):code;
+        const example=action==='run' && sample ? {...sample,call:script?'solve('+sample.call+')':sample.call} : null;
+        const results = await runPython({day,code:payloadCode,cases,python_sample:example});
         if(day===26 && action==='submit') for(const row of results.slice(-2)) row.call='solve(list(range(20000)), '+row.args[1]+')';
+        if(script) for(const row of results){
+            row.call=programs.display(lesson,row.call);
+            if(row.error?.startsWith('Invalid testcase.'))row.error='Enter Python values in order, separated by commas. Put quotes around text. Use a Python value for the expected output.';
+        }
         const completed=action==="submit" && results.every(row=>row.passed);
         if(completed) save(day,code,true).catch(() => {});
         return {results,completed};
