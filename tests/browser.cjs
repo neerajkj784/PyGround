@@ -21,6 +21,40 @@ const path = require('node:path');
         await page.goto(base + '#home');
         await page.waitForFunction(() => window.pygroundRunner?.isReady === true);
         console.log('Python background startup: ' + (Date.now()-startupBegan) + ' ms');
+        await page.goto(base+'#lab/1/debug');
+        const labEditor=page.getByRole('textbox',{name:'Python program'});
+        await labEditor.waitFor();
+        await page.getByRole('button',{name:'Check 50 inputs'}).click();
+        await page.getByText(/0 \/ 50 passed Input|0 \/ 50 passed\s+Input/).waitFor();
+        await labEditor.fill('n = int(input())\nprint("Day", n)');
+        await labEditor.press('Shift+Enter');
+        await page.getByText(/50 \/ 50 passed/).waitFor();
+        await page.goto(base+'#day/64');
+        await page.getByRole('button',{name:'Hint',exact:true}).click();
+        await page.getByRole('button',{name:'Show outline'}).click();
+        await page.getByRole('button',{name:'Show near solution'}).click();
+        await page.getByText(/Hint 3 · Near solution/).waitFor();
+        await page.getByRole('button',{name:'Solution',exact:true}).click();
+        await page.getByRole('button',{name:'Reveal full solution'}).click();
+        await page.getByRole('heading',{name:'Python solution'}).waitFor();
+        await page.goto(base+'#projects');
+        await page.getByRole('heading',{name:'Build on your computer'}).waitFor();
+        assert.equal(await page.getByRole('button',{name:'Download project.py',exact:true}).count(),10);
+        await page.goto(base+'#backup');
+        await page.getByRole('button',{name:'Download backup'}).waitFor();
+        const file = await Promise.all([
+            page.waitForEvent('download'),
+            page.getByRole('button',{name:'Download backup'}).click()
+        ]).then(([download])=>download.path());
+        const backup=JSON.parse(fs.readFileSync(file,'utf8'));
+        assert.ok(backup.entries['pyground-lab-guest-1-debug'].includes('Day'));
+        backup.entries['pyground-v1-day-10']=JSON.stringify({completed:false,code:'# restored locally'});
+        page.once('dialog',dialog=>dialog.accept());
+        const reload=page.waitForEvent('load');
+        await page.locator('#restoreGuest').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+        await reload;
+        await page.goto(base+'#day/10');
+        assert.equal(await page.getByRole('textbox',{name:'Python code editor'}).inputValue(),'# restored locally');
         await page.goto(base+'#topics');
         await page.getByText('22 topics · 3,758 practice questions',{exact:true}).waitFor();
         const videos = page.getByRole('link',{name:'Video tutorial',exact:true});
@@ -139,7 +173,7 @@ const path = require('node:path');
         assert.equal(await page.locator('#experimentOutput mark').count(),2);
         for (const width of [320,768,1024]) {
             await page.setViewportSize({width,height:900});
-            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0']) {
+            for (const route of ['#home','#day/1','#topics','#theory/1','#project/0','#lab/55/extra','#backup','#projects','#day/100']) {
                 await page.goto(base+route);
                 await page.getByRole('heading').first().waitFor();
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route);

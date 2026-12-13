@@ -1,6 +1,5 @@
 "use strict";
 const app = document.querySelector("#app");
-const key = document.querySelector('meta[name="studio-key"]').content;
 let days, progress, saveTimer, saves = Promise.resolve();
 let theory;
 const pending = new Map();
@@ -22,9 +21,9 @@ const complete = id => (equivalentIds.get(canonicalId(id)) || [id]).some(key => 
 function indexBank(questions) {
     const first = new Map();
     for (const q of questions) {
-        const key = JSON.stringify([q.args, q.task.trim(), q.solution.trim()]);
+        const key = q.canonical ?? JSON.stringify([q.args, q.task.trim(), q.solution.trim()]);
         if (!first.has(key)) first.set(key, q);
-        const id = first.get(key).id;
+        const id = q.canonical ?? first.get(key).id;
         canonicalIds.set(q.id, id);
         if (!equivalentIds.has(id)) equivalentIds.set(id, []);
         equivalentIds.get(id).push(q.id);
@@ -104,11 +103,7 @@ function recordPracticeDay() {
 const starter = d => d.id === 1 ? '# Change the message inside the quotes.\nprint("Hi!")\n' : "def solve(" + d.args + "):\n    # Write your answer here.\n    pass\n";
 function codeFor(d){return d.id===1 ? d.solution : "def solve("+d.args+"):\n"+d.solution.split("\n").map(l=>"    "+l).join("\n")}
 async function post(action, day, code){
-    if (window.offlineStudio) return window.offlineStudio.post(action, day, code, custom.get(day));
-    const r = await fetch("/api/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Key":key},body:JSON.stringify({day,code,sample:action==="run"?custom.get(day):undefined})});
-    const data = await r.json();
-    if(data.error) throw Error(data.error);
-    return data;
+    return window.offlineStudio.post(action, day, code, custom.get(day));
 }
 function saveLabel(id, label){if(location.hash===dayLink(id) && document.querySelector("#saved")) document.querySelector("#saved").textContent=label}
 function flush(){
@@ -121,8 +116,7 @@ function flush(){
 }
 window.addEventListener("pagehide",()=>{
     for(const [day,code] of pending){
-        if(window.offlineStudio) window.offlineStudio.save(day,code).catch(()=>{});
-        else fetch("/api/save",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","X-Studio-Key":key},body:JSON.stringify({day,code})}).catch(()=>{});
+        window.offlineStudio.save(day,code).catch(()=>{});
     }
 });
 function showResults(id){
@@ -158,7 +152,7 @@ async function execute(id,action){
 const $ = selector => document.querySelector(selector);
 const custom = new Map();
 const accountLink = () => '<a href="./account.html">'+(window.offlineStudio?.account?"Account":"Sign in")+'</a>';
-const recentKey = () => "fieldwork-last-problem"+(window.offlineStudio?.account?"-"+window.offlineStudio.account.uid:"");
+const recentKey = () => "pyground-last-problem"+(window.offlineStudio?.account?"-"+window.offlineStudio.account.uid:"");
 function difficulty(id){
     if(days[id-1]?.difficulty) return days[id-1].difficulty;
     if ([30,55,70,79,80,90,100].includes(id)) return "Hard";
@@ -195,7 +189,7 @@ function landing(){
     const path = days.slice(0,100);
     const solved = path.filter(d=>complete(d.id)).length;
     let recent = lastProblem;
-    try { recent ??= Number(localStorage.getItem(recentKey())); } catch {}
+    try { recent ??= Number(localStorage.getItem(recentKey()) ?? localStorage.getItem(recentKey().replace("pyground-","fieldwork-"))); } catch {}
     const draft = practiceBank.find(d=>savedCode(d) && !complete(d.id));
     const next = (days[recent-1] && !complete(recent) && days[recent-1]) || draft || path.find(d=>!complete(d.id));
     const nextLabel = !next ? "Review the 100-day path" : next.topic ? "Resume topic practice" :
@@ -206,7 +200,7 @@ function landing(){
         [18,"Language models","Follow text from tokens to predictions and causal attention.","[ ]"]
     ];
     app.innerHTML = `<div class="fieldHome">
-      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a><a href="#reviews">Reviews</a><a href="#project">Movie project</a>${accountLink()}</nav></header>
+      <header class="fieldHeader"><a href="#home" class="wordmark"><span aria-hidden="true" class="fieldLogo">P</span>PyGround</a><nav aria-label="Curriculum"><a href="#path">100-day path</a><a href="#topics">Topic index</a><a href="#reviews">Reviews</a><a href="#project">Movie project</a><a href="#projects">Local projects</a>${window.offlineStudio.account?'':'<a href="#backup">Backup</a>'}${accountLink()}</nav></header>
       <section class="fieldHero"><div class="heroCopy"><h1>Learn Python,<br><em>one day at a time.</em></h1>
       <p>Write your first line of Python, then build toward data science, machine learning and AI agents through daily practice.</p>
       <div class="heroActions"><a class="startLesson" href="${next?dayLink(next.id):'#path'}">${next && (recent || draft || solved) ? "Continue learning" : esc(nextLabel)}</a><a class="seePath" href="#path">Explore the path</a></div>
@@ -479,7 +473,7 @@ function lesson(d){
     function select(ids,selected){for(const id of ids)$("#"+id).classList.toggle("active",id===selected)}
     function info(tab){
         select(["desc","hint","solution"],tab);
-        brief.innerHTML=tab==="desc"?'<p>'+esc(d.task)+'</p><h3>Example 1</h3><pre>'+esc("Input: "+sample.call+"\nOutput: "+sample.expected_text)+'</pre><h3>Learn the concept</h3><p>'+esc(d.lesson)+'</p>':tab==="hint"?'<h3>Hint 1</h3><p>'+esc(d.lesson)+'</p>':'<h3>Python solution</h3><pre>'+esc(codeFor(d))+'</pre>';
+        lessonInfo(d,tab,brief);
     }
     for(const id of ["desc","hint","solution"])$("#"+id).onclick=()=>info(id);
     info("desc");
@@ -516,13 +510,35 @@ function lesson(d){
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=busy.has(d.id));
     $(".results").textContent="Run your code to see results."; showResults(d.id);
 }
-function route(){
+async function route(){
     flush();const [view,id,level]=location.hash.slice(1).split("/");
     if(!view || view==="home"){landing();return}
     if(view==="reviews"){reviewsView();return}
     if(view==="project"){projectView(Number(id)||0);return}
     if(view==="topics"){topicIndex();return}
     if(view==="video" && topicGroups.has(Number(id)) && tutorials[Number(id)]){videoView(Number(id),level);return}
+    if(view==="lab" && /^[1-9]\d?$|^100$/.test(id)){labView(Number(id),level);return}
+    if(view==="projects"){
+        projectsView();
+        if(/^(?:[1-9]0|100)$/.test(id))app.querySelectorAll('[data-starter]')[Number(id)/10-1]?.closest('article')?.scrollIntoView();
+        return;
+    }
+    if(view==="backup"){backupView();return}
+    const topicToLoad = view==='theory' && topicGroups.has(Number(id)) ? Number(id) :
+        (view==='practice'||view==='day') && canonicalId(id)===Number(id) ? days[Number(id)-1]?.topic : null;
+    if(topicToLoad && !topicGroups.get(topicToLoad)?.[0]?.sample){
+        const target=location.hash;
+        app.innerHTML=toolbar()+'<p role="status">Opening exercises…</p>';
+        try{await window.offlineStudio.openTopic(topicToLoad)}
+        catch{
+            if(location.hash===target){
+                app.innerHTML=toolbar()+'<p>Could not load this topic. <button id="retryTopic">Retry</button></p>';
+                $('#retryTopic').onclick=route;
+            }
+            return;
+        }
+        if(location.hash!==target)return;
+    }
     if(view==="theory" && topicGroups.has(Number(id))){theoryView(Number(id),level);addTheoryExperiment(Number(id),level);return}
     if(view==="topic" && topicGroups.has(Number(id))){pathView(Number(id));return}
     if(view==="path"){pathView();return}
@@ -547,10 +563,10 @@ window.addEventListener("fieldwork-sync",()=>{
             window.pygroundEditor?.refresh(editor);
             document.querySelector(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");
         }
-        if(complete(id)) document.querySelector("#daystatus").textContent="✓ Solved";
+        if(complete(id) && document.querySelector("#daystatus")) document.querySelector("#daystatus").textContent="✓ Solved";
     }else if(!view || view==="home") landing();
 });
-const initialData = window.offlineStudio ? Promise.resolve(window.offlineStudio.data) : fetch("/api/studio").then(r=>r.json());
+const initialData = window.offlineStudio.data;
 initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.theory;
     practiceBank=indexBank(days);
     await startActivity();
@@ -561,3 +577,5 @@ initialData.then(async data=>{days=data.days;progress=data.progress;theory=data.
         topicGroups.get(d.topic).push(d);
     }
     route();window.addEventListener("hashchange",route)}).catch(()=>{app.innerHTML='Could not load the studio. Check your connection and reload, or <a href="./account.html">open your account</a>.'});
+
+
