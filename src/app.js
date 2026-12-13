@@ -56,7 +56,7 @@ function updateActivity() {
     if (panel) panel.innerHTML = activityMarkup();
 }
 function activityPanel() {
-    return '<div id="practiceActivity" class="tags" aria-label="Practice activity" aria-live="polite">' + activityMarkup() + '</div>';
+    return '<div id="practiceActivity" role="group" class="tags" aria-label="Practice activity" aria-live="polite">' + activityMarkup() + '</div>';
 }
 const guestDayPrefix = "pyground-practice-date-";
 async function startActivity() {
@@ -518,7 +518,13 @@ function lesson(d){
     if(d.topic) $(".tags").insertAdjacentHTML("beforeend",'<a class="theoryLink" href="#theory/'+d.topic+'">Read theory</a>');
     $("#test strong").textContent = d.caseCount === 1 ? "1 submission test" : "Run this example · Submit checks all "+d.caseCount+" cases";
     const brief=$("#brief");
-    function select(ids,selected){for(const id of ids)$("#"+id).classList.toggle("active",id===selected)}
+    function select(ids,selected){
+        for(const id of ids){
+            const button=$("#"+id);
+            button.classList.toggle("active",id===selected);
+            button.setAttribute("aria-pressed",String(id===selected));
+        }
+    }
     function info(tab){
         select(["desc","hint","solution"],tab);
         lessonInfo(window.programs.view(d),tab,brief);
@@ -530,7 +536,7 @@ function lesson(d){
     function capture(){custom.set(d.id,{call:$("#args").value,expected:$("#expected").value})}
     $("#args").oninput=capture;$("#expected").oninput=capture;
     function consoleTab(id){select(["case","result"],id);$("#test").hidden=id!=="case";$(".results").hidden=id!=="result"}
-    $("#case").onclick=()=>consoleTab("case");$("#result").onclick=()=>consoleTab("result");
+    consoleTab("case");$("#case").onclick=()=>consoleTab("case");$("#result").onclick=()=>consoleTab("result");
     const editor=$("textarea");editor.value=draftFor(d);previousProgram(d,editor);
     function gutter(){$(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");$(".gutter").scrollTop=editor.scrollTop}
     gutter();editor.onscroll=()=>{$(".gutter").scrollTop=editor.scrollTop};
@@ -561,7 +567,27 @@ function lesson(d){
     document.querySelectorAll(".actions button").forEach(b=>b.disabled=busy.has(d.id));
     $(".results").textContent="Run your code to see results."; showResults(d.id);
 }
+document.querySelector('.skipMain')?.addEventListener('click',event=>{
+    event.preventDefault();
+    const target=app.querySelector('h1')||app;
+    target.tabIndex=-1;
+    target.focus();
+});
 async function route(){
+    const targetHash=location.hash;
+    try { await renderRoute(); }
+    finally {
+        if(location.hash===targetHash){
+            const title=app.querySelector('h1');
+            if(title){
+                document.title=title.textContent.trim().replace(/\s+/g,' ')+' | PyGround';
+                title.tabIndex=-1;
+                if(!app.contains(document.activeElement))title.focus({preventScroll:true});
+            }
+        }
+    }
+}
+async function renderRoute(){
     flushAssessments();activeAssessment=null;
     flush();const [view,id,level]=location.hash.slice(1).split("/");
     if(!view || view==="home"){landing();return}
@@ -580,10 +606,11 @@ async function route(){
     if(view==="backup"){backupView();return}
     const topicToLoad = view==='theory' && topicGroups.has(Number(id)) ? Number(id) :
         (view==='practice'||view==='day') && canonicalId(id)===Number(id) ? days[Number(id)-1]?.topic : null;
-    if(topicToLoad && (view==='theory'||!days[Number(id)-1]?.sample)){
+    const needsGuide=(view==='day'||view==='practice')&&Number(id)>=1&&Number(id)<=100&&!theory[1];
+    if(needsGuide || (topicToLoad && (view==='theory'||!days[Number(id)-1]?.sample))){
         const target=location.hash;
         app.innerHTML=toolbar()+'<p role="status">Opening exercises…</p>';
-        try{await window.offlineStudio.openTopic(topicToLoad)}
+        try{await Promise.all([topicToLoad?window.offlineStudio.openTopic(topicToLoad):null,needsGuide||view==="theory"?window.offlineStudio.openTheory():null])}
         catch{
             if(location.hash===target){
                 app.innerHTML=toolbar()+'<p>Could not load this topic. <button id="retryTopic">Retry</button></p>';

@@ -13,7 +13,13 @@ function feedback(error){
         "auth/too-many-requests":"Too many attempts. Try again later.",
         "auth/network-request-failed":"Could not reach the account service. Check your connection."
     };
-    el("notice").textContent=messages[error.code] || (error.message||"Please try again.").replace(/python-fieldwork/gi,"PyGround");
+    const local=[
+        "Sign in again to save your profile.",
+        "Sign in to your existing PyGround account first.",
+        "Reconnect to sync pending changes before signing out.",
+        "Changes are still syncing. Check your connection and try signing out again."
+    ];
+    el("notice").textContent=messages[error.code] || (local.includes(error.message)?error.message:"PyGround could not finish that request. Please try again.");
 }
 function showUser(user){
     form.hidden=true;
@@ -81,7 +87,12 @@ el("linkGithub").onclick = () => perform(async ({auth, authSdk}) => {
 });
 el("logout").onclick=()=>perform(async ({auth,authSdk,db,store})=>{
     if(!navigator.onLine) throw Error("Reconnect to sync pending changes before signing out.");
-    await store.waitForPendingWrites(db);
+    let timer;
+    try{
+        await Promise.race([store.waitForPendingWrites(db),new Promise((_,reject)=>{
+            timer=setTimeout(()=>reject(Error("Changes are still syncing. Check your connection and try signing out again.")),15000);
+        })]);
+    }finally{clearTimeout(timer)}
     await authSdk.signOut(auth);
     localStorage.removeItem(api.marker);
     location.replace("./#home");

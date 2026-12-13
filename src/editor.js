@@ -97,6 +97,10 @@
         }
         editor.addEventListener('keydown',event=>{
             if(event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.defaultPrevented)return;
+            if(event.key==='Escape'){editor.dataset.leaveEditor='1';return}
+            const leaving=editor.dataset.leaveEditor;
+            delete editor.dataset.leaveEditor;
+            if(event.key==='Tab' && leaving)return;
             if(event.key==='Enter'&&event.shiftKey)return;
             if(['Enter','Tab','Backspace'].includes(event.key) && apply(edit(editor.value,editor.selectionStart,editor.selectionEnd,event.key,event.shiftKey)))event.preventDefault();
         });
@@ -112,4 +116,3 @@
         painters.set(editor,paint);paint();
     }};
 })();
-

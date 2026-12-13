@@ -15,20 +15,45 @@ async function startReviews() {
     const {db,store} = await window.pygroundAccount.connect();
     const collection = store.collection(db,'learners',account.uid,'reviews');
     reviewConnection = {db,store,collection};
-    const existing = readReviews();
-    for (const [id,record] of Object.entries(existing)) {
-        if (!/^\d+$/.test(id) || !Number.isInteger(record.due) || !Number.isInteger(record.interval)) continue;
-        const ref = store.doc(collection,id);
-        try {
-            store.runTransaction(db, async transaction => {
-                if (!(await transaction.get(ref)).exists()) transaction.set(ref,record);
-            }).catch(() => { reviewSyncStatus = 'Review migration is waiting for a connection'; });
-        } catch { reviewSyncStatus = 'Review migration is waiting for a connection'; }
+    // A cache-only event cannot tell us which records are missing remotely.
+    // Wait for the first authoritative snapshot. Migrate only absent rows,
+    // in a small pool, and recheck inside each transaction for concurrent edits.
+    const key=reviewKey();
+    let reconciled=false;
+    async function migrate(missing){
+        while(missing.length && window.offlineStudio.account?.uid===account.uid){
+            const [id,record]=missing.pop();
+            try{
+                const ref=store.doc(collection,id);
+                await store.runTransaction(db, async transaction=>{
+                    if(!(await transaction.get(ref)).exists())transaction.set(ref,record);
+                });
+            }catch{
+                reviewSyncStatus='Review migration is waiting for a connection';
+                return;
+            }
+        }
     }
     store.onSnapshot(collection,{includeMetadataChanges:true},snapshot => {
-        const records = readReviews();
-        for (const entry of snapshot.docs) records[entry.id] = entry.data();
-        localStorage.setItem(reviewKey(),JSON.stringify(records));
+        const records=readReviews();
+        const changes=snapshot.docChanges();
+        if(changes.length){
+            for(const {doc,type} of changes){
+                if(type!=='removed')records[doc.id]=doc.data();
+            }
+            try{localStorage.setItem(key,JSON.stringify(records))}catch{
+                reviewSyncStatus='Review storage full. Free space on this device.';
+                return;
+            }
+        }
+        if(!reconciled && !snapshot.metadata.fromCache){
+            reconciled=true;
+            const present=new Set(snapshot.docs.map(row=>row.id));
+            const missing=Object.entries(records).filter(([id,row])=>
+                !present.has(id) && /^[1-9]\d{0,3}$/.test(id) &&
+                Number.isInteger(row?.due) && Number.isInteger(row.interval));
+            for(let i=0;i<4 && missing.length;i++)void migrate(missing);
+        }
         reviewSyncStatus = snapshot.metadata.hasPendingWrites ? 'Reviews waiting to sync' : snapshot.metadata.fromCache ? 'Showing saved device reviews' : 'Reviews synced to your account';
         if (location.hash === '#reviews') reviewsView();
     }, () => { reviewSyncStatus = 'Review sync failed. Your device copy is available.'; if(location.hash === '#reviews') reviewsView(); });
