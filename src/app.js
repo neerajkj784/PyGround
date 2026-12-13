@@ -534,7 +534,10 @@ function lesson(d){
     const editor=$("textarea");editor.value=draftFor(d);previousProgram(d,editor);
     function gutter(){$(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");$(".gutter").scrollTop=editor.scrollTop}
     gutter();editor.onscroll=()=>{$(".gutter").scrollTop=editor.scrollTop};
-    editor.oninput=()=>{gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
+    editor.oninput=()=>{delete editor.dataset.remote;gutter();progress[d.id] ||= {};progress[d.id].code=editor.value;pending.set(d.id,editor.value);saveLabel(d.id,"Saving…");clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)};
+    editor.addEventListener('blur',()=>{
+        if(editor.dataset.remote && !pending.has(d.id))refreshDraft(d.id,editor);
+    });
     const touchTools = document.createElement("div");
     touchTools.className = "touchEditorTools";
     touchTools.innerHTML = '<button type="button">Run</button><button type="button" class="submit">Submit</button>';
@@ -606,6 +609,24 @@ let importedExams=false;
 function importOnce(){
     if(!importedExams&&window.offlineStudio.account?.serverReady){importedExams=true;migrateAssessments()}
 }
+function refreshDraft(id,editor){
+    const code=draftFor(days[id-1]);
+    if(editor.value===code){delete editor.dataset.remote;return}
+    if(document.activeElement===editor){
+        editor.dataset.remote='1';
+        saveLabel(id,'New draft available. Leave the editor to load it or edit to keep yours.');
+        return;
+    }
+    delete editor.dataset.remote;
+    editor.value=code;
+    previousProgram(days[id-1],editor);
+    window.pygroundEditor?.refresh(editor);
+    document.querySelector(".gutter").textContent=code.split("\n").map((_,i)=>i+1).join("\n");
+    saveLabel(id,'Draft updated from your account');
+    outcomes.delete(id);
+    const results=document.querySelector('.results');
+    if(results)results.textContent='The draft changed on another device. Run it again to see current results.';
+}
 window.addEventListener("pyground-sync",()=>{
     if(!days) return;
     importOnce();refreshAssessment();
@@ -615,11 +636,7 @@ window.addEventListener("pyground-sync",()=>{
     const [view,key]=location.hash.slice(1).split("/");
     if(["day","practice"].includes(view)){
         const editor=document.querySelector("textarea"), id=Number(key);
-        if(editor && document.activeElement!==editor && !pending.has(id) && savedCode(id)!==undefined){
-            editor.value=draftFor(days[id-1]);previousProgram(days[id-1],editor);
-            window.pygroundEditor?.refresh(editor);
-            document.querySelector(".gutter").textContent=editor.value.split("\n").map((_,i)=>i+1).join("\n");
-        }
+        if(editor && !pending.has(id) && savedCode(id)!==undefined)refreshDraft(id,editor);
         if(complete(id) && document.querySelector("#daystatus")) document.querySelector("#daystatus").textContent="✓ Solved";
     }else if(!view || view==="home") landing();
 });

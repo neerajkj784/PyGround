@@ -1,0 +1,4140 @@
+4501|1|Battery cycles — total
+4502|1|Battery cycles — peak
+4503|1|Barcode distance — range
+4504|1|Bulk discount — lowest point
+4505|1|Rounding credit — record position
+4506|1|Packing ratio — distinct levels
+4507|1|Battery cycles — checkpoints
+4508|1|Packing ratio — rotated log
+4509|1|Warehouse diagonal — leaderboard
+4510|1|Common bundles — first appearances
+4511|1|Barcode distance — lower bound
+4512|1|Synchronized runs — odd positions
+4513|1|Label width — replay
+4514|1|Container face — net change
+4515|1|Carton count — even split
+4516|1|Barcode distance — average
+4517|1|Packing ratio — low to high
+4518|1|Unfilled slots — middle level
+4519|1|Bulk discount — deviations
+4520|1|Warehouse diagonal — doubles
+4521|1|Carton count — envelope
+4522|1|Stack volume — second best
+4523|1|Bulk discount — alternating balance
+4524|1|Common bundles — floor distances
+4525|1|Bulk discount — energy
+4526|1|Carton count — best pair
+4527|1|Rounding credit — active rows
+4528|1|Mixed radix — integer audit
+4529|1|Synchronized runs — folded edges
+4530|1|Common bundles — rolling totals
+4531|1|Barcode distance — cumulative load
+4532|1|Stack volume — ordered positions
+4533|1|Warehouse diagonal — baseline crossings
+4534|1|Warehouse diagonal — new highs
+4535|1|Synchronized runs — step sizes
+4536|1|Carton count — roughness
+4537|1|Container face — ranking ties
+4538|1|Rounding credit — frequency table
+4539|1|Common bundles — pivot gap
+4540|1|Shared switches — above average
+4541|1|Stack volume — dense rank
+4542|1|Stack volume — mode
+4543|1|Carton count — pair differences
+4544|1|Shared switches — local highs
+4545|1|Mixed radix — weighted average
+4546|1|Stack volume — unique readings
+4547|1|Packing ratio — regret
+4548|1|Stack volume — running floors
+4549|1|Rounding credit — window leaders
+4550|1|Barcode distance — smooth trace
+4551|1|Bulk discount — mirrored sums
+4552|1|Packing ratio — compression
+4553|1|Carton count — trimmed center
+4554|1|Synchronized runs — closest to mean
+4555|1|Stack volume — time blocks
+4556|1|Carton count — peak alignment
+4557|1|Common bundles — outer quartiles
+4558|1|Shared switches — unmatched pairs
+4559|1|Battery cycles — recent window
+4560|1|Bulk discount — future improvement
+4561|1|Barcode distance — maximum drawdown
+4562|1|Stack volume — investment timing
+4563|1|Mixed radix — reversal count
+4564|1|Stack volume — rising stretches
+4565|1|Label width — least volatile triple
+4566|1|Battery cycles — first recurrence
+4567|1|Stack volume — best interval
+4568|1|Barcode distance — majority vote
+4569|1|Shared switches — running medians
+4570|1|Mixed radix — dispersion
+4571|1|Label width — robust distances
+4572|1|Stack volume — nearest neighbors
+4573|1|Warehouse diagonal — minimum rotation
+4574|1|Unfilled slots — distinct windows
+4575|1|Rounding credit — circular jumps
+4576|1|Common bundles — suffix leaders
+4577|1|Bulk discount — contiguous diversity
+4578|1|Container face — pair extremes
+4579|1|Synchronized runs — rank changes
+4580|1|Barcode distance — distance matrix
+4581|1|Barcode distance — closest pair
+4582|1|Synchronized runs — stable deciles
+4583|1|Synchronized runs — strict triplets
+4584|1|Stack volume — pairwise wins
+4585|1|Container face — distance from trend
+4586|1|Stack volume — suffix sums
+4587|1|Carton count — two-sided prominence
+4588|1|Rounding credit — running ranges
+4589|1|Warehouse diagonal — total
+4590|1|Label width — peak
+4591|1|Stack volume — range
+4592|1|Unfilled slots — lowest point
+4593|1|Stack volume — record position
+4594|1|Label width — distinct levels
+4595|1|Mixed radix — checkpoints
+4596|1|Warehouse diagonal — rotated log
+4597|1|Bulk discount — leaderboard
+4598|1|Carton count — first appearances
+4599|1|Carton count — odd positions
+4600|1|Barcode distance — replay
+4601|1|Rounding credit — net change
+4602|1|Stack volume — even split
+4603|1|Unfilled slots — average
+4604|1|Warehouse diagonal — low to high
+4605|1|Battery cycles — middle level
+4606|1|Common bundles — deviations
+4607|1|Packing ratio — doubles
+4608|1|Mixed radix — envelope
+4609|1|Container face — second best
+4610|1|Barcode distance — peak count
+4611|1|Unfilled slots — alternating balance
+4612|1|Label width — floor distances
+4613|1|Shared switches — energy
+4614|1|Unfilled slots — best pair
+4615|1|Bulk discount — active rows
+4616|1|Warehouse diagonal — folded edges
+4617|1|Synchronized runs — rolling totals
+4618|1|Rounding credit — cumulative load
+4619|1|Unfilled slots — ordered positions
+4620|1|Common bundles — baseline crossings
+4621|1|Container face — new highs
+4622|1|Label width — step sizes
+4623|1|Stack volume — roughness
+4624|1|Carton count — ranking ties
+4625|1|Shared switches — frequency table
+4626|1|Packing ratio — pivot gap
+4627|1|Stack volume — above average
+4628|1|Packing ratio — dense rank
+4629|1|Barcode distance — mode
+4630|1|Mixed radix — pair differences
+4631|1|Container face — local highs
+4632|1|Unfilled slots — weighted average
+4633|1|Bulk discount — unique readings
+4634|1|Unfilled slots — regret
+4635|1|Battery cycles — running floors
+4636|1|Bulk discount — window leaders
+4637|1|Battery cycles — smooth trace
+4638|1|Packing ratio — mirrored sums
+4639|1|Rounding credit — compression
+4640|1|Unfilled slots — trimmed center
+4641|1|Container face — closest to mean
+4642|1|Common bundles — time blocks
+4643|1|Battery cycles — peak alignment
+4644|1|Container face — outer quartiles
+4645|1|Common bundles — unmatched pairs
+4646|1|Mixed radix — recent window
+4647|1|Shared switches — future improvement
+4648|1|Unfilled slots — maximum drawdown
+4649|1|Label width — investment timing
+4650|1|Barcode distance — reversal count
+4651|1|Battery cycles — rising stretches
+4652|1|Rounding credit — least volatile triple
+4653|1|Label width — first recurrence
+4654|1|Unfilled slots — best interval
+4655|1|Mixed radix — majority vote
+4656|1|Container face — running medians
+4657|1|Warehouse diagonal — dispersion
+4658|1|Packing ratio — robust distances
+4659|1|Warehouse diagonal — nearest neighbors
+4660|1|Carton count — minimum rotation
+4661|1|Container face — distinct windows
+4662|1|Packing ratio — circular jumps
+4663|1|Barcode distance — complement audit
+4664|1|Stack volume — suffix leaders
+4665|1|Packing ratio — contiguous diversity
+4666|1|Warehouse diagonal — pair extremes
+4667|1|Barcode distance — rank changes
+4668|1|Carton count — distance matrix
+4669|1|Stack volume — closest pair
+4670|1|Carton count — stable deciles
+4671|1|Packing ratio — strict triplets
+4672|1|Rounding credit — pairwise wins
+4673|1|Carton count — distance from trend
+4674|1|Synchronized runs — suffix sums
+4675|1|Rounding credit — two-sided prominence
+4676|1|Shared switches — running ranges
+4677|1|Stack volume — total
+4678|1|Common bundles — peak
+4679|1|Unfilled slots — range
+4680|1|Stack volume — lowest point
+4681|1|Carton count — record position
+4682|1|Common bundles — distinct levels
+4683|1|Shared switches — checkpoints
+4684|1|Label width — rotated log
+4685|1|Label width — leaderboard
+4686|1|Warehouse diagonal — first appearances
+4687|1|Stack volume — odd positions
+4688|1|Stack volume — replay
+4689|1|Unfilled slots — net change
+4690|2|Synchronized breaks — total
+4691|2|Inspection path — peak
+4692|2|Flexible shifts — range
+4693|2|Reserve shifts — lowest point
+4694|2|Prime shifts — record position
+4695|2|Dispatch queue — distinct levels
+4696|2|Prime shifts — checkpoints
+4697|2|Reserve shifts — rotated log
+4698|2|Synchronized breaks — leaderboard
+4699|2|Flexible shifts — first appearances
+4700|2|Alternating crews — odd positions
+4701|2|Flexible shifts — replay
+4702|2|Flexible shifts — net change
+4703|2|Dispatch queue — even split
+4704|2|Stop signal — average
+4705|2|Inventory clamp — low to high
+4706|2|Stepped bonus — deviations
+4707|2|Inventory clamp — doubles
+4708|2|Synchronized breaks — envelope
+4709|2|Alternating crews — second best
+4710|2|Stop signal — alternating balance
+4711|2|Inspection path — floor distances
+4712|2|Synchronized breaks — energy
+4713|2|Stepped bonus — best pair
+4714|2|Inspection path — active rows
+4715|2|Inspection path — integer audit
+4716|2|Dispatch queue — folded edges
+4717|2|Inventory clamp — rolling totals
+4718|2|Stepped bonus — cumulative load
+4719|2|Synchronized breaks — ordered positions
+4720|2|Halfway gate — baseline crossings
+4721|2|Even batches — new highs
+4722|2|Prime shifts — step sizes
+4723|2|Even batches — roughness
+4724|2|Prime shifts — ranking ties
+4725|2|Team choice — frequency table
+4726|2|Stepped bonus — pivot gap
+4727|2|Halfway gate — above average
+4728|2|Reserve shifts — dense rank
+4729|2|Inspection path — mode
+4730|2|Halfway gate — pair differences
+4731|2|Alternating crews — local highs
+4732|2|Team choice — weighted average
+4733|2|Synchronized breaks — unique readings
+4734|2|Prime shifts — regret
+4735|2|Alternating crews — running floors
+4736|2|Prime shifts — window leaders
+4737|2|Synchronized breaks — smooth trace
+4738|2|Inventory clamp — mirrored sums
+4739|2|Alternating crews — compression
+4740|2|Prime shifts — trimmed center
+4741|2|Inventory clamp — closest to mean
+4742|2|Team choice — time blocks
+4743|2|Synchronized breaks — peak alignment
+4744|2|Short shift — outer quartiles
+4745|2|Inventory clamp — unmatched pairs
+4746|2|Prime shifts — recent window
+4747|2|Short shift — future improvement
+4748|2|Halfway gate — maximum drawdown
+4749|2|Halfway gate — investment timing
+4750|2|Inventory clamp — reversal count
+4751|2|Prime shifts — rising stretches
+4752|2|Inventory clamp — least volatile triple
+4753|2|Even batches — first recurrence
+4754|2|Reserve shifts — best interval
+4755|2|Halfway gate — majority vote
+4756|2|Halfway gate — running medians
+4757|2|Alternating crews — dispersion
+4758|2|Team choice — robust distances
+4759|2|Team choice — nearest neighbors
+4760|2|Synchronized breaks — minimum rotation
+4761|2|Team choice — distinct windows
+4762|2|Team choice — circular jumps
+4763|2|Team choice — complement audit
+4764|2|Alternating crews — suffix leaders
+4765|2|Flexible shifts — contiguous diversity
+4766|2|Dispatch queue — pair extremes
+4767|2|Synchronized breaks — rank changes
+4768|2|Alternating crews — distance matrix
+4769|2|Alternating crews — closest pair
+4770|2|Short shift — stable deciles
+4771|2|Flexible shifts — strict triplets
+4772|2|Flexible shifts — pairwise wins
+4773|2|Prime shifts — distance from trend
+4774|2|Priority score — suffix sums
+4775|2|Alternating crews — two-sided prominence
+4776|2|Prime shifts — running ranges
+4777|2|Halfway gate — total
+4778|2|Halfway gate — peak
+4779|2|Inventory clamp — range
+4780|2|Dispatch queue — lowest point
+4781|2|Inspection path — record position
+4782|2|Short shift — distinct levels
+4783|2|Flexible shifts — checkpoints
+4784|2|Flexible shifts — rotated log
+4785|2|Stop signal — leaderboard
+4786|2|Stop signal — first appearances
+4787|2|Priority score — lower bound
+4788|2|Prime shifts — odd positions
+4789|2|Inventory clamp — replay
+4790|2|Inventory clamp — net change
+4791|2|Priority score — even split
+4792|2|Reserve shifts — average
+4793|2|Synchronized breaks — low to high
+4794|2|Short shift — middle level
+4795|2|Reserve shifts — deviations
+4796|2|Synchronized breaks — doubles
+4797|2|Alternating crews — envelope
+4798|2|Short shift — second best
+4799|2|Inspection path — alternating balance
+4800|2|Dispatch queue — floor distances
+4801|2|Halfway gate — energy
+4802|2|Inventory clamp — best pair
+4803|2|Prime shifts — folded edges
+4804|2|Reserve shifts — rolling totals
+4805|2|Priority score — cumulative load
+4806|2|Even batches — ordered positions
+4807|2|Even batches — baseline crossings
+4808|2|Stop signal — new highs
+4809|2|Stepped bonus — step sizes
+4810|2|Alternating crews — roughness
+4811|2|Alternating crews — ranking ties
+4812|2|Dispatch queue — frequency table
+4813|2|Dispatch queue — pivot gap
+4814|2|Reserve shifts — above average
+4815|2|Prime shifts — dense rank
+4816|2|Halfway gate — mode
+4817|2|Alternating crews — pair differences
+4818|2|Synchronized breaks — local highs
+4819|2|Inventory clamp — weighted average
+4820|2|Dispatch queue — unique readings
+4821|2|Halfway gate — regret
+4822|2|Inventory clamp — running floors
+4823|2|Alternating crews — window leaders
+4824|2|Prime shifts — smooth trace
+4825|2|Even batches — mirrored sums
+4826|2|Prime shifts — compression
+4827|2|Even batches — trimmed center
+4828|2|Even batches — closest to mean
+4829|2|Prime shifts — time blocks
+4830|2|Inventory clamp — peak alignment
+4831|2|Inspection path — outer quartiles
+4832|2|Synchronized breaks — unmatched pairs
+4833|2|Short shift — recent window
+4834|2|Dispatch queue — future improvement
+4835|2|Priority score — maximum drawdown
+4836|2|Short shift — investment timing
+4837|2|Short shift — reversal count
+4838|2|Priority score — least volatile triple
+4839|2|Alternating crews — first recurrence
+4840|2|Synchronized breaks — best interval
+4841|2|Dispatch queue — majority vote
+4842|2|Flexible shifts — running medians
+4843|2|Halfway gate — dispersion
+4844|2|Synchronized breaks — robust distances
+4845|2|Inspection path — nearest neighbors
+4846|2|Prime shifts — minimum rotation
+4847|2|Stop signal — distinct windows
+4848|2|Reserve shifts — circular jumps
+4849|2|Priority score — complement audit
+4850|2|Inventory clamp — suffix leaders
+4851|2|Flexible shifts — pair extremes
+4852|2|Priority score — rank changes
+4853|2|Reserve shifts — distance matrix
+4854|2|Halfway gate — closest pair
+4855|2|Inspection path — stable deciles
+4856|2|Short shift — strict triplets
+4857|2|Reserve shifts — pairwise wins
+4858|2|Inspection path — distance from trend
+4859|2|Reserve shifts — suffix sums
+4860|2|Short shift — two-sided prominence
+4861|2|Inventory clamp — running ranges
+4862|2|Inspection path — total
+4863|2|Reserve shifts — peak
+4864|2|Team choice — range
+4865|2|Inventory clamp — lowest point
+4866|2|Flexible shifts — record position
+4867|2|Inventory clamp — distinct levels
+4868|2|Dispatch queue — checkpoints
+4869|2|Synchronized breaks — rotated log
+4870|2|Inventory clamp — leaderboard
+4871|2|Inventory clamp — first appearances
+4872|2|Prime shifts — lower bound
+4873|2|Inspection path — odd positions
+4874|2|Short shift — replay
+4875|2|Prime shifts — net change
+4876|2|Prime shifts — even split
+4877|2|Stepped bonus — average
+4878|2|Even batches — low to high
+4879|2|Stop signal — middle level
+4880|2|Stop signal — deviations
+4881|3|Case boundaries — total
+4882|3|Vowel burden — range
+4883|3|Token width — lowest point
+4884|3|Tag separator — record position
+4885|3|Digit capture — distinct levels
+4886|3|Token width — checkpoints
+4887|3|Display pad — rotated log
+4888|3|Repeated letters — leaderboard
+4889|3|Case boundaries — first appearances
+4890|3|Clean label — lower bound
+4891|3|Encoded storage — odd positions
+4892|3|Digit capture — replay
+4893|3|Vowel burden — net change
+4894|3|Encoded storage — even split
+4895|3|Display pad — average
+4896|3|Clean label — low to high
+4897|3|Character overlap — middle level
+4898|3|Case boundaries — deviations
+4899|3|Visible difference — doubles
+4900|3|Encoded storage — envelope
+4901|3|Text checksum — second best
+4902|3|Tag separator — alternating balance
+4903|3|Combined alphabet — floor distances
+4904|3|Pattern groups — energy
+4905|3|Vowel burden — best pair
+4906|3|Visible difference — integer audit
+4907|3|Repeated letters — folded edges
+4908|3|Tag separator — rolling totals
+4909|3|Token width — cumulative load
+4910|3|Encoded storage — ordered positions
+4911|3|Visible difference — baseline crossings
+4912|3|Case boundaries — new highs
+4913|3|Pattern groups — step sizes
+4914|3|Clean label — roughness
+4915|3|Combined alphabet — ranking ties
+4916|3|Encoded storage — frequency table
+4917|3|Case boundaries — pivot gap
+4918|3|Combined alphabet — above average
+4919|3|Badge initials — dense rank
+4920|3|Vowel burden — mode
+4921|3|Encoded storage — pair differences
+4922|3|Case boundaries — local highs
+4923|3|Text checksum — weighted average
+4924|3|Text checksum — unique readings
+4925|3|Text checksum — regret
+4926|3|Display pad — running floors
+4927|3|Vowel burden — window leaders
+4928|3|Display pad — smooth trace
+4929|3|Vowel burden — mirrored sums
+4930|3|Visible difference — compression
+4931|3|Token width — trimmed center
+4932|3|Display pad — closest to mean
+4933|3|Clean label — time blocks
+4934|3|Token width — peak alignment
+4935|3|Repeated letters — outer quartiles
+4936|3|Pattern groups — unmatched pairs
+4937|3|Text checksum — recent window
+4938|3|Display pad — future improvement
+4939|3|Tag separator — investment timing
+4940|3|Repeated letters — reversal count
+4941|3|Vowel burden — rising stretches
+4942|3|Display pad — least volatile triple
+4943|3|Text checksum — first recurrence
+4944|3|Repeated letters — best interval
+4945|3|Pattern groups — majority vote
+4946|3|Text checksum — running medians
+4947|3|Display pad — dispersion
+4948|3|Token width — robust distances
+4949|3|Encoded storage — nearest neighbors
+4950|3|Digit capture — minimum rotation
+4951|3|Pattern groups — distinct windows
+4952|3|Visible difference — circular jumps
+4953|3|Clean label — complement audit
+4954|3|Text checksum — suffix leaders
+4955|3|Display pad — contiguous diversity
+4956|3|Badge initials — pair extremes
+4957|3|Tag separator — rank changes
+4958|3|Vowel burden — distance matrix
+4959|3|Repeated letters — closest pair
+4960|3|Text checksum — stable deciles
+4961|3|Combined alphabet — strict triplets
+4962|3|Encoded storage — pairwise wins
+4963|3|Display pad — distance from trend
+4964|3|Token width — suffix sums
+4965|3|Case boundaries — two-sided prominence
+4966|3|Digit capture — running ranges
+4967|3|Visible difference — total
+4968|3|Display pad — peak
+4969|3|Encoded storage — range
+4970|3|Clean label — lowest point
+4971|3|Badge initials — record position
+4972|3|Combined alphabet — distinct levels
+4973|3|Combined alphabet — checkpoints
+4974|3|Clean label — rotated log
+4975|3|Visible difference — leaderboard
+4976|3|Digit capture — first appearances
+4977|3|Vowel burden — lower bound
+4978|3|Badge initials — odd positions
+4979|3|Case boundaries — replay
+4980|3|Combined alphabet — net change
+4981|3|Tag separator — even split
+4982|3|Tag separator — average
+4983|3|Display pad — low to high
+4984|3|Combined alphabet — middle level
+4985|3|Tag separator — deviations
+4986|3|Token width — doubles
+4987|3|Clean label — envelope
+4988|3|Digit capture — peak count
+4989|3|Pattern groups — alternating balance
+4990|3|Encoded storage — floor distances
+4991|3|Token width — energy
+4992|3|Display pad — best pair
+4993|3|Repeated letters — active rows
+4994|3|Text checksum — integer audit
+4995|3|Vowel burden — folded edges
+4996|3|Visible difference — rolling totals
+4997|3|Digit capture — cumulative load
+4998|3|Vowel burden — ordered positions
+4999|3|Combined alphabet — baseline crossings
+5000|3|Token width — new highs
+5001|3|Text checksum — step sizes
+5002|3|Character overlap — roughness
+5003|3|Token width — ranking ties
+5004|3|Text checksum — frequency table
+5005|3|Digit capture — pivot gap
+5006|3|Character overlap — above average
+5007|3|Clean label — dense rank
+5008|3|Combined alphabet — mode
+5009|3|Digit capture — pair differences
+5010|3|Token width — local highs
+5011|3|Tag separator — weighted average
+5012|3|Repeated letters — unique readings
+5013|3|Vowel burden — regret
+5014|3|Tag separator — running floors
+5015|3|Combined alphabet — window leaders
+5016|3|Character overlap — smooth trace
+5017|3|Clean label — mirrored sums
+5018|3|Repeated letters — compression
+5019|3|Encoded storage — trimmed center
+5020|3|Vowel burden — closest to mean
+5021|3|Vowel burden — time blocks
+5022|3|Character overlap — peak alignment
+5023|3|Vowel burden — outer quartiles
+5024|3|Digit capture — unmatched pairs
+5025|3|Clean label — recent window
+5026|3|Case boundaries — future improvement
+5027|3|Display pad — maximum drawdown
+5028|3|Token width — investment timing
+5029|3|Case boundaries — reversal count
+5030|3|Clean label — rising stretches
+5031|3|Tag separator — least volatile triple
+5032|3|Visible difference — first recurrence
+5033|3|Visible difference — best interval
+5034|3|Vowel burden — majority vote
+5035|3|Badge initials — running medians
+5036|3|Case boundaries — dispersion
+5037|3|Combined alphabet — robust distances
+5038|3|Repeated letters — nearest neighbors
+5039|3|Tag separator — minimum rotation
+5040|3|Visible difference — distinct windows
+5041|3|Text checksum — circular jumps
+5042|3|Encoded storage — complement audit
+5043|3|Character overlap — suffix leaders
+5044|3|Combined alphabet — contiguous diversity
+5045|3|Digit capture — pair extremes
+5046|3|Visible difference — rank changes
+5047|3|Repeated letters — distance matrix
+5048|3|Digit capture — closest pair
+5049|3|Pattern groups — stable deciles
+5050|3|Case boundaries — strict triplets
+5051|3|Pattern groups — pairwise wins
+5052|3|Text checksum — distance from trend
+5053|3|Text checksum — suffix sums
+5054|3|Visible difference — two-sided prominence
+5055|3|Repeated letters — running ranges
+5056|3|Badge initials — total
+5057|3|Character overlap — peak
+5058|3|Digit capture — range
+5059|3|Badge initials — lowest point
+5060|3|Character overlap — record position
+5061|3|Case boundaries — checkpoints
+5062|3|Visible difference — rotated log
+5063|3|Badge initials — leaderboard
+5064|3|Clean label — first appearances
+5065|3|Case boundaries — lower bound
+5066|3|Character overlap — odd positions
+5067|3|Character overlap — replay
+5068|3|Text checksum — net change
+5069|3|Clean label — even split
+5070|3|Encoded storage — average
+5071|4|Frequency leader — total
+5072|4|Priority total — peak
+5073|4|Reverse index — range
+5074|4|Reorder deficit — lowest point
+5075|4|Warehouse bins — record position
+5076|4|Catalogue value — distinct levels
+5077|4|Unpaired inventory — checkpoints
+5078|4|Basket spread — rotated log
+5079|4|Unpaired inventory — leaderboard
+5080|4|Reorder deficit — first appearances
+5081|4|Back orders — lower bound
+5082|4|Reverse index — odd positions
+5083|4|Frequency leader — replay
+5084|4|Catalogue value — net change
+5085|4|Unpaired inventory — even split
+5086|4|Reorder deficit — average
+5087|4|Basket overlap — low to high
+5088|4|Unpaired inventory — middle level
+5089|4|Unpaired inventory — deviations
+5090|4|Warehouse bins — doubles
+5091|4|Rack alignment — envelope
+5092|4|Matched units — second best
+5093|4|Warehouse bins — alternating balance
+5094|4|Back orders — floor distances
+5095|4|Frequency leader — energy
+5096|4|Rack alignment — best pair
+5097|4|Rack alignment — integer audit
+5098|4|Warehouse bins — folded edges
+5099|4|Matched units — rolling totals
+5100|4|Rack alignment — cumulative load
+5101|4|Rack alignment — ordered positions
+5102|4|Catalogue value — baseline crossings
+5103|4|Warehouse bins — new highs
+5104|4|Priority total — step sizes
+5105|4|Rack alignment — roughness
+5106|4|Basket spread — ranking ties
+5107|4|Matched units — frequency table
+5108|4|Basket spread — pivot gap
+5109|4|Back orders — above average
+5110|4|Back orders — dense rank
+5111|4|Basket spread — pair differences
+5112|4|Catalogue value — local highs
+5113|4|Reorder deficit — weighted average
+5114|4|Back orders — unique readings
+5115|4|Catalogue value — regret
+5116|4|Priority total — running floors
+5117|4|Inventory signature — window leaders
+5118|4|Packing pairs — smooth trace
+5119|4|Matched units — mirrored sums
+5120|4|Basket overlap — compression
+5121|4|Reorder deficit — trimmed center
+5122|4|Reverse index — closest to mean
+5123|4|Back orders — time blocks
+5124|4|Exclusive items — peak alignment
+5125|4|Frequency leader — outer quartiles
+5126|4|Catalogue value — unmatched pairs
+5127|4|Warehouse bins — recent window
+5128|4|Reverse index — future improvement
+5129|4|Rack alignment — maximum drawdown
+5130|4|Unpaired inventory — investment timing
+5131|4|Priority total — reversal count
+5132|4|Priority total — rising stretches
+5133|4|Catalogue value — least volatile triple
+5134|4|Reverse index — first recurrence
+5135|4|Rack alignment — best interval
+5136|4|Reverse index — majority vote
+5137|4|Packing pairs — running medians
+5138|4|Back orders — dispersion
+5139|4|Exclusive items — robust distances
+5140|4|Inventory signature — nearest neighbors
+5141|4|Back orders — minimum rotation
+5142|4|Matched units — distinct windows
+5143|4|Inventory signature — circular jumps
+5144|4|Warehouse bins — complement audit
+5145|4|Priority total — suffix leaders
+5146|4|Back orders — contiguous diversity
+5147|4|Catalogue value — pair extremes
+5148|4|Basket spread — rank changes
+5149|4|Basket overlap — distance matrix
+5150|4|Basket overlap — closest pair
+5151|4|Matched units — stable deciles
+5152|4|Inventory signature — strict triplets
+5153|4|Reverse index — pairwise wins
+5154|4|Warehouse bins — distance from trend
+5155|4|Reverse index — suffix sums
+5156|4|Back orders — two-sided prominence
+5157|4|Reorder deficit — running ranges
+5158|4|Packing pairs — total
+5159|4|Inventory signature — peak
+5160|4|Inventory signature — range
+5161|4|Catalogue value — lowest point
+5162|4|Back orders — record position
+5163|4|Reorder deficit — distinct levels
+5164|4|Basket overlap — checkpoints
+5165|4|Packing pairs — rotated log
+5166|4|Exclusive items — leaderboard
+5167|4|Rack alignment — first appearances
+5168|4|Basket spread — lower bound
+5169|4|Priority total — odd positions
+5170|4|Basket spread — replay
+5171|4|Matched units — net change
+5172|4|Warehouse bins — even split
+5173|4|Matched units — average
+5174|4|Catalogue value — low to high
+5175|4|Exclusive items — middle level
+5176|4|Priority total — deviations
+5177|4|Rack alignment — doubles
+5178|4|Warehouse bins — envelope
+5179|4|Exclusive items — second best
+5180|4|Basket overlap — alternating balance
+5181|4|Warehouse bins — floor distances
+5182|4|Packing pairs — energy
+5183|4|Exclusive items — best pair
+5184|4|Catalogue value — folded edges
+5185|4|Unpaired inventory — rolling totals
+5186|4|Warehouse bins — cumulative load
+5187|4|Frequency leader — ordered positions
+5188|4|Basket overlap — baseline crossings
+5189|4|Rack alignment — new highs
+5190|4|Reorder deficit — step sizes
+5191|4|Packing pairs — ranking ties
+5192|4|Inventory signature — frequency table
+5193|4|Reorder deficit — pivot gap
+5194|4|Catalogue value — above average
+5195|4|Basket overlap — dense rank
+5196|4|Exclusive items — mode
+5197|4|Unpaired inventory — pair differences
+5198|4|Rack alignment — local highs
+5199|4|Inventory signature — weighted average
+5200|4|Reorder deficit — unique readings
+5201|4|Basket spread — regret
+5202|4|Catalogue value — running floors
+5203|4|Frequency leader — window leaders
+5204|4|Warehouse bins — smooth trace
+5205|4|Packing pairs — mirrored sums
+5206|4|Catalogue value — compression
+5207|4|Reverse index — trimmed center
+5208|4|Frequency leader — closest to mean
+5209|4|Priority total — time blocks
+5210|4|Reverse index — peak alignment
+5211|4|Inventory signature — outer quartiles
+5212|4|Inventory signature — unmatched pairs
+5213|4|Rack alignment — recent window
+5214|4|Reorder deficit — future improvement
+5215|4|Unpaired inventory — maximum drawdown
+5216|4|Matched units — investment timing
+5217|4|Back orders — reversal count
+5218|4|Packing pairs — rising stretches
+5219|4|Packing pairs — least volatile triple
+5220|4|Inventory signature — first recurrence
+5221|4|Reorder deficit — best interval
+5222|4|Inventory signature — majority vote
+5223|4|Reorder deficit — running medians
+5224|4|Unpaired inventory — dispersion
+5225|4|Back orders — robust distances
+5226|4|Unpaired inventory — nearest neighbors
+5227|4|Basket spread — minimum rotation
+5228|4|Inventory signature — distinct windows
+5229|4|Reverse index — circular jumps
+5230|4|Priority total — complement audit
+5231|4|Packing pairs — suffix leaders
+5232|4|Packing pairs — contiguous diversity
+5233|4|Inventory signature — pair extremes
+5234|4|Reverse index — rank changes
+5235|4|Exclusive items — distance matrix
+5236|4|Matched units — closest pair
+5237|4|Exclusive items — stable deciles
+5238|4|Unpaired inventory — strict triplets
+5239|4|Rack alignment — pairwise wins
+5240|4|Rack alignment — distance from trend
+5241|4|Packing pairs — suffix sums
+5242|4|Rack alignment — two-sided prominence
+5243|4|Back orders — running ranges
+5244|4|Back orders — total
+5245|4|Packing pairs — peak
+5246|4|Reorder deficit — range
+5247|4|Warehouse bins — lowest point
+5248|4|Frequency leader — record position
+5249|4|Packing pairs — distinct levels
+5250|4|Priority total — checkpoints
+5251|4|Matched units — rotated log
+5252|4|Back orders — leaderboard
+5253|4|Inventory signature — first appearances
+5254|4|Priority total — lower bound
+5255|4|Exclusive items — odd positions
+5256|4|Back orders — replay
+5257|4|Packing pairs — net change
+5258|4|Catalogue value — even split
+5259|4|Warehouse bins — average
+5260|4|Reorder deficit — low to high
+5261|5|Partial power — total
+5262|5|Bound multiplier — peak
+5263|5|Argument spread — range
+5264|5|Keyword quota — lowest point
+5265|5|Argument spread — record position
+5266|5|Bound multiplier — distinct levels
+5267|5|Keyword quota — checkpoints
+5268|5|Memoized steps — rotated log
+5269|5|Predicate selector — leaderboard
+5270|5|Bound multiplier — first appearances
+5271|5|Keyword quota — lower bound
+5272|5|Bound multiplier — odd positions
+5273|5|Mapped distance — replay
+5274|5|Composed transform — net change
+5275|5|Predicate selector — even split
+5276|5|Argument spread — average
+5277|5|Recursive digit charge — low to high
+5278|5|Mapped distance — middle level
+5279|5|Function registry — deviations
+5280|5|Keyword quota — doubles
+5281|5|Mapped distance — envelope
+5282|5|Composed transform — second best
+5283|5|Keyword quota — alternating balance
+5284|5|Binary suffix — floor distances
+5285|5|Argument spread — energy
+5286|5|Binary suffix — best pair
+5287|5|Binary suffix — integer audit
+5288|5|Memoized steps — folded edges
+5289|5|Callback tally — rolling totals
+5290|5|Recursive digit charge — cumulative load
+5291|5|Function registry — ordered positions
+5292|5|Default offset — baseline crossings
+5293|5|Memoized steps — new highs
+5294|5|Key selection — step sizes
+5295|5|Default offset — roughness
+5296|5|Bound multiplier — ranking ties
+5297|5|Mapped distance — frequency table
+5298|5|Keyword quota — pivot gap
+5299|5|Function registry — above average
+5300|5|Composed transform — dense rank
+5301|5|Bound multiplier — mode
+5302|5|Composed transform — pair differences
+5303|5|Predicate selector — local highs
+5304|5|Memoized steps — weighted average
+5305|5|Predicate selector — unique readings
+5306|5|Memoized steps — regret
+5307|5|Bound multiplier — running floors
+5308|5|Partial power — window leaders
+5309|5|Callback tally — smooth trace
+5310|5|Default offset — mirrored sums
+5311|5|Keyword quota — compression
+5312|5|Function registry — trimmed center
+5313|5|Keyword quota — closest to mean
+5314|5|Predicate selector — time blocks
+5315|5|Recursive digit charge — peak alignment
+5316|5|Argument spread — outer quartiles
+5317|5|Recursive digit charge — unmatched pairs
+5318|5|Keyword quota — recent window
+5319|5|Binary suffix — future improvement
+5320|5|Memoized steps — maximum drawdown
+5321|5|Argument spread — investment timing
+5322|5|Repeated application — reversal count
+5323|5|Repeated application — rising stretches
+5324|5|Function registry — least volatile triple
+5325|5|Repeated application — first recurrence
+5326|5|Repeated application — best interval
+5327|5|Memoized steps — majority vote
+5328|5|Default offset — running medians
+5329|5|Bound multiplier — dispersion
+5330|5|Argument spread — robust distances
+5331|5|Key selection — nearest neighbors
+5332|5|Default offset — minimum rotation
+5333|5|Default offset — distinct windows
+5334|5|Callback tally — circular jumps
+5335|5|Argument spread — complement audit
+5336|5|Repeated application — suffix leaders
+5337|5|Bound multiplier — contiguous diversity
+5338|5|Function registry — pair extremes
+5339|5|Repeated application — rank changes
+5340|5|Function registry — distance matrix
+5341|5|Key selection — closest pair
+5342|5|Argument spread — stable deciles
+5343|5|Key selection — strict triplets
+5344|5|Recursive digit charge — pairwise wins
+5345|5|Key selection — distance from trend
+5346|5|Memoized steps — suffix sums
+5347|5|Predicate selector — two-sided prominence
+5348|5|Function registry — running ranges
+5349|5|Predicate selector — total
+5350|5|Keyword quota — peak
+5351|5|Default offset — range
+5352|5|Binary suffix — lowest point
+5353|5|Recursive digit charge — record position
+5354|5|Partial power — distinct levels
+5355|5|Callback tally — checkpoints
+5356|5|Predicate selector — rotated log
+5357|5|Repeated application — leaderboard
+5358|5|Binary suffix — first appearances
+5359|5|Predicate selector — lower bound
+5360|5|Repeated application — odd positions
+5361|5|Composed transform — replay
+5362|5|Argument spread — net change
+5363|5|Default offset — even split
+5364|5|Bound multiplier — average
+5365|5|Composed transform — low to high
+5366|5|Bound multiplier — middle level
+5367|5|Bound multiplier — deviations
+5368|5|Bound multiplier — doubles
+5369|5|Repeated application — envelope
+5370|5|Keyword quota — second best
+5371|5|Key selection — peak count
+5372|5|Partial power — alternating balance
+5373|5|Recursive digit charge — floor distances
+5374|5|Bound multiplier — energy
+5375|5|Keyword quota — best pair
+5376|5|Partial power — integer audit
+5377|5|Recursive digit charge — folded edges
+5378|5|Argument spread — rolling totals
+5379|5|Function registry — cumulative load
+5380|5|Callback tally — ordered positions
+5381|5|Recursive digit charge — baseline crossings
+5382|5|Default offset — new highs
+5383|5|Keyword quota — step sizes
+5384|5|Repeated application — roughness
+5385|5|Partial power — ranking ties
+5386|5|Function registry — frequency table
+5387|5|Argument spread — pivot gap
+5388|5|Callback tally — above average
+5389|5|Argument spread — dense rank
+5390|5|Keyword quota — mode
+5391|5|Mapped distance — pair differences
+5392|5|Bound multiplier — local highs
+5393|5|Callback tally — weighted average
+5394|5|Mapped distance — unique readings
+5395|5|Binary suffix — regret
+5396|5|Default offset — running floors
+5397|5|Argument spread — window leaders
+5398|5|Composed transform — smooth trace
+5399|5|Memoized steps — mirrored sums
+5400|5|Predicate selector — compression
+5401|5|Recursive digit charge — trimmed center
+5402|5|Binary suffix — closest to mean
+5403|5|Default offset — time blocks
+5404|5|Repeated application — peak alignment
+5405|5|Partial power — outer quartiles
+5406|5|Argument spread — unmatched pairs
+5407|5|Argument spread — recent window
+5408|5|Callback tally — future improvement
+5409|5|Keyword quota — maximum drawdown
+5410|5|Function registry — investment timing
+5411|5|Partial power — reversal count
+5412|5|Argument spread — rising stretches
+5413|5|Predicate selector — least volatile triple
+5414|5|Default offset — first recurrence
+5415|5|Memoized steps — best interval
+5416|5|Recursive digit charge — majority vote
+5417|5|Partial power — running medians
+5418|5|Callback tally — dispersion
+5419|5|Memoized steps — robust distances
+5420|5|Binary suffix — nearest neighbors
+5421|5|Argument spread — minimum rotation
+5422|5|Memoized steps — distinct windows
+5423|5|Recursive digit charge — circular jumps
+5424|5|Bound multiplier — suffix leaders
+5425|5|Binary suffix — contiguous diversity
+5426|5|Key selection — pair extremes
+5427|5|Keyword quota — rank changes
+5428|5|Keyword quota — distance matrix
+5429|5|Mapped distance — closest pair
+5430|5|Memoized steps — stable deciles
+5431|5|Default offset — strict triplets
+5432|5|Callback tally — pairwise wins
+5433|5|Callback tally — distance from trend
+5434|5|Callback tally — suffix sums
+5435|5|Partial power — two-sided prominence
+5436|5|Repeated application — running ranges
+5437|5|Key selection — total
+5438|5|Callback tally — peak
+5439|5|Binary suffix — range
+5440|5|Callback tally — lowest point
+5441|5|Function registry — record position
+5442|5|Repeated application — distinct levels
+5443|5|Repeated application — checkpoints
+5444|5|Partial power — rotated log
+5445|5|Function registry — leaderboard
+5446|5|Function registry — first appearances
+5447|5|Binary suffix — lower bound
+5448|5|Memoized steps — odd positions
+5449|5|Repeated application — replay
+5450|6|Tier allowance — total
+5451|6|Account merge — peak
+5452|6|Risk band — range
+5453|6|Tier allowance — lowest point
+5454|6|Risk band — record position
+5455|6|Overdraft fee — distinct levels
+5456|6|Withdrawal gate — checkpoints
+5457|6|Tier allowance — rotated log
+5458|6|Cashback policy — leaderboard
+5459|6|Cashback policy — first appearances
+5460|6|Withdrawal gate — lower bound
+5461|6|Subscription remainder — odd positions
+5462|6|Cashback policy — replay
+5463|6|Account merge — net change
+5464|6|Credit ceiling — even split
+5465|6|Tier allowance — average
+5466|6|Card validation — low to high
+5467|6|Refund cap — middle level
+5468|6|Card validation — deviations
+5469|6|Risk band — doubles
+5470|6|Card validation — envelope
+5471|6|Installment count — second best
+5472|6|Credit ceiling — alternating balance
+5473|6|Overdraft fee — floor distances
+5474|6|Withdrawal gate — energy
+5475|6|Reward points — best pair
+5476|6|Ledger reset — folded edges
+5477|6|Account merge — rolling totals
+5478|6|Ledger reset — cumulative load
+5479|6|Risk band — ordered positions
+5480|6|Risk band — baseline crossings
+5481|6|Ledger reset — new highs
+5482|6|Account merge — step sizes
+5483|6|Wallet transfer — roughness
+5484|6|Tier allowance — ranking ties
+5485|6|Account merge — frequency table
+5486|6|Credit ceiling — pivot gap
+5487|6|Risk band — above average
+5488|6|Refund cap — dense rank
+5489|6|Tier allowance — mode
+5490|6|Reward points — pair differences
+5491|6|Installment count — local highs
+5492|6|Reward points — weighted average
+5493|6|Credit ceiling — unique readings
+5494|6|Monthly interest — regret
+5495|6|Wallet transfer — running floors
+5496|6|Reward points — window leaders
+5497|6|Risk band — smooth trace
+5498|6|Withdrawal gate — mirrored sums
+5499|6|Reward points — compression
+5500|6|Overdraft fee — trimmed center
+5501|6|Reward points — closest to mean
+5502|6|Ledger reset — time blocks
+5503|6|Tier allowance — peak alignment
+5504|6|Refund cap — outer quartiles
+5505|6|Overdraft fee — unmatched pairs
+5506|6|Wallet transfer — recent window
+5507|6|Overdraft fee — future improvement
+5508|6|Cashback policy — maximum drawdown
+5509|6|Ledger reset — investment timing
+5510|6|Credit ceiling — reversal count
+5511|6|Cashback policy — rising stretches
+5512|6|Overdraft fee — least volatile triple
+5513|6|Tier allowance — first recurrence
+5514|6|Account merge — best interval
+5515|6|Installment count — majority vote
+5516|6|Monthly interest — running medians
+5517|6|Installment count — dispersion
+5518|6|Overdraft fee — robust distances
+5519|6|Card validation — nearest neighbors
+5520|6|Credit ceiling — minimum rotation
+5521|6|Refund cap — distinct windows
+5522|6|Card validation — circular jumps
+5523|6|Wallet transfer — suffix leaders
+5524|6|Overdraft fee — contiguous diversity
+5525|6|Cashback policy — pair extremes
+5526|6|Tier allowance — rank changes
+5527|6|Reward points — distance matrix
+5528|6|Wallet transfer — closest pair
+5529|6|Withdrawal gate — stable deciles
+5530|6|Monthly interest — strict triplets
+5531|6|Cashback policy — pairwise wins
+5532|6|Subscription remainder — distance from trend
+5533|6|Ledger reset — suffix sums
+5534|6|Refund cap — two-sided prominence
+5535|6|Ledger reset — running ranges
+5536|6|Cashback policy — total
+5537|6|Subscription remainder — peak
+5538|6|Credit ceiling — range
+5539|6|Subscription remainder — lowest point
+5540|6|Credit ceiling — record position
+5541|6|Monthly interest — distinct levels
+5542|6|Overdraft fee — checkpoints
+5543|6|Wallet transfer — rotated log
+5544|6|Tier allowance — leaderboard
+5545|6|Installment count — first appearances
+5546|6|Reward points — lower bound
+5547|6|Installment count — odd positions
+5548|6|Tier allowance — replay
+5549|6|Wallet transfer — net change
+5550|6|Tier allowance — even split
+5551|6|Ledger reset — average
+5552|6|Withdrawal gate — low to high
+5553|6|Card validation — middle level
+5554|6|Subscription remainder — deviations
+5555|6|Refund cap — doubles
+5556|6|Wallet transfer — envelope
+5557|6|Card validation — second best
+5558|6|Wallet transfer — alternating balance
+5559|6|Monthly interest — floor distances
+5560|6|Risk band — energy
+5561|6|Card validation — best pair
+5562|6|Reward points — folded edges
+5563|6|Subscription remainder — rolling totals
+5564|6|Refund cap — cumulative load
+5565|6|Monthly interest — ordered positions
+5566|6|Reward points — baseline crossings
+5567|6|Reward points — new highs
+5568|6|Cashback policy — step sizes
+5569|6|Tier allowance — roughness
+5570|6|Subscription remainder — ranking ties
+5571|6|Monthly interest — frequency table
+5572|6|Installment count — pivot gap
+5573|6|Overdraft fee — above average
+5574|6|Wallet transfer — dense rank
+5575|6|Withdrawal gate — mode
+5576|6|Credit ceiling — pair differences
+5577|6|Card validation — local highs
+5578|6|Tier allowance — weighted average
+5579|6|Risk band — unique readings
+5580|6|Wallet transfer — regret
+5581|6|Risk band — running floors
+5582|6|Risk band — window leaders
+5583|6|Subscription remainder — smooth trace
+5584|6|Wallet transfer — mirrored sums
+5585|6|Withdrawal gate — compression
+5586|6|Card validation — trimmed center
+5587|6|Risk band — closest to mean
+5588|6|Tier allowance — time blocks
+5589|6|Account merge — peak alignment
+5590|6|Subscription remainder — outer quartiles
+5591|6|Account merge — unmatched pairs
+5592|6|Subscription remainder — recent window
+5593|6|Card validation — future improvement
+5594|6|Tier allowance — maximum drawdown
+5595|6|Withdrawal gate — investment timing
+5596|6|Card validation — reversal count
+5597|6|Card validation — least volatile triple
+5598|6|Card validation — first recurrence
+5599|6|Tier allowance — best interval
+5600|6|Reward points — majority vote
+5601|6|Overdraft fee — running medians
+5602|6|Wallet transfer — dispersion
+5603|6|Refund cap — robust distances
+5604|6|Account merge — nearest neighbors
+5605|6|Cashback policy — minimum rotation
+5606|6|Monthly interest — distinct windows
+5607|6|Monthly interest — circular jumps
+5608|6|Installment count — complement audit
+5609|6|Risk band — suffix leaders
+5610|6|Cashback policy — contiguous diversity
+5611|6|Tier allowance — pair extremes
+5612|6|Account merge — rank changes
+5613|6|Subscription remainder — distance matrix
+5614|6|Account merge — closest pair
+5615|6|Overdraft fee — stable deciles
+5616|6|Risk band — strict triplets
+5617|6|Subscription remainder — pairwise wins
+5618|6|Monthly interest — distance from trend
+5619|6|Card validation — suffix sums
+5620|6|Account merge — two-sided prominence
+5621|6|Reward points — running ranges
+5622|6|Account merge — total
+5623|6|Card validation — peak
+5624|6|Installment count — range
+5625|6|Refund cap — lowest point
+5626|6|Account merge — record position
+5627|6|Risk band — distinct levels
+5628|6|Credit ceiling — checkpoints
+5629|6|Ledger reset — rotated log
+5630|7|Early stop — total
+5631|7|Mask filter — peak
+5632|7|Crossing pairs — range
+5633|7|Mask filter — lowest point
+5634|7|Stream prefix — record position
+5635|7|Threshold index — distinct levels
+5636|7|Cycle sampler — checkpoints
+5637|7|Channel weaving — rotated log
+5638|7|Unique pairs — leaderboard
+5639|7|Threshold index — first appearances
+5640|7|Threshold index — lower bound
+5641|7|Run count — odd positions
+5642|7|Early stop — replay
+5643|7|Mask filter — net change
+5644|7|Run count — even split
+5645|7|Repeated window — average
+5646|7|Cycle sampler — low to high
+5647|7|Channel weaving — middle level
+5648|7|Mask filter — deviations
+5649|7|Threshold index — doubles
+5650|7|Mask filter — envelope
+5651|7|Threshold index — second best
+5652|7|Pair products — alternating balance
+5653|7|Run count — floor distances
+5654|7|Crossing pairs — energy
+5655|7|Run count — best pair
+5656|7|Skip warmup — active rows
+5657|7|Stride read — folded edges
+5658|7|Mask filter — rolling totals
+5659|7|Repeated window — cumulative load
+5660|7|Early stop — ordered positions
+5661|7|Run count — baseline crossings
+5662|7|Cycle sampler — new highs
+5663|7|Stride read — step sizes
+5664|7|Running credits — roughness
+5665|7|Cycle sampler — ranking ties
+5666|7|Pair products — frequency table
+5667|7|Repeated window — pivot gap
+5668|7|Stream prefix — above average
+5669|7|Stride read — dense rank
+5670|7|Unique pairs — mode
+5671|7|Crossing pairs — pair differences
+5672|7|Channel weaving — local highs
+5673|7|Crossing pairs — weighted average
+5674|7|Crossing pairs — unique readings
+5675|7|Pair products — regret
+5676|7|Threshold index — running floors
+5677|7|Threshold index — window leaders
+5678|7|Run count — smooth trace
+5679|7|Unique pairs — mirrored sums
+5680|7|Mask filter — compression
+5681|7|Stream prefix — trimmed center
+5682|7|Early stop — closest to mean
+5683|7|Run count — time blocks
+5684|7|Stream prefix — peak alignment
+5685|7|Cycle sampler — outer quartiles
+5686|7|Threshold index — unmatched pairs
+5687|7|Early stop — recent window
+5688|7|Stride read — future improvement
+5689|7|Mask filter — maximum drawdown
+5690|7|Stream prefix — investment timing
+5691|7|Skip warmup — reversal count
+5692|7|Combination quota — rising stretches
+5693|7|Stream prefix — least volatile triple
+5694|7|Mask filter — first recurrence
+5695|7|Repeated window — best interval
+5696|7|Run count — majority vote
+5697|7|Running credits — running medians
+5698|7|Skip warmup — dispersion
+5699|7|Mask filter — robust distances
+5700|7|Stream prefix — nearest neighbors
+5701|7|Crossing pairs — minimum rotation
+5702|7|Mask filter — distinct windows
+5703|7|Stride read — circular jumps
+5704|7|Mask filter — complement audit
+5705|7|Mask filter — suffix leaders
+5706|7|Repeated window — contiguous diversity
+5707|7|Run count — pair extremes
+5708|7|Run count — rank changes
+5709|7|Mask filter — distance matrix
+5710|7|Running credits — closest pair
+5711|7|Combination quota — stable deciles
+5712|7|Combination quota — strict triplets
+5713|7|Pair products — pairwise wins
+5714|7|Early stop — distance from trend
+5715|7|Crossing pairs — suffix sums
+5716|7|Repeated window — two-sided prominence
+5717|7|Threshold index — running ranges
+5718|7|Threshold index — total
+5719|7|Repeated window — peak
+5720|7|Channel weaving — range
+5721|7|Threshold index — lowest point
+5722|7|Run count — record position
+5723|7|Mask filter — distinct levels
+5724|7|Run count — checkpoints
+5725|7|Combination quota — rotated log
+5726|7|Skip warmup — leaderboard
+5727|7|Crossing pairs — first appearances
+5728|7|Unique pairs — lower bound
+5729|7|Cycle sampler — odd positions
+5730|7|Running credits — replay
+5731|7|Stream prefix — net change
+5732|7|Cycle sampler — even split
+5733|7|Threshold index — average
+5734|7|Channel weaving — low to high
+5735|7|Crossing pairs — middle level
+5736|7|Skip warmup — deviations
+5737|7|Stream prefix — doubles
+5738|7|Cycle sampler — envelope
+5739|7|Early stop — second best
+5740|7|Skip warmup — peak count
+5741|7|Crossing pairs — alternating balance
+5742|7|Skip warmup — floor distances
+5743|7|Running credits — energy
+5744|7|Stream prefix — best pair
+5745|7|Pair products — active rows
+5746|7|Early stop — integer audit
+5747|7|Combination quota — folded edges
+5748|7|Stride read — rolling totals
+5749|7|Combination quota — cumulative load
+5750|7|Channel weaving — ordered positions
+5751|7|Mask filter — baseline crossings
+5752|7|Running credits — new highs
+5753|7|Run count — step sizes
+5754|7|Skip warmup — roughness
+5755|7|Crossing pairs — ranking ties
+5756|7|Running credits — frequency table
+5757|7|Running credits — pivot gap
+5758|7|Threshold index — above average
+5759|7|Pair products — dense rank
+5760|7|Pair products — mode
+5761|7|Running credits — pair differences
+5762|7|Pair products — local highs
+5763|7|Channel weaving — weighted average
+5764|7|Early stop — unique readings
+5765|7|Running credits — regret
+5766|7|Cycle sampler — running floors
+5767|7|Cycle sampler — window leaders
+5768|7|Running credits — smooth trace
+5769|7|Crossing pairs — mirrored sums
+5770|7|Stream prefix — compression
+5771|7|Skip warmup — trimmed center
+5772|7|Combination quota — closest to mean
+5773|7|Stride read — time blocks
+5774|7|Combination quota — peak alignment
+5775|7|Running credits — outer quartiles
+5776|7|Unique pairs — unmatched pairs
+5777|7|Pair products — recent window
+5778|7|Stream prefix — future improvement
+5779|7|Running credits — maximum drawdown
+5780|7|Running credits — investment timing
+5781|7|Crossing pairs — reversal count
+5782|7|Run count — rising stretches
+5783|7|Mask filter — least volatile triple
+5784|7|Repeated window — first recurrence
+5785|7|Run count — best interval
+5786|7|Pair products — majority vote
+5787|7|Threshold index — running medians
+5788|7|Running credits — dispersion
+5789|7|Repeated window — robust distances
+5790|7|Mask filter — nearest neighbors
+5791|7|Run count — minimum rotation
+5792|7|Repeated window — distinct windows
+5793|7|Repeated window — circular jumps
+5794|7|Crossing pairs — complement audit
+5795|7|Early stop — suffix leaders
+5796|7|Running credits — contiguous diversity
+5797|7|Threshold index — pair extremes
+5798|7|Threshold index — rank changes
+5799|7|Running credits — distance matrix
+5800|7|Repeated window — closest pair
+5801|7|Early stop — stable deciles
+5802|7|Channel weaving — strict triplets
+5803|7|Skip warmup — pairwise wins
+5804|7|Threshold index — distance from trend
+5805|7|Stream prefix — suffix sums
+5806|7|Crossing pairs — two-sided prominence
+5807|7|Combination quota — running ranges
+5808|7|Stride read — total
+5809|7|Crossing pairs — peak
+5810|7|Stride read — range
+5811|7|Run count — lowest point
+5812|7|Repeated window — record position
+5813|7|Run count — distinct levels
+5814|7|Crossing pairs — checkpoints
+5815|7|Repeated window — rotated log
+5816|7|Running credits — leaderboard
+5817|7|Stride read — first appearances
+5818|7|Running credits — lower bound
+5819|7|Stride read — odd positions
+5820|8|Encoded line — total
+5821|8|Directory budget — lowest point
+5822|8|Metadata bytes — record position
+5823|8|Archive depth — distinct levels
+5824|8|Directory budget — checkpoints
+5825|8|Text words — rotated log
+5826|8|Escaping overhead — leaderboard
+5827|8|Path offset — first appearances
+5828|8|Path offset — lower bound
+5829|8|Hex preview — odd positions
+5830|8|Text payload — replay
+5831|8|Archive depth — net change
+5832|8|Hex preview — even split
+5833|8|Extension cost — average
+5834|8|Archive depth — low to high
+5835|8|Serialized pair — middle level
+5836|8|Encoded line — deviations
+5837|8|Path offset — doubles
+5838|8|File label — envelope
+5839|8|Checksum bucket — alternating balance
+5840|8|Directory budget — floor distances
+5841|8|Path offset — energy
+5842|8|Stem length — best pair
+5843|8|Extension cost — active rows
+5844|8|Escaping overhead — folded edges
+5845|8|Text words — rolling totals
+5846|8|Metadata bytes — cumulative load
+5847|8|Archive depth — ordered positions
+5848|8|Rename preview — baseline crossings
+5849|8|Serialized pair — new highs
+5850|8|Hex preview — step sizes
+5851|8|Checksum bucket — roughness
+5852|8|Stem length — ranking ties
+5853|8|Encoded line — frequency table
+5854|8|Text words — pivot gap
+5855|8|Hex preview — above average
+5856|8|Metadata bytes — dense rank
+5857|8|Metadata bytes — mode
+5858|8|Escaping overhead — pair differences
+5859|8|Directory budget — local highs
+5860|8|Path offset — weighted average
+5861|8|Checksum bucket — unique readings
+5862|8|Directory budget — regret
+5863|8|Stem length — running floors
+5864|8|Archive depth — window leaders
+5865|8|File label — smooth trace
+5866|8|File label — mirrored sums
+5867|8|Archive depth — compression
+5868|8|Serialized pair — trimmed center
+5869|8|Path offset — time blocks
+5870|8|Metadata bytes — peak alignment
+5871|8|Checksum bucket — unmatched pairs
+5872|8|Serialized pair — recent window
+5873|8|Checksum bucket — future improvement
+5874|8|Extension cost — maximum drawdown
+5875|8|Checksum bucket — investment timing
+5876|8|Text payload — reversal count
+5877|8|Stem length — rising stretches
+5878|8|Rename preview — least volatile triple
+5879|8|Serialized pair — first recurrence
+5880|8|Text words — best interval
+5881|8|Rename preview — majority vote
+5882|8|Directory budget — running medians
+5883|8|Text payload — dispersion
+5884|8|Text payload — robust distances
+5885|8|Serialized pair — nearest neighbors
+5886|8|File label — minimum rotation
+5887|8|Extension cost — distinct windows
+5888|8|File label — circular jumps
+5889|8|Hex preview — complement audit
+5890|8|Rename preview — suffix leaders
+5891|8|Hex preview — contiguous diversity
+5892|8|Hex preview — pair extremes
+5893|8|Archive depth — rank changes
+5894|8|Text payload — distance matrix
+5895|8|Archive depth — closest pair
+5896|8|Archive depth — stable deciles
+5897|8|Path offset — strict triplets
+5898|8|Encoded line — pairwise wins
+5899|8|Directory budget — distance from trend
+5900|8|Escaping overhead — suffix sums
+5901|8|Directory budget — two-sided prominence
+5902|8|Archive depth — running ranges
+5903|8|File label — total
+5904|8|Hex preview — lowest point
+5905|8|Rename preview — record position
+5906|8|Encoded line — distinct levels
+5907|8|Checksum bucket — checkpoints
+5908|8|Extension cost — rotated log
+5909|8|Hex preview — leaderboard
+5910|8|File label — first appearances
+5911|8|Extension cost — lower bound
+5912|8|Encoded line — odd positions
+5913|8|Encoded line — replay
+5914|8|Encoded line — net change
+5915|8|Serialized pair — even split
+5916|8|Archive depth — average
+5917|8|File label — low to high
+5918|8|Hex preview — middle level
+5919|8|Text words — deviations
+5920|8|Text words — doubles
+5921|8|Serialized pair — envelope
+5922|8|Checksum bucket — second best
+5923|8|Extension cost — peak count
+5924|8|Extension cost — alternating balance
+5925|8|Stem length — floor distances
+5926|8|Path offset — best pair
+5927|8|Encoded line — folded edges
+5928|8|Stem length — rolling totals
+5929|8|Extension cost — cumulative load
+5930|8|Hex preview — ordered positions
+5931|8|Directory budget — baseline crossings
+5932|8|Stem length — new highs
+5933|8|Serialized pair — step sizes
+5934|8|Escaping overhead — roughness
+5935|8|Serialized pair — ranking ties
+5936|8|Directory budget — frequency table
+5937|8|Checksum bucket — pivot gap
+5938|8|Extension cost — above average
+5939|8|Checksum bucket — dense rank
+5940|8|Stem length — mode
+5941|8|Hex preview — pair differences
+5942|8|Stem length — local highs
+5943|8|Metadata bytes — weighted average
+5944|8|Extension cost — unique readings
+5945|8|Metadata bytes — regret
+5946|8|Path offset — running floors
+5947|8|Rename preview — window leaders
+5948|8|Rename preview — smooth trace
+5949|8|Archive depth — mirrored sums
+5950|8|Path offset — compression
+5951|8|Directory budget — trimmed center
+5952|8|Text payload — closest to mean
+5953|8|Text payload — time blocks
+5954|8|Checksum bucket — peak alignment
+5955|8|Hex preview — outer quartiles
+5956|8|Archive depth — unmatched pairs
+5957|8|File label — recent window
+5958|8|Archive depth — future improvement
+5959|8|Hex preview — maximum drawdown
+5960|8|Archive depth — investment timing
+5961|8|Path offset — reversal count
+5962|8|Checksum bucket — rising stretches
+5963|8|Escaping overhead — least volatile triple
+5964|8|Extension cost — first recurrence
+5965|8|Archive depth — best interval
+5966|8|Serialized pair — majority vote
+5967|8|Escaping overhead — running medians
+5968|8|Serialized pair — dispersion
+5969|8|Hex preview — robust distances
+5970|8|Hex preview — nearest neighbors
+5971|8|Text words — minimum rotation
+5972|8|Stem length — distinct windows
+5973|8|Encoded line — circular jumps
+5974|8|Path offset — complement audit
+5975|8|File label — suffix leaders
+5976|8|Metadata bytes — contiguous diversity
+5977|8|Text payload — pair extremes
+5978|8|Serialized pair — rank changes
+5979|8|Text words — distance matrix
+5980|8|Text words — closest pair
+5981|8|Text words — stable deciles
+5982|8|Extension cost — strict triplets
+5983|8|Archive depth — pairwise wins
+5984|8|Path offset — distance from trend
+5985|8|Rename preview — suffix sums
+5986|8|Text words — two-sided prominence
+5987|8|Text payload — running ranges
+5988|8|Rename preview — total
+5989|8|Path offset — peak
+5990|8|Serialized pair — range
+5991|8|Stem length — record position
+5992|8|Checksum bucket — distinct levels
+5993|8|Text words — checkpoints
+5994|8|Archive depth — rotated log
+5995|8|Metadata bytes — leaderboard
+5996|8|Rename preview — first appearances
+5997|8|Hex preview — lower bound
+5998|8|Text payload — odd positions
+5999|8|Path offset — replay
+6000|8|Rename preview — net change
+6001|8|Path offset — even split
+6002|8|Hex preview — average
+6003|8|Encoded line — low to high
+6004|8|Path offset — middle level
+6005|8|Text payload — deviations
+6006|8|Directory budget — doubles
+6007|8|Hex preview — envelope
+6008|9|Invoice line — total
+6009|9|Tier subtotal — peak
+6010|9|Bulk flag — record position
+6011|9|Trailing spend — distinct levels
+6012|9|Volume floor — checkpoints
+6013|9|Invoice line — rotated log
+6014|9|Volume rank — leaderboard
+6015|9|Volume rank — first appearances
+6016|9|Bulk flag — lower bound
+6017|9|Previous order — odd positions
+6018|9|Next price — replay
+6019|9|Running invoice — net change
+6020|9|Running invoice — even split
+6021|9|Volume floor — average
+6022|9|Tier subtotal — low to high
+6023|9|Tier subtotal — middle level
+6024|9|Tier subtotal — deviations
+6025|9|Previous order — doubles
+6026|9|Volume rank — envelope
+6027|9|Next price — second best
+6028|9|Price bands — alternating balance
+6029|9|Order position — floor distances
+6030|9|Next price — energy
+6031|9|Revenue change — best pair
+6032|9|Opening delta — active rows
+6033|9|Volume floor — folded edges
+6034|9|Next price — rolling totals
+6035|9|Invoice line — cumulative load
+6036|9|Order position — ordered positions
+6037|9|Revenue change — baseline crossings
+6038|9|Trailing spend — new highs
+6039|9|Volume rank — step sizes
+6040|9|Order position — roughness
+6041|9|Revenue change — ranking ties
+6042|9|Group visits — frequency table
+6043|9|Cumulative peak — pivot gap
+6044|9|Group visits — above average
+6045|9|Order position — dense rank
+6046|9|Opening delta — mode
+6047|9|Tier subtotal — pair differences
+6048|9|Revenue change — local highs
+6049|9|Price bands — weighted average
+6050|9|Cumulative peak — unique readings
+6051|9|Volume rank — regret
+6052|9|Order position — running floors
+6053|9|Group visits — window leaders
+6054|9|Volume rank — smooth trace
+6055|9|Price bands — mirrored sums
+6056|9|Group visits — compression
+6057|9|Trailing spend — trimmed center
+6058|9|Trailing spend — time blocks
+6059|9|Cumulative peak — peak alignment
+6060|9|Volume floor — outer quartiles
+6061|9|Group visits — unmatched pairs
+6062|9|Cumulative peak — recent window
+6063|9|Price bands — future improvement
+6064|9|Tier subtotal — maximum drawdown
+6065|9|Bulk flag — investment timing
+6066|9|Invoice line — reversal count
+6067|9|Volume rank — rising stretches
+6068|9|Previous order — least volatile triple
+6069|9|Trailing spend — first recurrence
+6070|9|Order position — best interval
+6071|9|Volume floor — running medians
+6072|9|Previous order — dispersion
+6073|9|Group visits — robust distances
+6074|9|Previous order — nearest neighbors
+6075|9|Trailing spend — minimum rotation
+6076|9|Bulk flag — distinct windows
+6077|9|Volume rank — circular jumps
+6078|9|Next price — suffix leaders
+6079|9|Next price — contiguous diversity
+6080|9|Order position — pair extremes
+6081|9|Bulk flag — rank changes
+6082|9|Cumulative peak — distance matrix
+6083|9|Volume floor — closest pair
+6084|9|Opening delta — stable deciles
+6085|9|Running invoice — strict triplets
+6086|9|Running invoice — pairwise wins
+6087|9|Previous order — distance from trend
+6088|9|Tier subtotal — suffix sums
+6089|9|Group visits — two-sided prominence
+6090|9|Volume floor — running ranges
+6091|9|Group visits — total
+6092|9|Opening delta — peak
+6093|9|Previous order — range
+6094|9|Opening delta — record position
+6095|9|Cumulative peak — distinct levels
+6096|9|Bulk flag — checkpoints
+6097|9|Running invoice — rotated log
+6098|9|Previous order — leaderboard
+6099|9|Bulk flag — first appearances
+6100|9|Bulk flag — odd positions
+6101|9|Revenue change — replay
+6102|9|Order position — net change
+6103|9|Revenue change — even split
+6104|9|Running invoice — average
+6105|9|Price bands — middle level
+6106|9|Running invoice — deviations
+6107|9|Bulk flag — doubles
+6108|9|Price bands — envelope
+6109|9|Bulk flag — second best
+6110|9|Previous order — alternating balance
+6111|9|Trailing spend — floor distances
+6112|9|Running invoice — energy
+6113|9|Trailing spend — best pair
+6114|9|Next price — folded edges
+6115|9|Opening delta — rolling totals
+6116|9|Volume floor — cumulative load
+6117|9|Running invoice — ordered positions
+6118|9|Group visits — baseline crossings
+6119|9|Tier subtotal — new highs
+6120|9|Previous order — step sizes
+6121|9|Invoice line — roughness
+6122|9|Price bands — ranking ties
+6123|9|Next price — frequency table
+6124|9|Running invoice — pivot gap
+6125|9|Revenue change — above average
+6126|9|Running invoice — dense rank
+6127|9|Previous order — mode
+6128|9|Next price — pair differences
+6129|9|Running invoice — weighted average
+6130|9|Invoice line — unique readings
+6131|9|Opening delta — regret
+6132|9|Running invoice — running floors
+6133|9|Invoice line — window leaders
+6134|9|Order position — smooth trace
+6135|9|Next price — mirrored sums
+6136|9|Tier subtotal — compression
+6137|9|Group visits — trimmed center
+6138|9|Order position — closest to mean
+6139|9|Order position — time blocks
+6140|9|Bulk flag — peak alignment
+6141|9|Trailing spend — outer quartiles
+6142|9|Cumulative peak — unmatched pairs
+6143|9|Invoice line — recent window
+6144|9|Group visits — future improvement
+6145|9|Group visits — investment timing
+6146|9|Next price — reversal count
+6147|9|Next price — rising stretches
+6148|9|Revenue change — least volatile triple
+6149|9|Tier subtotal — first recurrence
+6150|9|Next price — best interval
+6151|9|Invoice line — majority vote
+6152|9|Next price — running medians
+6153|9|Order position — dispersion
+6154|9|Revenue change — robust distances
+6155|9|Invoice line — nearest neighbors
+6156|9|Tier subtotal — minimum rotation
+6157|9|Invoice line — distinct windows
+6158|9|Tier subtotal — circular jumps
+6159|9|Volume rank — complement audit
+6160|9|Opening delta — suffix leaders
+6161|9|Previous order — pair extremes
+6162|9|Invoice line — rank changes
+6163|9|Bulk flag — distance matrix
+6164|9|Invoice line — closest pair
+6165|9|Trailing spend — stable deciles
+6166|9|Bulk flag — strict triplets
+6167|9|Invoice line — distance from trend
+6168|9|Cumulative peak — suffix sums
+6169|9|Opening delta — two-sided prominence
+6170|9|Revenue change — running ranges
+6171|9|Cumulative peak — total
+6172|9|Price bands — range
+6173|9|Revenue change — record position
+6174|9|Tier subtotal — distinct levels
+6175|9|Tier subtotal — checkpoints
+6176|9|Revenue change — rotated log
+6177|9|Opening delta — leaderboard
+6178|9|Invoice line — first appearances
+6179|9|Running invoice — lower bound
+6180|9|Cumulative peak — odd positions
+6181|9|Volume floor — replay
+6182|9|Price bands — net change
+6183|9|Volume floor — even split
+6184|9|Bulk flag — average
+6185|9|Next price — middle level
+6186|9|Opening delta — deviations
+6187|9|Invoice line — doubles
+6188|10|Query count — total
+6189|10|Last status digits — peak
+6190|10|Retry meter — range
+6191|10|Response family — lowest point
+6192|10|Retry meter — record position
+6193|10|Parameter value — distinct levels
+6194|10|Request size — checkpoints
+6195|10|Transport cost — rotated log
+6196|10|Retry meter — leaderboard
+6197|10|Transport cost — first appearances
+6198|10|Query footprint — lower bound
+6199|10|Host weight — odd positions
+6200|10|Fragment location — replay
+6201|10|Transport cost — net change
+6202|10|Error bytes — even split
+6203|10|Response family — average
+6204|10|Request size — low to high
+6205|10|Request size — middle level
+6206|10|Decoded path — deviations
+6207|10|Last status digits — doubles
+6208|10|Retry meter — envelope
+6209|10|Query count — second best
+6210|10|Fragment location — peak count
+6211|10|Query footprint — alternating balance
+6212|10|Query footprint — floor distances
+6213|10|Retry meter — energy
+6214|10|Query count — best pair
+6215|10|Retry meter — active rows
+6216|10|Redirect budget — integer audit
+6217|10|Fragment location — folded edges
+6218|10|Transport cost — rolling totals
+6219|10|Decoded path — cumulative load
+6220|10|Last status digits — ordered positions
+6221|10|Query footprint — baseline crossings
+6222|10|Last status digits — new highs
+6223|10|Redirect budget — step sizes
+6224|10|Host weight — roughness
+6225|10|Request size — ranking ties
+6226|10|Fragment location — frequency table
+6227|10|Error bytes — pivot gap
+6228|10|Error bytes — above average
+6229|10|Cache key — dense rank
+6230|10|Redirect budget — mode
+6231|10|Cache key — pair differences
+6232|10|Fragment location — local highs
+6233|10|Parameter value — weighted average
+6234|10|Error bytes — unique readings
+6235|10|Fragment location — regret
+6236|10|Last status digits — running floors
+6237|10|Cache key — window leaders
+6238|10|Parameter value — smooth trace
+6239|10|Error bytes — mirrored sums
+6240|10|Transport cost — compression
+6241|10|Parameter value — trimmed center
+6242|10|Transport cost — closest to mean
+6243|10|Request size — time blocks
+6244|10|Error bytes — peak alignment
+6245|10|Parameter value — outer quartiles
+6246|10|Decoded path — unmatched pairs
+6247|10|Transport cost — recent window
+6248|10|Transport cost — future improvement
+6249|10|Retry meter — maximum drawdown
+6250|10|Request size — investment timing
+6251|10|Fragment location — reversal count
+6252|10|Redirect budget — rising stretches
+6253|10|Cache key — least volatile triple
+6254|10|Redirect budget — first recurrence
+6255|10|Transport cost — best interval
+6256|10|Response family — majority vote
+6257|10|Request size — running medians
+6258|10|Cache key — dispersion
+6259|10|Host weight — robust distances
+6260|10|Fragment location — nearest neighbors
+6261|10|Host weight — minimum rotation
+6262|10|Request size — distinct windows
+6263|10|Fragment location — circular jumps
+6264|10|Request size — complement audit
+6265|10|Redirect budget — suffix leaders
+6266|10|Request size — contiguous diversity
+6267|10|Decoded path — pair extremes
+6268|10|Request size — rank changes
+6269|10|Query footprint — distance matrix
+6270|10|Parameter value — closest pair
+6271|10|Response family — stable deciles
+6272|10|Cache key — strict triplets
+6273|10|Response family — pairwise wins
+6274|10|Response family — distance from trend
+6275|10|Host weight — suffix sums
+6276|10|Retry meter — two-sided prominence
+6277|10|Response family — running ranges
+6278|10|Fragment location — total
+6279|10|Query footprint — peak
+6280|10|Parameter value — range
+6281|10|Transport cost — lowest point
+6282|10|Request size — record position
+6283|10|Host weight — distinct levels
+6284|10|Retry meter — checkpoints
+6285|10|Retry meter — rotated log
+6286|10|Decoded path — leaderboard
+6287|10|Request size — first appearances
+6288|10|Cache key — lower bound
+6289|10|Request size — odd positions
+6290|10|Redirect budget — replay
+6291|10|Cache key — net change
+6292|10|Query count — even split
+6293|10|Decoded path — average
+6294|10|Last status digits — low to high
+6295|10|Query count — middle level
+6296|10|Error bytes — deviations
+6297|10|Decoded path — doubles
+6298|10|Query footprint — envelope
+6299|10|Fragment location — second best
+6300|10|Last status digits — peak count
+6301|10|Retry meter — alternating balance
+6302|10|Error bytes — floor distances
+6303|10|Query count — energy
+6304|10|Decoded path — best pair
+6305|10|Query count — folded edges
+6306|10|Last status digits — rolling totals
+6307|10|Query count — cumulative load
+6308|10|Fragment location — ordered positions
+6309|10|Error bytes — baseline crossings
+6310|10|Decoded path — new highs
+6311|10|Transport cost — step sizes
+6312|10|Redirect budget — roughness
+6313|10|Host weight — ranking ties
+6314|10|Path depth — frequency table
+6315|10|Last status digits — pivot gap
+6316|10|Host weight — above average
+6317|10|Fragment location — dense rank
+6318|10|Query count — mode
+6319|10|Error bytes — pair differences
+6320|10|Decoded path — local highs
+6321|10|Error bytes — weighted average
+6322|10|Retry meter — unique readings
+6323|10|Host weight — regret
+6324|10|Host weight — running floors
+6325|10|Redirect budget — window leaders
+6326|10|Transport cost — smooth trace
+6327|10|Parameter value — mirrored sums
+6328|10|Request size — compression
+6329|10|Decoded path — trimmed center
+6330|10|Fragment location — closest to mean
+6331|10|Transport cost — time blocks
+6332|10|Query count — peak alignment
+6333|10|Decoded path — outer quartiles
+6334|10|Host weight — unmatched pairs
+6335|10|Last status digits — recent window
+6336|10|Request size — future improvement
+6337|10|Host weight — maximum drawdown
+6338|10|Cache key — investment timing
+6339|10|Decoded path — reversal count
+6340|10|Path depth — rising stretches
+6341|10|Query count — least volatile triple
+6342|10|Path depth — first recurrence
+6343|10|Fragment location — best interval
+6344|10|Query footprint — majority vote
+6345|10|Host weight — running medians
+6346|10|Fragment location — dispersion
+6347|10|Redirect budget — robust distances
+6348|10|Decoded path — nearest neighbors
+6349|10|Redirect budget — minimum rotation
+6350|10|Transport cost — distinct windows
+6351|10|Decoded path — circular jumps
+6352|10|Decoded path — complement audit
+6353|10|Response family — suffix leaders
+6354|10|Parameter value — contiguous diversity
+6355|10|Query count — pair extremes
+6356|10|Retry meter — rank changes
+6357|10|Last status digits — distance matrix
+6358|10|Error bytes — closest pair
+6359|10|Transport cost — stable deciles
+6360|10|Error bytes — strict triplets
+6361|10|Redirect budget — pairwise wins
+6362|10|Cache key — distance from trend
+6363|10|Decoded path — suffix sums
+6364|10|Query footprint — two-sided prominence
+6365|10|Parameter value — running ranges
+6366|10|Redirect budget — total
+6367|10|Query count — peak
+6368|10|Request size — range
+6369|10|Request size — lowest point
+6370|10|Response family — record position
+6371|10|Request size — distinct levels
+6372|10|Transport cost — checkpoints
+6373|10|Path depth — rotated log
+6374|10|Query count — leaderboard
+6375|10|Cache key — first appearances
+6376|10|Redirect budget — lower bound
+6377|10|Fragment location — odd positions
+6378|11|Repair cost — total
+6379|11|Residual audit — peak
+6380|11|Repair cost — range
+6381|11|Repair cost — lowest point
+6382|11|Parser trace — record position
+6383|11|Fault budget — distinct levels
+6384|11|Diagnostic level — checkpoints
+6385|11|Boundary distance — rotated log
+6386|11|Warning margin — leaderboard
+6387|11|Clean remainder — first appearances
+6388|11|Recovery value — lower bound
+6389|11|Warning margin — odd positions
+6390|11|Tolerance check — replay
+6391|11|Fault budget — net change
+6392|11|Error cost — even split
+6393|11|Sanity boundary — average
+6394|11|Clean remainder — low to high
+6395|11|Recovery value — middle level
+6396|11|Parser trace — deviations
+6397|11|Residual audit — doubles
+6398|11|Guarded ratio — envelope
+6399|11|Clean remainder — second best
+6400|11|Invalid sign — alternating balance
+6401|11|Parser trace — floor distances
+6402|11|Parser trace — energy
+6403|11|Guarded ratio — best pair
+6404|11|Parser trace — integer audit
+6405|11|Diagnostic level — folded edges
+6406|11|Residual audit — rolling totals
+6407|11|Invalid sign — cumulative load
+6408|11|Boundary distance — ordered positions
+6409|11|Residual audit — baseline crossings
+6410|11|Fault budget — new highs
+6411|11|Sanity boundary — step sizes
+6412|11|Clean remainder — roughness
+6413|11|Recovery value — ranking ties
+6414|11|Clean remainder — frequency table
+6415|11|Sanity boundary — pivot gap
+6416|11|Residual audit — above average
+6417|11|Tolerance check — dense rank
+6418|11|Parser trace — mode
+6419|11|Residual audit — pair differences
+6420|11|Guarded ratio — local highs
+6421|11|Repair cost — weighted average
+6422|11|Boundary distance — unique readings
+6423|11|Error cost — regret
+6424|11|Parser trace — running floors
+6425|11|Guarded ratio — window leaders
+6426|11|Warning margin — smooth trace
+6427|11|Tolerance check — mirrored sums
+6428|11|Guarded ratio — compression
+6429|11|Invalid sign — trimmed center
+6430|11|Diagnostic level — closest to mean
+6431|11|Boundary distance — time blocks
+6432|11|Invalid sign — peak alignment
+6433|11|Invalid sign — outer quartiles
+6434|11|Partial credit — unmatched pairs
+6435|11|Diagnostic level — recent window
+6436|11|Clean remainder — future improvement
+6437|11|Fault budget — maximum drawdown
+6438|11|Guarded ratio — investment timing
+6439|11|Fault budget — reversal count
+6440|11|Warning margin — least volatile triple
+6441|11|Invalid sign — first recurrence
+6442|11|Partial credit — best interval
+6443|11|Recovery value — majority vote
+6444|11|Invalid sign — running medians
+6445|11|Partial credit — dispersion
+6446|11|Warning margin — robust distances
+6447|11|Partial credit — nearest neighbors
+6448|11|Sanity boundary — minimum rotation
+6449|11|Invalid sign — distinct windows
+6450|11|Error cost — circular jumps
+6451|11|Sanity boundary — complement audit
+6452|11|Error cost — suffix leaders
+6453|11|Invalid sign — contiguous diversity
+6454|11|Warning margin — pair extremes
+6455|11|Invalid sign — rank changes
+6456|11|Parser trace — distance matrix
+6457|11|Residual audit — closest pair
+6458|11|Recovery value — stable deciles
+6459|11|Fault budget — strict triplets
+6460|11|Recovery value — pairwise wins
+6461|11|Residual audit — distance from trend
+6462|11|Diagnostic level — suffix sums
+6463|11|Sanity boundary — two-sided prominence
+6464|11|Parser trace — running ranges
+6465|11|Residual audit — total
+6466|11|Clean remainder — peak
+6467|11|Guarded ratio — range
+6468|11|Fault budget — lowest point
+6469|11|Guarded ratio — record position
+6470|11|Recovery value — distinct levels
+6471|11|Error cost — checkpoints
+6472|11|Error cost — rotated log
+6473|11|Sanity boundary — leaderboard
+6474|11|Parser trace — first appearances
+6475|11|Diagnostic level — lower bound
+6476|11|Error cost — odd positions
+6477|11|Clean remainder — replay
+6478|11|Recovery value — net change
+6479|11|Recovery value — even split
+6480|11|Fault budget — average
+6481|11|Tolerance check — low to high
+6482|11|Error cost — middle level
+6483|11|Partial credit — deviations
+6484|11|Parser trace — doubles
+6485|11|Boundary distance — envelope
+6486|11|Diagnostic level — second best
+6487|11|Parser trace — peak count
+6488|11|Residual audit — alternating balance
+6489|11|Guarded ratio — floor distances
+6490|11|Guarded ratio — energy
+6491|11|Partial credit — best pair
+6492|11|Sanity boundary — active rows
+6493|11|Partial credit — folded edges
+6494|11|Parser trace — rolling totals
+6495|11|Error cost — cumulative load
+6496|11|Partial credit — ordered positions
+6497|11|Partial credit — baseline crossings
+6498|11|Guarded ratio — new highs
+6499|11|Partial credit — step sizes
+6500|11|Warning margin — roughness
+6501|11|Sanity boundary — ranking ties
+6502|11|Guarded ratio — frequency table
+6503|11|Guarded ratio — pivot gap
+6504|11|Repair cost — above average
+6505|11|Partial credit — dense rank
+6506|11|Sanity boundary — mode
+6507|11|Guarded ratio — pair differences
+6508|11|Tolerance check — local highs
+6509|11|Diagnostic level — weighted average
+6510|11|Residual audit — unique readings
+6511|11|Guarded ratio — regret
+6512|11|Sanity boundary — running floors
+6513|11|Warning margin — window leaders
+6514|11|Clean remainder — smooth trace
+6515|11|Guarded ratio — mirrored sums
+6516|11|Error cost — compression
+6517|11|Recovery value — trimmed center
+6518|11|Sanity boundary — closest to mean
+6519|11|Partial credit — time blocks
+6520|11|Sanity boundary — peak alignment
+6521|11|Repair cost — outer quartiles
+6522|11|Diagnostic level — unmatched pairs
+6523|11|Guarded ratio — recent window
+6524|11|Error cost — future improvement
+6525|11|Sanity boundary — maximum drawdown
+6526|11|Diagnostic level — investment timing
+6527|11|Guarded ratio — reversal count
+6528|11|Partial credit — rising stretches
+6529|11|Error cost — least volatile triple
+6530|11|Diagnostic level — first recurrence
+6531|11|Error cost — best interval
+6532|11|Diagnostic level — majority vote
+6533|11|Sanity boundary — running medians
+6534|11|Repair cost — dispersion
+6535|11|Parser trace — robust distances
+6536|11|Invalid sign — nearest neighbors
+6537|11|Invalid sign — minimum rotation
+6538|11|Parser trace — distinct windows
+6539|11|Invalid sign — circular jumps
+6540|11|Warning margin — complement audit
+6541|11|Parser trace — suffix leaders
+6542|11|Error cost — contiguous diversity
+6543|11|Invalid sign — pair extremes
+6544|11|Sanity boundary — rank changes
+6545|11|Recovery value — distance matrix
+6546|11|Tolerance check — closest pair
+6547|11|Error cost — stable deciles
+6548|11|Error cost — strict triplets
+6549|11|Repair cost — pairwise wins
+6550|11|Sanity boundary — distance from trend
+6551|11|Partial credit — suffix sums
+6552|11|Residual audit — two-sided prominence
+6553|11|Error cost — running ranges
+6554|11|Tolerance check — total
+6555|11|Repair cost — peak
+6556|11|Partial credit — range
+6557|11|Tolerance check — lowest point
+6558|11|Diagnostic level — record position
+6559|11|Boundary distance — distinct levels
+6560|11|Boundary distance — checkpoints
+6561|11|Clean remainder — rotated log
+6562|11|Recovery value — leaderboard
+6563|11|Boundary distance — first appearances
+6564|11|Fault budget — lower bound
+6565|11|Tolerance check — odd positions
+6566|11|Warning margin — replay
+6567|11|Tolerance check — net change
+6568|12|Argument width — total
+6569|12|Argument reuse — peak
+6570|12|Argument width — range
+6571|12|Escaped size — lowest point
+6572|12|Named assignment — record position
+6573|12|Argument reuse — distinct levels
+6574|12|Version code — checkpoints
+6575|12|Raw argument bytes — rotated log
+6576|12|Package revision — leaderboard
+6577|12|Version code — first appearances
+6578|12|Named assignment — lower bound
+6579|12|Command signature — odd positions
+6580|12|Escaped size — replay
+6581|12|Argument reuse — net change
+6582|12|Named assignment — even split
+6583|12|Version code — average
+6584|12|Package revision — low to high
+6585|12|Release drift — middle level
+6586|12|Argument width — deviations
+6587|12|Escaped size — envelope
+6588|12|Install weight — second best
+6589|12|Argument reuse — alternating balance
+6590|12|Longest flag — floor distances
+6591|12|Longest flag — energy
+6592|12|Executable name — best pair
+6593|12|Compatible release — folded edges
+6594|12|Longest flag — rolling totals
+6595|12|Executable name — cumulative load
+6596|12|Executable name — ordered positions
+6597|12|Install weight — baseline crossings
+6598|12|Named assignment — new highs
+6599|12|Argument reuse — step sizes
+6600|12|Raw argument bytes — roughness
+6601|12|Named assignment — ranking ties
+6602|12|Longest flag — frequency table
+6603|12|Escaped size — pivot gap
+6604|12|Argument reuse — above average
+6605|12|Package revision — dense rank
+6606|12|Named assignment — mode
+6607|12|Escaped size — pair differences
+6608|12|Release drift — local highs
+6609|12|Escaped size — weighted average
+6610|12|Escaped size — unique readings
+6611|12|Executable name — regret
+6612|12|Escaped size — running floors
+6613|12|Named assignment — window leaders
+6614|12|Command signature — smooth trace
+6615|12|Version code — mirrored sums
+6616|12|Longest flag — compression
+6617|12|Escaped size — trimmed center
+6618|12|Install weight — closest to mean
+6619|12|Option count — time blocks
+6620|12|Escaped size — peak alignment
+6621|12|Argument width — outer quartiles
+6622|12|Longest flag — unmatched pairs
+6623|12|Command signature — recent window
+6624|12|Named assignment — future improvement
+6625|12|Option count — maximum drawdown
+6626|12|Release drift — investment timing
+6627|12|Command signature — reversal count
+6628|12|Version code — rising stretches
+6629|12|Option count — least volatile triple
+6630|12|Quoted space — first recurrence
+6631|12|Install weight — best interval
+6632|12|Compatible release — majority vote
+6633|12|Named assignment — running medians
+6634|12|Longest flag — dispersion
+6635|12|Package revision — robust distances
+6636|12|Raw argument bytes — nearest neighbors
+6637|12|Argument reuse — minimum rotation
+6638|12|Version code — distinct windows
+6639|12|Argument width — circular jumps
+6640|12|Version code — complement audit
+6641|12|Version code — suffix leaders
+6642|12|Install weight — contiguous diversity
+6643|12|Argument width — pair extremes
+6644|12|Quoted space — rank changes
+6645|12|Release drift — distance matrix
+6646|12|Command signature — closest pair
+6647|12|Option count — stable deciles
+6648|12|Release drift — strict triplets
+6649|12|Option count — pairwise wins
+6650|12|Compatible release — distance from trend
+6651|12|Quoted space — suffix sums
+6652|12|Longest flag — two-sided prominence
+6653|12|Compatible release — running ranges
+6654|12|Command signature — total
+6655|12|Release drift — peak
+6656|12|Argument reuse — range
+6657|12|Raw argument bytes — record position
+6658|12|Version code — distinct levels
+6659|12|Escaped size — checkpoints
+6660|12|Install weight — rotated log
+6661|12|Longest flag — leaderboard
+6662|12|Executable name — first appearances
+6663|12|Executable name — odd positions
+6664|12|Compatible release — replay
+6665|12|Argument width — net change
+6666|12|Install weight — even split
+6667|12|Named assignment — average
+6668|12|Version code — low to high
+6669|12|Package revision — middle level
+6670|12|Compatible release — deviations
+6671|12|Raw argument bytes — doubles
+6672|12|Install weight — envelope
+6673|12|Release drift — second best
+6674|12|Raw argument bytes — alternating balance
+6675|12|Command signature — floor distances
+6676|12|Raw argument bytes — energy
+6677|12|Compatible release — best pair
+6678|12|Version code — folded edges
+6679|12|Release drift — rolling totals
+6680|12|Escaped size — cumulative load
+6681|12|Command signature — ordered positions
+6682|12|Raw argument bytes — baseline crossings
+6683|12|Version code — new highs
+6684|12|Install weight — step sizes
+6685|12|Longest flag — ranking ties
+6686|12|Command signature — frequency table
+6687|12|Release drift — pivot gap
+6688|12|Release drift — above average
+6689|12|Version code — dense rank
+6690|12|Version code — local highs
+6691|12|Release drift — weighted average
+6692|12|Raw argument bytes — unique readings
+6693|12|Longest flag — regret
+6694|12|Named assignment — running floors
+6695|12|Version code — window leaders
+6696|12|Argument width — smooth trace
+6697|12|Command signature — mirrored sums
+6698|12|Package revision — compression
+6699|12|Option count — trimmed center
+6700|12|Package revision — closest to mean
+6701|12|Longest flag — time blocks
+6702|12|Version code — peak alignment
+6703|12|Install weight — outer quartiles
+6704|12|Package revision — unmatched pairs
+6705|12|Argument width — recent window
+6706|12|Longest flag — future improvement
+6707|12|Compatible release — maximum drawdown
+6708|12|Option count — investment timing
+6709|12|Command signature — rising stretches
+6710|12|Escaped size — least volatile triple
+6711|12|Longest flag — first recurrence
+6712|12|Raw argument bytes — best interval
+6713|12|Raw argument bytes — majority vote
+6714|12|Argument reuse — running medians
+6715|12|Version code — dispersion
+6716|12|Version code — robust distances
+6717|12|Package revision — nearest neighbors
+6718|12|Release drift — minimum rotation
+6719|12|Longest flag — distinct windows
+6720|12|Package revision — circular jumps
+6721|12|Argument width — complement audit
+6722|12|Option count — suffix leaders
+6723|12|Raw argument bytes — contiguous diversity
+6724|12|Command signature — pair extremes
+6725|12|Executable name — rank changes
+6726|12|Version code — distance matrix
+6727|12|Package revision — closest pair
+6728|12|Version code — stable deciles
+6729|12|Compatible release — strict triplets
+6730|12|Named assignment — pairwise wins
+6731|12|Package revision — distance from trend
+6732|12|Argument reuse — suffix sums
+6733|12|Package revision — two-sided prominence
+6734|12|Executable name — running ranges
+6735|12|Option count — total
+6736|12|Executable name — peak
+6737|12|Executable name — range
+6738|12|Option count — lowest point
+6739|12|Release drift — record position
+6740|12|Command signature — distinct levels
+6741|12|Argument width — checkpoints
+6742|12|Longest flag — rotated log
+6743|12|Escaped size — leaderboard
+6744|12|Compatible release — first appearances
+6745|12|Option count — lower bound
+6746|12|Escaped size — odd positions
+6747|12|Longest flag — replay
+6748|12|Named assignment — net change
+6749|12|Raw argument bytes — even split
+6750|12|Release drift — average
+6751|12|Install weight — middle level
+6752|12|Install weight — deviations
+6753|12|Package revision — doubles
+6754|12|Version code — envelope
+6755|12|Option count — second best
+6756|12|Quoted space — peak count
+6757|12|Command signature — alternating balance
+6758|12|Release drift — floor distances
+6759|12|Named assignment — energy
+6760|13|Start slot — total
+6761|13|Expiry margin — peak
+6762|13|Worker wakeup — range
+6763|13|Backlog allowance — lowest point
+6764|13|Blocked arrivals — record position
+6765|13|Clock ticks — distinct levels
+6766|13|Queue delay — checkpoints
+6767|13|Service percentage — rotated log
+6768|13|Service percentage — leaderboard
+6769|13|Expiry margin — first appearances
+6770|13|Worker wakeup — lower bound
+6771|13|Completion clock — odd positions
+6772|13|Overlap loss — replay
+6773|13|Expiry margin — net change
+6774|13|Start slot — even split
+6775|13|Overlap loss — average
+6776|13|Backlog allowance — low to high
+6777|13|Idle period — middle level
+6778|13|Worker wakeup — deviations
+6779|13|Deadline overrun — doubles
+6780|13|Queue delay — envelope
+6781|13|Deadline overrun — second best
+6782|13|Overlap loss — alternating balance
+6783|13|Expiry margin — floor distances
+6784|13|Backlog allowance — energy
+6785|13|Idle period — best pair
+6786|13|Blocked arrivals — active rows
+6787|13|Start slot — folded edges
+6788|13|Idle period — rolling totals
+6789|13|Idle period — cumulative load
+6790|13|Expiry margin — ordered positions
+6791|13|Blocked arrivals — baseline crossings
+6792|13|Turnaround time — new highs
+6793|13|Scheduling overhead — step sizes
+6794|13|Idle period — roughness
+6795|13|Queue delay — ranking ties
+6796|13|Start slot — frequency table
+6797|13|Scheduling overhead — pivot gap
+6798|13|Idle period — above average
+6799|13|Expiry margin — dense rank
+6800|13|Service percentage — mode
+6801|13|Worker wakeup — pair differences
+6802|13|Clock ticks — weighted average
+6803|13|Start slot — unique readings
+6804|13|Idle period — regret
+6805|13|Clock ticks — running floors
+6806|13|Idle period — window leaders
+6807|13|Completion clock — smooth trace
+6808|13|Backlog allowance — mirrored sums
+6809|13|Blocked arrivals — compression
+6810|13|Deadline overrun — trimmed center
+6811|13|Idle period — closest to mean
+6812|13|Start slot — time blocks
+6813|13|Start slot — peak alignment
+6814|13|Completion clock — outer quartiles
+6815|13|Turnaround time — unmatched pairs
+6816|13|Scheduling overhead — recent window
+6817|13|Priority boost — future improvement
+6818|13|Priority boost — maximum drawdown
+6819|13|Priority boost — investment timing
+6820|13|Idle period — reversal count
+6821|13|Queue delay — rising stretches
+6822|13|Deadline overrun — least volatile triple
+6823|13|Overlap loss — first recurrence
+6824|13|Start slot — best interval
+6825|13|Scheduling overhead — running medians
+6826|13|Scheduling overhead — dispersion
+6827|13|Expiry margin — robust distances
+6828|13|Backlog allowance — nearest neighbors
+6829|13|Queue delay — minimum rotation
+6830|13|Overlap loss — distinct windows
+6831|13|Deadline overrun — circular jumps
+6832|13|Start slot — suffix leaders
+6833|13|Blocked arrivals — contiguous diversity
+6834|13|Queue delay — pair extremes
+6835|13|Backlog allowance — rank changes
+6836|13|Overlap loss — distance matrix
+6837|13|Turnaround time — closest pair
+6838|13|Clock ticks — stable deciles
+6839|13|Worker wakeup — distance from trend
+6840|13|Expiry margin — suffix sums
+6841|13|Turnaround time — two-sided prominence
+6842|13|Turnaround time — running ranges
+6843|13|Turnaround time — total
+6844|13|Worker wakeup — peak
+6845|13|Clock ticks — range
+6846|13|Priority boost — record position
+6847|13|Service percentage — distinct levels
+6848|13|Overlap loss — checkpoints
+6849|13|Backlog allowance — rotated log
+6850|13|Deadline overrun — leaderboard
+6851|13|Deadline overrun — first appearances
+6852|13|Overlap loss — odd positions
+6853|13|Turnaround time — replay
+6854|13|Worker wakeup — net change
+6855|13|Backlog allowance — even split
+6856|13|Worker wakeup — average
+6857|13|Idle period — low to high
+6858|13|Scheduling overhead — middle level
+6859|13|Backlog allowance — deviations
+6860|13|Worker wakeup — doubles
+6861|13|Service percentage — envelope
+6862|13|Service percentage — second best
+6863|13|Turnaround time — alternating balance
+6864|13|Worker wakeup — floor distances
+6865|13|Deadline overrun — energy
+6866|13|Priority boost — best pair
+6867|13|Expiry margin — active rows
+6868|13|Queue delay — integer audit
+6869|13|Clock ticks — folded edges
+6870|13|Expiry margin — rolling totals
+6871|13|Turnaround time — cumulative load
+6872|13|Worker wakeup — ordered positions
+6873|13|Turnaround time — baseline crossings
+6874|13|Deadline overrun — new highs
+6875|13|Completion clock — step sizes
+6876|13|Priority boost — roughness
+6877|13|Priority boost — ranking ties
+6878|13|Overlap loss — frequency table
+6879|13|Completion clock — pivot gap
+6880|13|Worker wakeup — above average
+6881|13|Deadline overrun — dense rank
+6882|13|Deadline overrun — mode
+6883|13|Clock ticks — pair differences
+6884|13|Service percentage — local highs
+6885|13|Worker wakeup — weighted average
+6886|13|Clock ticks — unique readings
+6887|13|Queue delay — regret
+6888|13|Completion clock — running floors
+6889|13|Scheduling overhead — window leaders
+6890|13|Backlog allowance — smooth trace
+6891|13|Turnaround time — mirrored sums
+6892|13|Start slot — compression
+6893|13|Priority boost — trimmed center
+6894|13|Start slot — closest to mean
+6895|13|Queue delay — time blocks
+6896|13|Deadline overrun — peak alignment
+6897|13|Overlap loss — outer quartiles
+6898|13|Start slot — unmatched pairs
+6899|13|Priority boost — recent window
+6900|13|Service percentage — future improvement
+6901|13|Clock ticks — maximum drawdown
+6902|13|Clock ticks — investment timing
+6903|13|Priority boost — rising stretches
+6904|13|Priority boost — least volatile triple
+6905|13|Idle period — first recurrence
+6906|13|Service percentage — best interval
+6907|13|Worker wakeup — majority vote
+6908|13|Worker wakeup — running medians
+6909|13|Worker wakeup — dispersion
+6910|13|Scheduling overhead — robust distances
+6911|13|Priority boost — nearest neighbors
+6912|13|Expiry margin — minimum rotation
+6913|13|Expiry margin — distinct windows
+6914|13|Worker wakeup — circular jumps
+6915|13|Scheduling overhead — complement audit
+6916|13|Scheduling overhead — suffix leaders
+6917|13|Expiry margin — pair extremes
+6918|13|Expiry margin — distance matrix
+6919|13|Worker wakeup — closest pair
+6920|13|Priority boost — stable deciles
+6921|13|Deadline overrun — strict triplets
+6922|13|Worker wakeup — pairwise wins
+6923|13|Overlap loss — distance from trend
+6924|13|Clock ticks — suffix sums
+6925|13|Worker wakeup — two-sided prominence
+6926|13|Completion clock — running ranges
+6927|13|Completion clock — total
+6928|13|Deadline overrun — range
+6929|13|Service percentage — lowest point
+6930|13|Deadline overrun — record position
+6931|13|Idle period — distinct levels
+6932|13|Clock ticks — checkpoints
+6933|13|Worker wakeup — rotated log
+6934|13|Expiry margin — leaderboard
+6935|13|Priority boost — first appearances
+6936|13|Start slot — lower bound
+6937|13|Queue delay — odd positions
+6938|13|Service percentage — replay
+6939|13|Deadline overrun — net change
+6940|14|Largest rectangle — total
+6941|14|Staircase fee — peak
+6942|14|Kendall count — range
+6943|14|Staircase fee — lowest point
+6944|14|Target coverage — record position
+6945|14|Target coverage — distinct levels
+6946|14|Increasing chain — checkpoints
+6947|14|Increasing chain — rotated log
+6948|14|Huffman merge — leaderboard
+6949|14|Run expansion — first appearances
+6950|14|Kendall count — lower bound
+6951|14|Circular minimum — odd positions
+6952|14|Robbery route — replay
+6953|14|Binary insertion — net change
+6954|14|Run expansion — even split
+6955|14|Increasing chain — average
+6956|14|Distinct subsequences — low to high
+6957|14|Target coverage — middle level
+6958|14|Increasing chain — deviations
+6959|14|Subset balance — doubles
+6960|14|Staircase fee — envelope
+6961|14|Kendall count — second best
+6962|14|Staircase fee — alternating balance
+6963|14|Largest rectangle — floor distances
+6964|14|Water storage — energy
+6965|14|Kendall count — best pair
+6966|14|Target coverage — folded edges
+6967|14|Water storage — rolling totals
+6968|14|Modular paths — cumulative load
+6969|14|Huffman merge — ordered positions
+6970|14|Binary insertion — baseline crossings
+6971|14|Target coverage — new highs
+6972|14|Huffman merge — step sizes
+6973|14|Run expansion — roughness
+6974|14|Water storage — ranking ties
+6975|14|Target coverage — frequency table
+6976|14|Circular minimum — pivot gap
+6977|14|Run expansion — above average
+6978|14|Huffman merge — dense rank
+6979|14|Subset balance — mode
+6980|14|Target coverage — pair differences
+6981|14|Distinct subsequences — local highs
+6982|14|Circular minimum — weighted average
+6983|14|Subset balance — unique readings
+6984|14|Circular minimum — regret
+6985|14|Huffman merge — running floors
+6986|14|Distinct subsequences — window leaders
+6987|14|Circular minimum — smooth trace
+6988|14|Largest rectangle — mirrored sums
+6989|14|Modular paths — compression
+6990|14|Staircase fee — trimmed center
+6991|14|Staircase fee — closest to mean
+6992|14|Subset balance — time blocks
+6993|14|Median adjustment — peak alignment
+6994|14|Run expansion — outer quartiles
+6995|14|Huffman merge — unmatched pairs
+6996|14|Largest rectangle — recent window
+6997|14|Run expansion — future improvement
+6998|14|Median adjustment — maximum drawdown
+6999|14|Subset balance — investment timing
+7000|14|Subset balance — reversal count
+7001|14|Robbery route — rising stretches
+7002|14|Modular paths — least volatile triple
+7003|14|Modular paths — first recurrence
+7004|14|Kendall count — best interval
+7005|14|Median adjustment — majority vote
+7006|14|Binary insertion — running medians
+7007|14|Circular minimum — dispersion
+7008|14|Distinct subsequences — robust distances
+7009|14|Circular minimum — nearest neighbors
+7010|14|Median adjustment — minimum rotation
+7011|14|Modular paths — distinct windows
+7012|14|Huffman merge — circular jumps
+7013|14|Median adjustment — complement audit
+7014|14|Staircase fee — suffix leaders
+7015|14|Circular minimum — contiguous diversity
+7016|14|Staircase fee — pair extremes
+7017|14|Distinct subsequences — rank changes
+7018|14|Water storage — distance matrix
+7019|14|Huffman merge — closest pair
+7020|14|Huffman merge — stable deciles
+7021|14|Water storage — strict triplets
+7022|14|Staircase fee — pairwise wins
+7023|14|Increasing chain — distance from trend
+7024|14|Target coverage — suffix sums
+7025|14|Huffman merge — two-sided prominence
+7026|14|Target coverage — running ranges
+7027|14|Target coverage — total
+7028|14|Increasing chain — peak
+7029|14|Binary insertion — range
+7030|14|Largest rectangle — lowest point
+7031|14|Increasing chain — record position
+7032|14|Water storage — distinct levels
+7033|14|Distinct subsequences — checkpoints
+7034|14|Run expansion — rotated log
+7035|14|Circular minimum — leaderboard
+7036|14|Modular paths — first appearances
+7037|14|Huffman merge — lower bound
+7038|14|Increasing chain — odd positions
+7039|14|Huffman merge — replay
+7040|14|Modular paths — net change
+7041|14|Target coverage — even split
+7042|14|Robbery route — average
+7043|14|Binary insertion — low to high
+7044|14|Robbery route — middle level
+7045|14|Kendall count — deviations
+7046|14|Binary insertion — doubles
+7047|14|Modular paths — envelope
+7048|14|Largest rectangle — second best
+7049|14|Target coverage — peak count
+7050|14|Subset balance — alternating balance
+7051|14|Subset balance — floor distances
+7052|14|Median adjustment — energy
+7053|14|Target coverage — best pair
+7054|14|Distinct subsequences — active rows
+7055|14|Increasing chain — folded edges
+7056|14|Robbery route — rolling totals
+7057|14|Huffman merge — cumulative load
+7058|14|Water storage — ordered positions
+7059|14|Robbery route — baseline crossings
+7060|14|Increasing chain — new highs
+7061|14|Largest rectangle — step sizes
+7062|14|Robbery route — roughness
+7063|14|Subset balance — ranking ties
+7064|14|Subset balance — frequency table
+7065|14|Target coverage — pivot gap
+7066|14|Kendall count — above average
+7067|14|Kendall count — dense rank
+7068|14|Staircase fee — mode
+7069|14|Binary insertion — pair differences
+7070|14|Subset balance — local highs
+7071|14|Increasing chain — weighted average
+7072|14|Huffman merge — unique readings
+7073|14|Increasing chain — regret
+7074|14|Robbery route — running floors
+7075|14|Kendall count — window leaders
+7076|14|Run expansion — smooth trace
+7077|14|Increasing chain — mirrored sums
+7078|14|Kendall count — compression
+7079|14|Water storage — trimmed center
+7080|14|Median adjustment — closest to mean
+7081|14|Increasing chain — time blocks
+7082|14|Distinct subsequences — peak alignment
+7083|14|Distinct subsequences — outer quartiles
+7084|14|Water storage — unmatched pairs
+7085|14|Run expansion — recent window
+7086|14|Circular minimum — future improvement
+7087|14|Increasing chain — maximum drawdown
+7088|14|Run expansion — investment timing
+7089|14|Target coverage — reversal count
+7090|14|Median adjustment — rising stretches
+7091|14|Water storage — least volatile triple
+7092|14|Median adjustment — first recurrence
+7093|14|Binary insertion — best interval
+7094|14|Circular minimum — majority vote
+7095|14|Increasing chain — running medians
+7096|14|Staircase fee — dispersion
+7097|14|Increasing chain — robust distances
+7098|14|Water storage — nearest neighbors
+7099|14|Distinct subsequences — minimum rotation
+7100|14|Median adjustment — distinct windows
+7101|14|Distinct subsequences — circular jumps
+7102|14|Run expansion — complement audit
+7103|14|Modular paths — suffix leaders
+7104|14|Median adjustment — contiguous diversity
+7105|14|Subset balance — pair extremes
+7106|14|Largest rectangle — rank changes
+7107|14|Circular minimum — distance matrix
+7108|14|Run expansion — closest pair
+7109|14|Water storage — stable deciles
+7110|14|Largest rectangle — strict triplets
+7111|14|Increasing chain — pairwise wins
+7112|14|Subset balance — distance from trend
+7113|14|Median adjustment — suffix sums
+7114|14|Modular paths — two-sided prominence
+7115|14|Subset balance — running ranges
+7116|14|Staircase fee — total
+7117|14|Water storage — peak
+7118|14|Subset balance — range
+7119|14|Kendall count — lowest point
+7120|14|Kendall count — record position
+7121|14|Staircase fee — distinct levels
+7122|14|Binary insertion — checkpoints
+7123|14|Water storage — rotated log
+7124|14|Median adjustment — leaderboard
+7125|14|Subset balance — first appearances
+7126|14|Circular minimum — lower bound
+7127|14|Target coverage — odd positions
+7128|14|Modular paths — replay
+7129|14|Huffman merge — net change
+7130|14|Distinct subsequences — even split
+7131|15|Sample diversity — total
+7132|15|Trimmed volume — peak
+7133|15|Normalized range — range
+7134|15|Tail weight — lowest point
+7135|15|Sample diversity — record position
+7136|15|Quartile spread — distinct levels
+7137|15|Outlier screen — checkpoints
+7138|15|Squared error budget — rotated log
+7139|15|Sample diversity — leaderboard
+7140|15|Normalized range — first appearances
+7141|15|Mean deviation — lower bound
+7142|15|Quartile spread — odd positions
+7143|15|Empirical percentile — replay
+7144|15|Robust center — net change
+7145|15|Survival share — even split
+7146|15|Sample median — average
+7147|15|Weighted observation — low to high
+7148|15|Harmonic rate — middle level
+7149|15|Peak frequency — deviations
+7150|15|Quartile spread — doubles
+7151|15|Empirical percentile — envelope
+7152|15|Sample median — second best
+7153|15|Survival share — alternating balance
+7154|15|Sample diversity — floor distances
+7155|15|Robust center — energy
+7156|15|Weighted observation — best pair
+7157|15|Survival share — active rows
+7158|15|Normalized range — integer audit
+7159|15|Sample diversity — folded edges
+7160|15|Survival share — rolling totals
+7161|15|Trimmed volume — cumulative load
+7162|15|Outlier screen — ordered positions
+7163|15|Sample median — baseline crossings
+7164|15|Sample median — new highs
+7165|15|Mean deviation — step sizes
+7166|15|Trimmed volume — roughness
+7167|15|Empirical percentile — ranking ties
+7168|15|Mean deviation — frequency table
+7169|15|Empirical percentile — pivot gap
+7170|15|Weighted observation — above average
+7171|15|Empirical percentile — dense rank
+7172|15|Mean deviation — mode
+7173|15|Tail weight — pair differences
+7174|15|Trimmed volume — local highs
+7175|15|Peak frequency — weighted average
+7176|15|Quartile spread — unique readings
+7177|15|Normalized range — regret
+7178|15|Empirical percentile — running floors
+7179|15|Sample median — window leaders
+7180|15|Normalized range — smooth trace
+7181|15|Empirical percentile — mirrored sums
+7182|15|Trimmed volume — compression
+7183|15|Squared error budget — trimmed center
+7184|15|Survival share — closest to mean
+7185|15|Trimmed volume — time blocks
+7186|15|Sample median — peak alignment
+7187|15|Quartile spread — outer quartiles
+7188|15|Sample median — unmatched pairs
+7189|15|Normalized range — recent window
+7190|15|Peak frequency — future improvement
+7191|15|Robust center — maximum drawdown
+7192|15|Sample median — investment timing
+7193|15|Outlier screen — reversal count
+7194|15|Sample median — rising stretches
+7195|15|Sample median — least volatile triple
+7196|15|Weighted observation — first recurrence
+7197|15|Empirical percentile — best interval
+7198|15|Sample diversity — majority vote
+7199|15|Sample diversity — running medians
+7200|15|Harmonic rate — dispersion
+7201|15|Robust center — robust distances
+7202|15|Mean deviation — nearest neighbors
+7203|15|Outlier screen — minimum rotation
+7204|15|Outlier screen — distinct windows
+7205|15|Outlier screen — circular jumps
+7206|15|Survival share — complement audit
+7207|15|Robust center — suffix leaders
+7208|15|Normalized range — contiguous diversity
+7209|15|Normalized range — pair extremes
+7210|15|Sample diversity — rank changes
+7211|15|Mean deviation — distance matrix
+7212|15|Survival share — closest pair
+7213|15|Sample diversity — stable deciles
+7214|15|Quartile spread — strict triplets
+7215|15|Normalized range — pairwise wins
+7216|15|Tail weight — distance from trend
+7217|15|Survival share — suffix sums
+7218|15|Robust center — two-sided prominence
+7219|15|Mean deviation — running ranges
+7220|15|Sample median — total
+7221|15|Mean deviation — peak
+7222|15|Mean deviation — range
+7223|15|Empirical percentile — lowest point
+7224|15|Squared error budget — record position
+7225|15|Empirical percentile — distinct levels
+7226|15|Quartile spread — checkpoints
+7227|15|Tail weight — rotated log
+7228|15|Empirical percentile — leaderboard
+7229|15|Trimmed volume — first appearances
+7230|15|Sample median — lower bound
+7231|15|Squared error budget — odd positions
+7232|15|Robust center — replay
+7233|15|Survival share — net change
+7234|15|Outlier screen — even split
+7235|15|Harmonic rate — average
+7236|15|Sample diversity — low to high
+7237|15|Squared error budget — middle level
+7238|15|Outlier screen — deviations
+7239|15|Outlier screen — doubles
+7240|15|Peak frequency — envelope
+7241|15|Outlier screen — peak count
+7242|15|Squared error budget — alternating balance
+7243|15|Empirical percentile — floor distances
+7244|15|Trimmed volume — energy
+7245|15|Outlier screen — best pair
+7246|15|Trimmed volume — folded edges
+7247|15|Harmonic rate — rolling totals
+7248|15|Peak frequency — cumulative load
+7249|15|Squared error budget — ordered positions
+7250|15|Robust center — baseline crossings
+7251|15|Squared error budget — new highs
+7252|15|Sample median — step sizes
+7253|15|Squared error budget — roughness
+7254|15|Sample median — ranking ties
+7255|15|Squared error budget — frequency table
+7256|15|Robust center — pivot gap
+7257|15|Mean deviation — above average
+7258|15|Peak frequency — dense rank
+7259|15|Sample diversity — mode
+7260|15|Weighted observation — pair differences
+7261|15|Weighted observation — local highs
+7262|15|Sample median — weighted average
+7263|15|Sample median — unique readings
+7264|15|Mean deviation — regret
+7265|15|Outlier screen — running floors
+7266|15|Sample diversity — window leaders
+7267|15|Trimmed volume — smooth trace
+7268|15|Normalized range — mirrored sums
+7269|15|Sample median — compression
+7270|15|Tail weight — trimmed center
+7271|15|Weighted observation — closest to mean
+7272|15|Quartile spread — time blocks
+7273|15|Squared error budget — peak alignment
+7274|15|Trimmed volume — outer quartiles
+7275|15|Squared error budget — unmatched pairs
+7276|15|Trimmed volume — recent window
+7277|15|Mean deviation — future improvement
+7278|15|Peak frequency — maximum drawdown
+7279|15|Normalized range — investment timing
+7280|15|Mean deviation — reversal count
+7281|15|Quartile spread — least volatile triple
+7282|15|Sample diversity — first recurrence
+7283|15|Weighted observation — best interval
+7284|15|Tail weight — majority vote
+7285|15|Weighted observation — running medians
+7286|15|Tail weight — dispersion
+7287|15|Quartile spread — robust distances
+7288|15|Empirical percentile — nearest neighbors
+7289|15|Quartile spread — minimum rotation
+7290|15|Empirical percentile — distinct windows
+7291|15|Empirical percentile — circular jumps
+7292|15|Trimmed volume — complement audit
+7293|15|Peak frequency — suffix leaders
+7294|15|Tail weight — contiguous diversity
+7295|15|Mean deviation — pair extremes
+7296|15|Mean deviation — rank changes
+7297|15|Squared error budget — distance matrix
+7298|15|Sample median — closest pair
+7299|15|Robust center — stable deciles
+7300|15|Squared error budget — strict triplets
+7301|15|Trimmed volume — pairwise wins
+7302|15|Empirical percentile — distance from trend
+7303|15|Sample median — suffix sums
+7304|15|Mean deviation — two-sided prominence
+7305|15|Survival share — running ranges
+7306|15|Survival share — total
+7307|15|Normalized range — peak
+7308|15|Survival share — range
+7309|15|Quartile spread — lowest point
+7310|15|Sample median — record position
+7311|15|Tail weight — checkpoints
+7312|15|Survival share — rotated log
+7313|15|Harmonic rate — leaderboard
+7314|15|Empirical percentile — first appearances
+7315|15|Empirical percentile — lower bound
+7316|15|Trimmed volume — odd positions
+7317|15|Normalized range — replay
+7318|15|Squared error budget — net change
+7319|15|Robust center — even split
+7320|15|Peak frequency — average
+7321|16|Bias update — total
+7322|16|Forecast residual — peak
+7323|16|Asymmetric cost — range
+7324|16|Symmetric error — lowest point
+7325|16|Relative loss — record position
+7326|16|Relative loss — distinct levels
+7327|16|Huber penalty — checkpoints
+7328|16|Bias update — rotated log
+7329|16|Huber penalty — leaderboard
+7330|16|Smoothed forecast — first appearances
+7331|16|Tolerance loss — lower bound
+7332|16|Quadratic penalty — odd positions
+7333|16|Huber penalty — replay
+7334|16|Quantile penalty — net change
+7335|16|Bias update — even split
+7336|16|Tolerance loss — average
+7337|16|Overfit alert — low to high
+7338|16|Decision boundary — middle level
+7339|16|Log feature — deviations
+7340|16|Quadratic penalty — doubles
+7341|16|Asymmetric cost — envelope
+7342|16|Calibration buckets — second best
+7343|16|Log feature — alternating balance
+7344|16|Quantile penalty — floor distances
+7345|16|Forecast residual — energy
+7346|16|Calibration buckets — best pair
+7347|16|Quantile penalty — active rows
+7348|16|Quadratic penalty — integer audit
+7349|16|Huber penalty — folded edges
+7350|16|Symmetric error — rolling totals
+7351|16|Forecast residual — cumulative load
+7352|16|Relative loss — ordered positions
+7353|16|Asymmetric cost — baseline crossings
+7354|16|Calibration buckets — new highs
+7355|16|Relative loss — step sizes
+7356|16|Bias update — roughness
+7357|16|Calibration buckets — ranking ties
+7358|16|Asymmetric cost — frequency table
+7359|16|Decision boundary — pivot gap
+7360|16|Decision boundary — above average
+7361|16|Smoothed forecast — dense rank
+7362|16|Absolute miss — mode
+7363|16|Absolute miss — pair differences
+7364|16|Decision boundary — local highs
+7365|16|Quadratic penalty — weighted average
+7366|16|Calibration buckets — unique readings
+7367|16|Quadratic penalty — regret
+7368|16|Asymmetric cost — running floors
+7369|16|Asymmetric cost — window leaders
+7370|16|Overfit alert — smooth trace
+7371|16|Overfit alert — mirrored sums
+7372|16|Decision boundary — compression
+7373|16|Decision boundary — trimmed center
+7374|16|Relative loss — closest to mean
+7375|16|Symmetric error — time blocks
+7376|16|Decision boundary — peak alignment
+7377|16|Overfit alert — outer quartiles
+7378|16|Bias update — unmatched pairs
+7379|16|Forecast residual — recent window
+7380|16|Bias update — future improvement
+7381|16|Forecast residual — maximum drawdown
+7382|16|Tolerance loss — investment timing
+7383|16|Decision boundary — reversal count
+7384|16|Absolute miss — rising stretches
+7385|16|Forecast residual — least volatile triple
+7386|16|Asymmetric cost — first recurrence
+7387|16|Absolute miss — best interval
+7388|16|Overfit alert — majority vote
+7389|16|Calibration buckets — running medians
+7390|16|Overfit alert — dispersion
+7391|16|Tolerance loss — robust distances
+7392|16|Decision boundary — nearest neighbors
+7393|16|Overfit alert — minimum rotation
+7394|16|Calibration buckets — distinct windows
+7395|16|Quadratic penalty — circular jumps
+7396|16|Forecast residual — complement audit
+7397|16|Asymmetric cost — suffix leaders
+7398|16|Relative loss — contiguous diversity
+7399|16|Log feature — pair extremes
+7400|16|Quadratic penalty — rank changes
+7401|16|Log feature — distance matrix
+7402|16|Decision boundary — closest pair
+7403|16|Symmetric error — stable deciles
+7404|16|Symmetric error — strict triplets
+7405|16|Relative loss — pairwise wins
+7406|16|Symmetric error — distance from trend
+7407|16|Huber penalty — suffix sums
+7408|16|Quantile penalty — two-sided prominence
+7409|16|Forecast residual — running ranges
+7410|16|Overfit alert — total
+7411|16|Quantile penalty — peak
+7412|16|Tolerance loss — range
+7413|16|Calibration buckets — lowest point
+7414|16|Quadratic penalty — record position
+7415|16|Forecast residual — distinct levels
+7416|16|Tolerance loss — checkpoints
+7417|16|Decision boundary — rotated log
+7418|16|Quadratic penalty — leaderboard
+7419|16|Tolerance loss — first appearances
+7420|16|Absolute miss — lower bound
+7421|16|Quantile penalty — odd positions
+7422|16|Smoothed forecast — replay
+7423|16|Overfit alert — net change
+7424|16|Log feature — even split
+7425|16|Decision boundary — average
+7426|16|Absolute miss — low to high
+7427|16|Relative loss — middle level
+7428|16|Tolerance loss — deviations
+7429|16|Overfit alert — doubles
+7430|16|Quantile penalty — envelope
+7431|16|Quantile penalty — second best
+7432|16|Tolerance loss — alternating balance
+7433|16|Bias update — floor distances
+7434|16|Smoothed forecast — best pair
+7435|16|Smoothed forecast — folded edges
+7436|16|Decision boundary — rolling totals
+7437|16|Absolute miss — cumulative load
+7438|16|Huber penalty — ordered positions
+7439|16|Quadratic penalty — baseline crossings
+7440|16|Decision boundary — new highs
+7441|16|Asymmetric cost — step sizes
+7442|16|Tolerance loss — roughness
+7443|16|Overfit alert — ranking ties
+7444|16|Tolerance loss — frequency table
+7445|16|Quadratic penalty — pivot gap
+7446|16|Tolerance loss — above average
+7447|16|Tolerance loss — dense rank
+7448|16|Overfit alert — mode
+7449|16|Smoothed forecast — pair differences
+7450|16|Overfit alert — local highs
+7451|16|Calibration buckets — weighted average
+7452|16|Log feature — unique readings
+7453|16|Calibration buckets — regret
+7454|16|Calibration buckets — running floors
+7455|16|Relative loss — window leaders
+7456|16|Tolerance loss — smooth trace
+7457|16|Symmetric error — mirrored sums
+7458|16|Smoothed forecast — compression
+7459|16|Quantile penalty — trimmed center
+7460|16|Decision boundary — closest to mean
+7461|16|Absolute miss — time blocks
+7462|16|Relative loss — peak alignment
+7463|16|Absolute miss — outer quartiles
+7464|16|Relative loss — unmatched pairs
+7465|16|Tolerance loss — recent window
+7466|16|Forecast residual — future improvement
+7467|16|Quantile penalty — maximum drawdown
+7468|16|Absolute miss — investment timing
+7469|16|Symmetric error — reversal count
+7470|16|Quantile penalty — rising stretches
+7471|16|Tolerance loss — least volatile triple
+7472|16|Decision boundary — first recurrence
+7473|16|Relative loss — best interval
+7474|16|Forecast residual — majority vote
+7475|16|Asymmetric cost — running medians
+7476|16|Tolerance loss — dispersion
+7477|16|Relative loss — robust distances
+7478|16|Absolute miss — nearest neighbors
+7479|16|Calibration buckets — minimum rotation
+7480|16|Asymmetric cost — distinct windows
+7481|16|Quantile penalty — circular jumps
+7482|16|Huber penalty — complement audit
+7483|16|Relative loss — suffix leaders
+7484|16|Huber penalty — contiguous diversity
+7485|16|Forecast residual — pair extremes
+7486|16|Smoothed forecast — rank changes
+7487|16|Tolerance loss — distance matrix
+7488|16|Forecast residual — closest pair
+7489|16|Quantile penalty — stable deciles
+7490|16|Asymmetric cost — strict triplets
+7491|16|Overfit alert — pairwise wins
+7492|16|Decision boundary — distance from trend
+7493|16|Tolerance loss — suffix sums
+7494|16|Calibration buckets — two-sided prominence
+7495|16|Log feature — running ranges
+7496|16|Decision boundary — total
+7497|16|Relative loss — peak
+7498|16|Bias update — range
+7499|16|Decision boundary — lowest point
+7500|16|Forecast residual — record position
+7501|16|Bias update — distinct levels
+7502|16|Calibration buckets — checkpoints
+7503|16|Quantile penalty — rotated log
+7504|16|Symmetric error — leaderboard
+7505|16|Asymmetric cost — lower bound
+7506|16|Calibration buckets — odd positions
+7507|16|Overfit alert — replay
+7508|16|Symmetric error — net change
+7509|16|Symmetric error — even split
+7510|16|Absolute miss — average
+7511|17|Attention energy — total
+7512|17|Multiplicative gate — peak
+7513|17|Gradient reversal — range
+7514|17|Gradient reversal — lowest point
+7515|17|Multiplicative gate — record position
+7516|17|Residual block — checkpoints
+7517|17|Binary embedding — rotated log
+7518|17|Winner selection — leaderboard
+7519|17|Multiplicative gate — first appearances
+7520|17|Attention energy — lower bound
+7521|17|Neuron margin — odd positions
+7522|17|Winner selection — replay
+7523|17|Winner selection — net change
+7524|17|Hard saturation — even split
+7525|17|Leaky unit — average
+7526|17|Hard saturation — low to high
+7527|17|Dropout mask — middle level
+7528|17|Leaky unit — deviations
+7529|17|Multiplicative gate — doubles
+7530|17|Gradient reversal — envelope
+7531|17|Winner selection — second best
+7532|17|Rectified unit — peak count
+7533|17|Hard saturation — alternating balance
+7534|17|Neuron margin — floor distances
+7535|17|Dropout mask — energy
+7536|17|Multiplicative gate — best pair
+7537|17|Gradient reversal — active rows
+7538|17|Pooling cell — folded edges
+7539|17|Leaky unit — rolling totals
+7540|17|Layer norm proxy — cumulative load
+7541|17|Multiplicative gate — ordered positions
+7542|17|Competitive layer — baseline crossings
+7543|17|Binary embedding — new highs
+7544|17|Neuron margin — step sizes
+7545|17|Binary embedding — roughness
+7546|17|Winner selection — ranking ties
+7547|17|Pooling cell — frequency table
+7548|17|Attention energy — pivot gap
+7549|17|Leaky unit — above average
+7550|17|Rectified unit — dense rank
+7551|17|Multiplicative gate — mode
+7552|17|Rectified unit — pair differences
+7553|17|Neuron margin — local highs
+7554|17|Pooling cell — weighted average
+7555|17|Competitive layer — unique readings
+7556|17|Attention energy — regret
+7557|17|Neuron margin — running floors
+7558|17|Rectified unit — window leaders
+7559|17|Pooling cell — smooth trace
+7560|17|Layer norm proxy — mirrored sums
+7561|17|Rectified unit — compression
+7562|17|Attention energy — trimmed center
+7563|17|Hard saturation — closest to mean
+7564|17|Leaky unit — time blocks
+7565|17|Attention energy — peak alignment
+7566|17|Leaky unit — outer quartiles
+7567|17|Prototype loss — unmatched pairs
+7568|17|Prototype loss — recent window
+7569|17|Leaky unit — future improvement
+7570|17|Residual block — investment timing
+7571|17|Neuron margin — reversal count
+7572|17|Leaky unit — rising stretches
+7573|17|Winner selection — least volatile triple
+7574|17|Rectified unit — first recurrence
+7575|17|Competitive layer — best interval
+7576|17|Attention energy — majority vote
+7577|17|Leaky unit — running medians
+7578|17|Neuron margin — dispersion
+7579|17|Prototype loss — robust distances
+7580|17|Pooling cell — nearest neighbors
+7581|17|Winner selection — minimum rotation
+7582|17|Attention energy — distinct windows
+7583|17|Attention energy — circular jumps
+7584|17|Neuron margin — complement audit
+7585|17|Neuron margin — suffix leaders
+7586|17|Competitive layer — contiguous diversity
+7587|17|Competitive layer — pair extremes
+7588|17|Pooling cell — rank changes
+7589|17|Attention energy — distance matrix
+7590|17|Rectified unit — closest pair
+7591|17|Rectified unit — stable deciles
+7592|17|Layer norm proxy — strict triplets
+7593|17|Residual block — pairwise wins
+7594|17|Winner selection — distance from trend
+7595|17|Hard saturation — suffix sums
+7596|17|Rectified unit — two-sided prominence
+7597|17|Neuron margin — running ranges
+7598|17|Multiplicative gate — total
+7599|17|Rectified unit — peak
+7600|17|Layer norm proxy — range
+7601|17|Residual block — lowest point
+7602|17|Attention energy — record position
+7603|17|Gradient reversal — distinct levels
+7604|17|Pooling cell — checkpoints
+7605|17|Competitive layer — rotated log
+7606|17|Leaky unit — leaderboard
+7607|17|Pooling cell — first appearances
+7608|17|Pooling cell — lower bound
+7609|17|Winner selection — odd positions
+7610|17|Attention energy — replay
+7611|17|Residual block — net change
+7612|17|Leaky unit — even split
+7613|17|Rectified unit — average
+7614|17|Binary embedding — low to high
+7615|17|Prototype loss — middle level
+7616|17|Prototype loss — deviations
+7617|17|Gradient reversal — doubles
+7618|17|Winner selection — envelope
+7619|17|Prototype loss — second best
+7620|17|Neuron margin — alternating balance
+7621|17|Prototype loss — floor distances
+7622|17|Hard saturation — energy
+7623|17|Winner selection — best pair
+7624|17|Binary embedding — active rows
+7625|17|Pooling cell — integer audit
+7626|17|Winner selection — folded edges
+7627|17|Multiplicative gate — rolling totals
+7628|17|Multiplicative gate — cumulative load
+7629|17|Dropout mask — ordered positions
+7630|17|Pooling cell — new highs
+7631|17|Pooling cell — step sizes
+7632|17|Leaky unit — roughness
+7633|17|Hard saturation — ranking ties
+7634|17|Competitive layer — frequency table
+7635|17|Neuron margin — pivot gap
+7636|17|Hard saturation — above average
+7637|17|Attention energy — dense rank
+7638|17|Leaky unit — mode
+7639|17|Hard saturation — pair differences
+7640|17|Winner selection — local highs
+7641|17|Leaky unit — unique readings
+7642|17|Residual block — regret
+7643|17|Attention energy — running floors
+7644|17|Neuron margin — window leaders
+7645|17|Competitive layer — smooth trace
+7646|17|Gradient reversal — mirrored sums
+7647|17|Hard saturation — compression
+7648|17|Hard saturation — trimmed center
+7649|17|Attention energy — closest to mean
+7650|17|Rectified unit — time blocks
+7651|17|Pooling cell — peak alignment
+7652|17|Competitive layer — outer quartiles
+7653|17|Winner selection — unmatched pairs
+7654|17|Rectified unit — recent window
+7655|17|Neuron margin — future improvement
+7656|17|Gradient reversal — maximum drawdown
+7657|17|Multiplicative gate — investment timing
+7658|17|Binary embedding — reversal count
+7659|17|Winner selection — rising stretches
+7660|17|Leaky unit — least volatile triple
+7661|17|Layer norm proxy — first recurrence
+7662|17|Layer norm proxy — best interval
+7663|17|Residual block — majority vote
+7664|17|Winner selection — running medians
+7665|17|Residual block — dispersion
+7666|17|Attention energy — robust distances
+7667|17|Dropout mask — nearest neighbors
+7668|17|Attention energy — minimum rotation
+7669|17|Leaky unit — distinct windows
+7670|17|Leaky unit — circular jumps
+7671|17|Layer norm proxy — complement audit
+7672|17|Rectified unit — suffix leaders
+7673|17|Hard saturation — contiguous diversity
+7674|17|Layer norm proxy — pair extremes
+7675|17|Rectified unit — rank changes
+7676|17|Dropout mask — distance matrix
+7677|17|Residual block — closest pair
+7678|17|Prototype loss — stable deciles
+7679|17|Dropout mask — strict triplets
+7680|17|Multiplicative gate — pairwise wins
+7681|17|Competitive layer — distance from trend
+7682|17|Multiplicative gate — suffix sums
+7683|17|Winner selection — two-sided prominence
+7684|17|Layer norm proxy — running ranges
+7685|17|Dropout mask — total
+7686|17|Neuron margin — peak
+7687|17|Neuron margin — lowest point
+7688|17|Winner selection — record position
+7689|17|Winner selection — distinct levels
+7690|17|Neuron margin — checkpoints
+7691|17|Hard saturation — rotated log
+7692|17|Dropout mask — leaderboard
+7693|17|Competitive layer — first appearances
+7694|17|Competitive layer — lower bound
+7695|17|Leaky unit — odd positions
+7696|17|Neuron margin — replay
+7697|17|Dropout mask — net change
+7698|17|Gradient reversal — even split
+7699|17|Gradient reversal — average
+7700|17|Neuron margin — low to high
+7701|18|Rare vocabulary — total
+7702|18|Context bytes — peak
+7703|18|Token transitions — range
+7704|18|Subword budget — lowest point
+7705|18|Subword budget — record position
+7706|18|Context bytes — distinct levels
+7707|18|Unigram peak — checkpoints
+7708|18|Rare vocabulary — rotated log
+7709|18|Context bytes — leaderboard
+7710|18|Subword budget — first appearances
+7711|18|Bigram variety — odd positions
+7712|18|Rare vocabulary — replay
+7713|18|Trigram inventory — net change
+7714|18|Generation length — even split
+7715|18|Rare vocabulary — average
+7716|18|Bigram variety — low to high
+7717|18|First novelty — middle level
+7718|18|Vocabulary budget — deviations
+7719|18|Token transitions — doubles
+7720|18|Character pairs — envelope
+7721|18|Trigram inventory — second best
+7722|18|Unigram peak — floor distances
+7723|18|Character pairs — energy
+7724|18|Seed frequency — best pair
+7725|18|Trigram inventory — integer audit
+7726|18|Character pairs — folded edges
+7727|18|Padding overhead — rolling totals
+7728|18|Context bytes — cumulative load
+7729|18|Bigram variety — ordered positions
+7730|18|Subword budget — baseline crossings
+7731|18|Seed frequency — new highs
+7732|18|First novelty — step sizes
+7733|18|Rare vocabulary — roughness
+7734|18|Bigram variety — ranking ties
+7735|18|Seed frequency — frequency table
+7736|18|Seed frequency — pivot gap
+7737|18|Vocabulary budget — above average
+7738|18|Vocabulary budget — dense rank
+7739|18|Rare vocabulary — mode
+7740|18|Character pairs — pair differences
+7741|18|Unigram peak — local highs
+7742|18|Bigram variety — weighted average
+7743|18|Seed frequency — unique readings
+7744|18|Token transitions — regret
+7745|18|Character pairs — running floors
+7746|18|Bigram variety — window leaders
+7747|18|Character pairs — smooth trace
+7748|18|Padding overhead — mirrored sums
+7749|18|Rare vocabulary — compression
+7750|18|Trigram inventory — closest to mean
+7751|18|Character pairs — time blocks
+7752|18|Bigram variety — peak alignment
+7753|18|Subword budget — outer quartiles
+7754|18|Token transitions — unmatched pairs
+7755|18|Generation length — recent window
+7756|18|Context bytes — maximum drawdown
+7757|18|Seed frequency — investment timing
+7758|18|Rare vocabulary — reversal count
+7759|18|Subword budget — rising stretches
+7760|18|Subword budget — least volatile triple
+7761|18|Unigram peak — first recurrence
+7762|18|Rare vocabulary — best interval
+7763|18|Seed frequency — running medians
+7764|18|Rare vocabulary — dispersion
+7765|18|Vocabulary budget — robust distances
+7766|18|Context bytes — nearest neighbors
+7767|18|Context bytes — minimum rotation
+7768|18|Token transitions — distinct windows
+7769|18|First novelty — circular jumps
+7770|18|First novelty — complement audit
+7771|18|Seed frequency — suffix leaders
+7772|18|Trigram inventory — contiguous diversity
+7773|18|Unigram peak — pair extremes
+7774|18|Context bytes — rank changes
+7775|18|Padding overhead — distance matrix
+7776|18|First novelty — closest pair
+7777|18|First novelty — stable deciles
+7778|18|Character pairs — pairwise wins
+7779|18|Character pairs — distance from trend
+7780|18|Subword budget — suffix sums
+7781|18|Prefix encoding — two-sided prominence
+7782|18|Context bytes — running ranges
+7783|18|Generation length — total
+7784|18|Lexical richness — peak
+7785|18|Subword budget — range
+7786|18|Trigram inventory — lowest point
+7787|18|Unigram peak — record position
+7788|18|First novelty — checkpoints
+7789|18|First novelty — leaderboard
+7790|18|Seed frequency — first appearances
+7791|18|Trigram inventory — lower bound
+7792|18|Lexical richness — odd positions
+7793|18|Bigram variety — replay
+7794|18|Vocabulary budget — net change
+7795|18|Context bytes — even split
+7796|18|Lexical richness — average
+7797|18|Token transitions — low to high
+7798|18|Trigram inventory — middle level
+7799|18|Unigram peak — deviations
+7800|18|First novelty — doubles
+7801|18|Padding overhead — envelope
+7802|18|Unigram peak — peak count
+7803|18|Unigram peak — alternating balance
+7804|18|Trigram inventory — floor distances
+7805|18|Context bytes — best pair
+7806|18|Padding overhead — active rows
+7807|18|Lexical richness — folded edges
+7808|18|Lexical richness — rolling totals
+7809|18|Token transitions — cumulative load
+7810|18|Trigram inventory — ordered positions
+7811|18|Character pairs — baseline crossings
+7812|18|Character pairs — new highs
+7813|18|Padding overhead — step sizes
+7814|18|Generation length — roughness
+7815|18|Character pairs — ranking ties
+7816|18|Rare vocabulary — frequency table
+7817|18|Character pairs — pivot gap
+7818|18|Trigram inventory — above average
+7819|18|First novelty — dense rank
+7820|18|Character pairs — mode
+7821|18|Rare vocabulary — pair differences
+7822|18|Subword budget — local highs
+7823|18|Character pairs — weighted average
+7824|18|Context bytes — unique readings
+7825|18|Token transitions — running floors
+7826|18|Unigram peak — window leaders
+7827|18|Bigram variety — smooth trace
+7828|18|Generation length — mirrored sums
+7829|18|Trigram inventory — compression
+7830|18|Bigram variety — trimmed center
+7831|18|Character pairs — closest to mean
+7832|18|Token transitions — time blocks
+7833|18|Context bytes — peak alignment
+7834|18|Subword budget — unmatched pairs
+7835|18|Vocabulary budget — recent window
+7836|18|Context bytes — future improvement
+7837|18|Vocabulary budget — maximum drawdown
+7838|18|Subword budget — investment timing
+7839|18|Trigram inventory — least volatile triple
+7840|18|Bigram variety — best interval
+7841|18|Unigram peak — majority vote
+7842|18|Context bytes — running medians
+7843|18|Seed frequency — dispersion
+7844|18|Generation length — robust distances
+7845|18|Token transitions — nearest neighbors
+7846|18|Character pairs — minimum rotation
+7847|18|Trigram inventory — distinct windows
+7848|18|Lexical richness — circular jumps
+7849|18|Bigram variety — complement audit
+7850|18|Generation length — suffix leaders
+7851|18|Vocabulary budget — contiguous diversity
+7852|18|Generation length — pair extremes
+7853|18|Character pairs — rank changes
+7854|18|First novelty — distance matrix
+7855|18|Generation length — closest pair
+7856|18|Trigram inventory — strict triplets
+7857|18|Trigram inventory — pairwise wins
+7858|18|Lexical richness — distance from trend
+7859|18|Token transitions — suffix sums
+7860|18|Character pairs — two-sided prominence
+7861|18|Rare vocabulary — running ranges
+7862|18|Subword budget — total
+7863|18|Rare vocabulary — peak
+7864|18|Trigram inventory — range
+7865|18|Vocabulary budget — lowest point
+7866|18|Bigram variety — record position
+7867|18|Rare vocabulary — distinct levels
+7868|18|Subword budget — checkpoints
+7869|18|Token transitions — rotated log
+7870|18|Trigram inventory — leaderboard
+7871|18|First novelty — first appearances
+7872|18|Lexical richness — lower bound
+7873|18|Context bytes — odd positions
+7874|18|Context bytes — replay
+7875|18|First novelty — net change
+7876|18|Subword budget — even split
+7877|18|Vocabulary budget — average
+7878|18|Vocabulary budget — low to high
+7879|18|Trigram inventory — deviations
+7880|18|Trigram inventory — doubles
+7881|18|Context bytes — envelope
+7882|18|Bigram variety — second best
+7883|18|Seed frequency — alternating balance
+7884|18|First novelty — floor distances
+7885|18|Bigram variety — energy
+7886|18|First novelty — best pair
+7887|18|Trigram inventory — folded edges
+7888|18|Subword budget — rolling totals
+7889|18|Unigram peak — cumulative load
+7890|18|Generation length — ordered positions
+7891|19|Lead relevance — total
+7892|19|Citation span — peak
+7893|19|Unanswered concepts — lowest point
+7894|19|Citation span — record position
+7895|19|Term saturation — distinct levels
+7896|19|Citation span — checkpoints
+7897|19|Term saturation — rotated log
+7898|19|Quote alignment — leaderboard
+7899|19|Lexical dot product — first appearances
+7900|19|Lexical dot product — lower bound
+7901|19|Reranking margin — odd positions
+7902|19|Jaccard percent — replay
+7903|19|Evidence precision — even split
+7904|19|Duplicate passages — average
+7905|19|Evidence burden — low to high
+7906|19|Search coverage — middle level
+7907|19|Search offset — deviations
+7908|19|Quote alignment — doubles
+7909|19|Jaccard percent — envelope
+7910|19|Unanswered concepts — second best
+7911|19|Evidence precision — peak count
+7912|19|Search coverage — alternating balance
+7913|19|Lexical dot product — floor distances
+7914|19|Lead relevance — energy
+7915|19|Bigram match — best pair
+7916|19|Evidence burden — active rows
+7917|19|Search coverage — integer audit
+7918|19|Unanswered concepts — folded edges
+7919|19|Evidence precision — rolling totals
+7920|19|Evidence precision — cumulative load
+7921|19|Bigram match — ordered positions
+7922|19|Lead relevance — baseline crossings
+7923|19|Evidence precision — new highs
+7924|19|Prompt cost — step sizes
+7925|19|Search coverage — roughness
+7926|19|Term saturation — ranking ties
+7927|19|Quote alignment — frequency table
+7928|19|Lead relevance — pivot gap
+7929|19|Citation span — above average
+7930|19|Evidence precision — dense rank
+7931|19|Search offset — mode
+7932|19|Evidence precision — pair differences
+7933|19|Evidence precision — local highs
+7934|19|Term saturation — weighted average
+7935|19|Search coverage — unique readings
+7936|19|Evidence precision — regret
+7937|19|Search offset — running floors
+7938|19|Evidence precision — window leaders
+7939|19|Lead relevance — smooth trace
+7940|19|Reranking margin — mirrored sums
+7941|19|Evidence burden — compression
+7942|19|Jaccard percent — closest to mean
+7943|19|Citation span — time blocks
+7944|19|Search offset — peak alignment
+7945|19|Prompt cost — outer quartiles
+7946|19|Evidence burden — unmatched pairs
+7947|19|Evidence burden — recent window
+7948|19|Bigram match — future improvement
+7949|19|Citation span — maximum drawdown
+7950|19|Bigram match — investment timing
+7951|19|Search offset — reversal count
+7952|19|Search coverage — least volatile triple
+7953|19|Duplicate passages — first recurrence
+7954|19|Lead relevance — best interval
+7955|19|Jaccard percent — majority vote
+7956|19|Prompt cost — running medians
+7957|19|Reranking margin — dispersion
+7958|19|Term saturation — robust distances
+7959|19|Unanswered concepts — nearest neighbors
+7960|19|Bigram match — minimum rotation
+7961|19|Reranking margin — distinct windows
+7962|19|Lexical dot product — circular jumps
+7963|19|Duplicate passages — complement audit
+7964|19|Duplicate passages — suffix leaders
+7965|19|Prompt cost — contiguous diversity
+7966|19|Jaccard percent — pair extremes
+7967|19|Lexical dot product — rank changes
+7968|19|Prompt cost — distance matrix
+7969|19|Bigram match — closest pair
+7970|19|Citation span — stable deciles
+7971|19|Lead relevance — strict triplets
+7972|19|Evidence burden — pairwise wins
+7973|19|Bigram match — distance from trend
+7974|19|Bigram match — suffix sums
+7975|19|Jaccard percent — two-sided prominence
+7976|19|Duplicate passages — running ranges
+7977|19|Unanswered concepts — total
+7978|19|Term saturation — peak
+7979|19|Search coverage — range
+7980|19|Lexical dot product — lowest point
+7981|19|Evidence burden — record position
+7982|19|Lexical dot product — distinct levels
+7983|19|Jaccard percent — checkpoints
+7984|19|Citation span — rotated log
+7985|19|Evidence burden — leaderboard
+7986|19|Search offset — first appearances
+7987|19|Duplicate passages — lower bound
+7988|19|Search offset — odd positions
+7989|19|Evidence precision — replay
+7990|19|Term saturation — even split
+7991|19|Bigram match — average
+7992|19|Quote alignment — low to high
+7993|19|Duplicate passages — middle level
+7994|19|Prompt cost — deviations
+7995|19|Evidence burden — doubles
+7996|19|Lead relevance — envelope
+7997|19|Prompt cost — alternating balance
+7998|19|Duplicate passages — floor distances
+7999|19|Search offset — energy
+8000|19|Evidence burden — best pair
+8001|19|Term saturation — active rows
+8002|19|Lead relevance — integer audit
+8003|19|Citation span — folded edges
+8004|19|Evidence burden — rolling totals
+8005|19|Lexical dot product — cumulative load
+8006|19|Lead relevance — ordered positions
+8007|19|Lexical dot product — baseline crossings
+8008|19|Prompt cost — new highs
+8009|19|Reranking margin — step sizes
+8010|19|Quote alignment — roughness
+8011|19|Lead relevance — ranking ties
+8012|19|Search coverage — frequency table
+8013|19|Term saturation — pivot gap
+8014|19|Prompt cost — above average
+8015|19|Term saturation — dense rank
+8016|19|Prompt cost — mode
+8017|19|Evidence burden — pair differences
+8018|19|Evidence burden — local highs
+8019|19|Duplicate passages — weighted average
+8020|19|Unanswered concepts — unique readings
+8021|19|Quote alignment — regret
+8022|19|Search coverage — running floors
+8023|19|Bigram match — window leaders
+8024|19|Search coverage — smooth trace
+8025|19|Lead relevance — mirrored sums
+8026|19|Reranking margin — compression
+8027|19|Unanswered concepts — trimmed center
+8028|19|Duplicate passages — closest to mean
+8029|19|Search offset — time blocks
+8030|19|Duplicate passages — peak alignment
+8031|19|Lexical dot product — outer quartiles
+8032|19|Prompt cost — unmatched pairs
+8033|19|Search coverage — recent window
+8034|19|Prompt cost — future improvement
+8035|19|Jaccard percent — maximum drawdown
+8036|19|Reranking margin — investment timing
+8037|19|Duplicate passages — reversal count
+8038|19|Unanswered concepts — rising stretches
+8039|19|Evidence precision — least volatile triple
+8040|19|Bigram match — first recurrence
+8041|19|Citation span — best interval
+8042|19|Lexical dot product — majority vote
+8043|19|Search offset — running medians
+8044|19|Evidence precision — dispersion
+8045|19|Evidence burden — robust distances
+8046|19|Citation span — nearest neighbors
+8047|19|Evidence precision — minimum rotation
+8048|19|Bigram match — distinct windows
+8049|19|Duplicate passages — circular jumps
+8050|19|Search coverage — complement audit
+8051|19|Evidence precision — suffix leaders
+8052|19|Duplicate passages — contiguous diversity
+8053|19|Duplicate passages — pair extremes
+8054|19|Term saturation — rank changes
+8055|19|Jaccard percent — distance matrix
+8056|19|Term saturation — closest pair
+8057|19|Search coverage — stable deciles
+8058|19|Lexical dot product — strict triplets
+8059|19|Search coverage — pairwise wins
+8060|19|Search coverage — distance from trend
+8061|19|Lead relevance — suffix sums
+8062|19|Search offset — two-sided prominence
+8063|19|Search coverage — running ranges
+8064|19|Search offset — total
+8065|19|Evidence precision — peak
+8066|19|Unanswered concepts — range
+8067|19|Term saturation — lowest point
+8068|19|Lead relevance — record position
+8069|19|Evidence precision — distinct levels
+8070|19|Lead relevance — checkpoints
+8071|19|Evidence precision — rotated log
+8072|19|Evidence precision — leaderboard
+8073|19|Quote alignment — first appearances
+8074|19|Evidence burden — lower bound
+8075|19|Bigram match — odd positions
+8076|19|Bigram match — replay
+8077|19|Citation span — net change
+8078|19|Bigram match — even split
+8079|19|Evidence burden — average
+8080|19|Evidence precision — low to high
+8081|20|Search share — total
+8082|20|Execution depth — peak
+8083|20|Evidence balance — range
+8084|20|Retry exposure — lowest point
+8085|20|Next allocation — record position
+8086|20|Retry exposure — distinct levels
+8087|20|Blocked tasks — checkpoints
+8088|20|First mutation — rotated log
+8089|20|Search share — leaderboard
+8090|20|Plan shortfall — first appearances
+8091|20|Execution spend — lower bound
+8092|20|Peak call — odd positions
+8093|20|Tool diversity — replay
+8094|20|Tool diversity — net change
+8095|20|Read amplification — even split
+8096|20|Execution spend — average
+8097|20|Search share — low to high
+8098|20|Next allocation — middle level
+8099|20|Execution depth — deviations
+8100|20|Search share — doubles
+8101|20|Retry exposure — envelope
+8102|20|Execution depth — second best
+8103|20|Tool diversity — peak count
+8104|20|Blocked tasks — alternating balance
+8105|20|First mutation — floor distances
+8106|20|First mutation — energy
+8107|20|Read amplification — best pair
+8108|20|Search share — active rows
+8109|20|Approval load — integer audit
+8110|20|Blocked tasks — folded edges
+8111|20|Plan shortfall — rolling totals
+8112|20|Read amplification — cumulative load
+8113|20|First mutation — ordered positions
+8114|20|Tool switching — baseline crossings
+8115|20|Execution spend — new highs
+8116|20|First mutation — step sizes
+8117|20|Unused allowance — roughness
+8118|20|Blocked tasks — ranking ties
+8119|20|Search share — frequency table
+8120|20|Unused allowance — pivot gap
+8121|20|Tool diversity — above average
+8122|20|Execution spend — dense rank
+8123|20|First mutation — mode
+8124|20|Tool diversity — pair differences
+8125|20|Plan shortfall — local highs
+8126|20|Execution depth — weighted average
+8127|20|Search share — unique readings
+8128|20|Search share — regret
+8129|20|Tool switching — running floors
+8130|20|Tool diversity — window leaders
+8131|20|First mutation — smooth trace
+8132|20|Execution spend — mirrored sums
+8133|20|Execution spend — compression
+8134|20|Tool switching — trimmed center
+8135|20|Tool diversity — closest to mean
+8136|20|Next allocation — time blocks
+8137|20|Next allocation — peak alignment
+8138|20|Tool switching — unmatched pairs
+8139|20|Retry exposure — recent window
+8140|20|Tool diversity — future improvement
+8141|20|Execution depth — maximum drawdown
+8142|20|Read amplification — investment timing
+8143|20|Unused allowance — reversal count
+8144|20|Retry exposure — rising stretches
+8145|20|Execution depth — least volatile triple
+8146|20|Plan shortfall — first recurrence
+8147|20|Unused allowance — best interval
+8148|20|Unused allowance — majority vote
+8149|20|Peak call — running medians
+8150|20|Peak call — dispersion
+8151|20|Search share — robust distances
+8152|20|Execution depth — nearest neighbors
+8153|20|Retry exposure — minimum rotation
+8154|20|Retry exposure — distinct windows
+8155|20|Next allocation — circular jumps
+8156|20|Read amplification — complement audit
+8157|20|Approval load — suffix leaders
+8158|20|Blocked tasks — contiguous diversity
+8159|20|Blocked tasks — pair extremes
+8160|20|Plan shortfall — rank changes
+8161|20|Execution depth — distance matrix
+8162|20|Plan shortfall — closest pair
+8163|20|First mutation — stable deciles
+8164|20|Plan shortfall — strict triplets
+8165|20|Search share — pairwise wins
+8166|20|First mutation — distance from trend
+8167|20|First mutation — suffix sums
+8168|20|Tool switching — two-sided prominence
+8169|20|Next allocation — running ranges
+8170|20|Execution spend — total
+8171|20|Peak call — peak
+8172|20|Peak call — range
+8173|20|Peak call — lowest point
+8174|20|Evidence balance — record position
+8175|20|Tool switching — distinct levels
+8176|20|Tool diversity — checkpoints
+8177|20|Approval load — rotated log
+8178|20|Read amplification — leaderboard
+8179|20|Approval load — first appearances
+8180|20|Search share — lower bound
+8181|20|Evidence balance — odd positions
+8182|20|Read amplification — replay
+8183|20|Evidence balance — net change
+8184|20|Blocked tasks — even split
+8185|20|Unused allowance — average
+8186|20|Approval load — low to high
+8187|20|Tool diversity — middle level
+8188|20|Tool switching — deviations
+8189|20|Peak call — doubles
+8190|20|Peak call — envelope
+8191|20|Tool diversity — second best
+8192|20|Next allocation — alternating balance
+8193|20|Execution spend — floor distances
+8194|20|Search share — energy
+8195|20|First mutation — best pair
+8196|20|Read amplification — active rows
+8197|20|Next allocation — integer audit
+8198|20|Execution depth — folded edges
+8199|20|Retry exposure — rolling totals
+8200|20|Tool switching — cumulative load
+8201|20|Evidence balance — ordered positions
+8202|20|Execution spend — baseline crossings
+8203|20|Read amplification — new highs
+8204|20|Approval load — step sizes
+8205|20|First mutation — roughness
+8206|20|Tool diversity — ranking ties
+8207|20|Execution spend — frequency table
+8208|20|Approval load — pivot gap
+8209|20|Search share — above average
+8210|20|Blocked tasks — dense rank
+8211|20|Evidence balance — mode
+8212|20|Blocked tasks — pair differences
+8213|20|Search share — local highs
+8214|20|First mutation — weighted average
+8215|20|Execution depth — unique readings
+8216|20|Tool switching — regret
+8217|20|Next allocation — running floors
+8218|20|Retry exposure — window leaders
+8219|20|Tool switching — smooth trace
+8220|20|Next allocation — mirrored sums
+8221|20|Blocked tasks — compression
+8222|20|Next allocation — trimmed center
+8223|20|Evidence balance — closest to mean
+8224|20|Retry exposure — time blocks
+8225|20|Unused allowance — peak alignment
+8226|20|Tool switching — outer quartiles
+8227|20|Blocked tasks — unmatched pairs
+8228|20|Evidence balance — recent window
+8229|20|Peak call — future improvement
+8230|20|First mutation — maximum drawdown
+8231|20|Plan shortfall — investment timing
+8232|20|Read amplification — reversal count
+8233|20|Read amplification — least volatile triple
+8234|20|Unused allowance — first recurrence
+8235|20|Retry exposure — best interval
+8236|20|Peak call — majority vote
+8237|20|Retry exposure — running medians
+8238|20|Plan shortfall — dispersion
+8239|20|Blocked tasks — robust distances
+8240|20|First mutation — nearest neighbors
+8241|20|Peak call — minimum rotation
+8242|20|Next allocation — distinct windows
+8243|20|Evidence balance — circular jumps
+8244|20|Blocked tasks — complement audit
+8245|20|Blocked tasks — suffix leaders
+8246|20|Approval load — contiguous diversity
+8247|20|Unused allowance — pair extremes
+8248|20|Approval load — rank changes
+8249|20|Blocked tasks — distance matrix
+8250|20|Execution spend — closest pair
+8251|20|Next allocation — stable deciles
+8252|20|Retry exposure — strict triplets
+8253|20|Evidence balance — pairwise wins
+8254|20|Search share — distance from trend
+8255|20|Read amplification — suffix sums
+8256|20|Plan shortfall — two-sided prominence
+8257|20|Execution spend — running ranges
+8258|20|Execution depth — total
+8259|20|Read amplification — peak
+8260|20|Plan shortfall — range
+8261|20|Approval load — lowest point
+8262|20|First mutation — record position
+8263|20|Search share — distinct levels
+8264|20|Retry exposure — checkpoints
+8265|20|Retry exposure — rotated log
+8266|20|Blocked tasks — leaderboard
+8267|20|Next allocation — first appearances
+8268|20|Blocked tasks — lower bound
+8269|20|First mutation — odd positions
+8270|20|First mutation — replay
+8271|21|Ordinal deadline — total
+8272|21|Month remainder — range
+8273|21|Epoch offset — lowest point
+8274|21|Epoch offset — record position
+8275|21|Ordinal deadline — distinct levels
+8276|21|Midpoint date — checkpoints
+8277|21|Calendar grids — rotated log
+8278|21|Payroll cycle — leaderboard
+8279|21|Weekend cost — first appearances
+8280|21|Epoch offset — lower bound
+8281|21|Month rollover — odd positions
+8282|21|Year remainder — replay
+8283|21|Month movement — even split
+8284|21|Quarter code — average
+8285|21|Midpoint date — low to high
+8286|21|Start Monday — middle level
+8287|21|Start Monday — deviations
+8288|21|Month remainder — doubles
+8289|21|Calendar grids — envelope
+8290|21|Month rollover — second best
+8291|21|Month movement — alternating balance
+8292|21|Midpoint date — floor distances
+8293|21|Business capacity — energy
+8294|21|Month remainder — best pair
+8295|21|Month remainder — rolling totals
+8296|21|Start Monday — cumulative load
+8297|21|Start Monday — ordered positions
+8298|21|Business capacity — baseline crossings
+8299|21|Business capacity — new highs
+8300|21|Business capacity — step sizes
+8301|21|Payroll cycle — roughness
+8302|21|Year remainder — ranking ties
+8303|21|Quarter code — frequency table
+8304|21|Quarter code — pivot gap
+8305|21|Calendar grids — above average
+8306|21|Month rollover — dense rank
+8307|21|Ordinal deadline — mode
+8308|21|Midpoint date — pair differences
+8309|21|Month remainder — local highs
+8310|21|Payroll cycle — weighted average
+8311|21|Week boundary — unique readings
+8312|21|Epoch offset — regret
+8313|21|Business capacity — running floors
+8314|21|Midpoint date — window leaders
+8315|21|Week boundary — smooth trace
+8316|21|Quarter code — mirrored sums
+8317|21|Week boundary — compression
+8318|21|Ordinal deadline — trimmed center
+8319|21|Business capacity — closest to mean
+8320|21|Year remainder — time blocks
+8321|21|Weekend cost — peak alignment
+8322|21|Midpoint date — outer quartiles
+8323|21|Year remainder — unmatched pairs
+8324|21|Midpoint date — recent window
+8325|21|Year remainder — future improvement
+8326|21|Weekend cost — maximum drawdown
+8327|21|Month rollover — investment timing
+8328|21|Month rollover — reversal count
+8329|21|Ordinal deadline — least volatile triple
+8330|21|Month remainder — first recurrence
+8331|21|Month rollover — best interval
+8332|21|Epoch offset — majority vote
+8333|21|Quarter code — running medians
+8334|21|Weekend cost — dispersion
+8335|21|Midpoint date — robust distances
+8336|21|Calendar grids — nearest neighbors
+8337|21|Payroll cycle — minimum rotation
+8338|21|Year remainder — distinct windows
+8339|21|Deadline weekday — circular jumps
+8340|21|Payroll cycle — complement audit
+8341|21|Payroll cycle — suffix leaders
+8342|21|Deadline weekday — contiguous diversity
+8343|21|Week boundary — pair extremes
+8344|21|Month movement — rank changes
+8345|21|Week boundary — distance matrix
+8346|21|Midpoint date — closest pair
+8347|21|Ordinal deadline — stable deciles
+8348|21|Business capacity — strict triplets
+8349|21|Calendar grids — pairwise wins
+8350|21|Ordinal deadline — distance from trend
+8351|21|Year remainder — suffix sums
+8352|21|Weekend cost — two-sided prominence
+8353|21|Ordinal deadline — running ranges
+8354|21|Month movement — total
+8355|21|Weekend cost — peak
+8356|21|Midpoint date — range
+8357|21|Quarter code — lowest point
+8358|21|Weekend cost — record position
+8359|21|Year remainder — distinct levels
+8360|21|Calendar grids — checkpoints
+8361|21|Business capacity — rotated log
+8362|21|Month movement — leaderboard
+8363|21|Midpoint date — first appearances
+8364|21|Midpoint date — lower bound
+8365|21|Calendar grids — odd positions
+8366|21|Start Monday — replay
+8367|21|Business capacity — net change
+8368|21|Ordinal deadline — even split
+8369|21|Midpoint date — average
+8370|21|Month movement — low to high
+8371|21|Payroll cycle — middle level
+8372|21|Midpoint date — deviations
+8373|21|Payroll cycle — doubles
+8374|21|Epoch offset — envelope
+8375|21|Payroll cycle — second best
+8376|21|Quarter code — alternating balance
+8377|21|Quarter code — floor distances
+8378|21|Week boundary — energy
+8379|21|Payroll cycle — best pair
+8380|21|Epoch offset — integer audit
+8381|21|Week boundary — folded edges
+8382|21|Quarter code — rolling totals
+8383|21|Year remainder — cumulative load
+8384|21|Quarter code — ordered positions
+8385|21|Quarter code — baseline crossings
+8386|21|Year remainder — new highs
+8387|21|Payroll cycle — step sizes
+8388|21|Calendar grids — roughness
+8389|21|Ordinal deadline — ranking ties
+8390|21|Deadline weekday — frequency table
+8391|21|Payroll cycle — pivot gap
+8392|21|Payroll cycle — above average
+8393|21|Start Monday — dense rank
+8394|21|Month movement — mode
+8395|21|Week boundary — pair differences
+8396|21|Ordinal deadline — local highs
+8397|21|Business capacity — weighted average
+8398|21|Start Monday — unique readings
+8399|21|Payroll cycle — regret
+8400|21|Midpoint date — running floors
+8401|21|Year remainder — window leaders
+8402|21|Payroll cycle — smooth trace
+8403|21|Week boundary — mirrored sums
+8404|21|Deadline weekday — compression
+8405|21|Deadline weekday — trimmed center
+8406|21|Weekend cost — closest to mean
+8407|21|Deadline weekday — time blocks
+8408|21|Epoch offset — peak alignment
+8409|21|Deadline weekday — unmatched pairs
+8410|21|Deadline weekday — recent window
+8411|21|Month movement — future improvement
+8412|21|Start Monday — maximum drawdown
+8413|21|Quarter code — investment timing
+8414|21|Midpoint date — reversal count
+8415|21|Month remainder — least volatile triple
+8416|21|Week boundary — first recurrence
+8417|21|Week boundary — best interval
+8418|21|Year remainder — majority vote
+8419|21|Week boundary — running medians
+8420|21|Deadline weekday — dispersion
+8421|21|Ordinal deadline — robust distances
+8422|21|Month movement — nearest neighbors
+8423|21|Deadline weekday — minimum rotation
+8424|21|Quarter code — distinct windows
+8425|21|Month movement — circular jumps
+8426|21|Month remainder — complement audit
+8427|21|Ordinal deadline — suffix leaders
+8428|21|Deadline weekday — pair extremes
+8429|21|Quarter code — rank changes
+8430|21|Business capacity — distance matrix
+8431|21|Start Monday — closest pair
+8432|21|Start Monday — stable deciles
+8433|21|Start Monday — strict triplets
+8434|21|Month rollover — pairwise wins
+8435|21|Start Monday — distance from trend
+8436|21|Payroll cycle — suffix sums
+8437|21|Epoch offset — two-sided prominence
+8438|21|Weekend cost — running ranges
+8439|21|Deadline weekday — total
+8440|21|Quarter code — peak
+8441|21|Year remainder — range
+8442|21|Deadline weekday — lowest point
+8443|21|Midpoint date — record position
+8444|21|Deadline weekday — distinct levels
+8445|21|Business capacity — checkpoints
+8446|21|Year remainder — rotated log
+8447|21|Weekend cost — leaderboard
+8448|21|Month rollover — first appearances
+8449|21|Start Monday — lower bound
+8450|21|Weekend cost — odd positions
+8451|22|Grid snap — total
+8452|22|Bounding area — peak
+8453|22|Heatmap bin — range
+8454|22|Point rotation — lowest point
+8455|22|Raster address — record position
+8456|22|Grid snap — distinct levels
+8457|22|Line offset — checkpoints
+8458|22|Opacity encoding — rotated log
+8459|22|Grid snap — leaderboard
+8460|22|Stacked height — first appearances
+8461|22|Plot margin — lower bound
+8462|22|Screen diagonal — odd positions
+8463|22|Aspect ratio — replay
+8464|22|Plot margin — net change
+8465|22|Legend marker — even split
+8466|22|Radial shell — average
+8467|22|Radial shell — low to high
+8468|22|Heatmap bin — middle level
+8469|22|Heatmap bin — deviations
+8470|22|Raster address — doubles
+8471|22|Line offset — envelope
+8472|22|Raster address — second best
+8473|22|Legend marker — alternating balance
+8474|22|Radial shell — floor distances
+8475|22|Heatmap bin — energy
+8476|22|Bounding area — best pair
+8477|22|Radial shell — active rows
+8478|22|Point rotation — folded edges
+8479|22|Line offset — rolling totals
+8480|22|Point rotation — cumulative load
+8481|22|Line offset — ordered positions
+8482|22|Raster address — baseline crossings
+8483|22|Plot margin — new highs
+8484|22|Plot margin — step sizes
+8485|22|Heatmap bin — roughness
+8486|22|Bounding area — ranking ties
+8487|22|Screen diagonal — frequency table
+8488|22|Line offset — pivot gap
+8489|22|Line offset — above average
+8490|22|Line offset — dense rank
+8491|22|Point rotation — mode
+8492|22|Scatter radius — pair differences
+8493|22|Raster address — local highs
+8494|22|Grid snap — weighted average
+8495|22|Bounding area — unique readings
+8496|22|Point rotation — regret
+8497|22|Grid snap — running floors
+8498|22|Opacity encoding — window leaders
+8499|22|Bounding area — smooth trace
+8500|22|Scatter radius — mirrored sums
+8501|22|Raster address — compression
+8502|22|Aspect ratio — trimmed center
+8503|22|Screen diagonal — closest to mean
+8504|22|Plot margin — time blocks
+8505|22|Opacity encoding — peak alignment
+8506|22|Screen diagonal — outer quartiles
+8507|22|Aspect ratio — unmatched pairs
+8508|22|Opacity encoding — recent window
+8509|22|Screen diagonal — future improvement
+8510|22|Grid snap — maximum drawdown
+8511|22|Line offset — investment timing
+8512|22|Screen diagonal — reversal count
+8513|22|Radial shell — rising stretches
+8514|22|Scatter radius — least volatile triple
+8515|22|Raster address — first recurrence
+8516|22|Radial shell — best interval
+8517|22|Aspect ratio — majority vote
+8518|22|Stacked height — running medians
+8519|22|Bounding area — dispersion
+8520|22|Line offset — robust distances
+8521|22|Plot margin — nearest neighbors
+8522|22|Bounding area — minimum rotation
+8523|22|Scatter radius — distinct windows
+8524|22|Line offset — circular jumps
+8525|22|Mirrored axis — suffix leaders
+8526|22|Bounding area — contiguous diversity
+8527|22|Mirrored axis — pair extremes
+8528|22|Radial shell — rank changes
+8529|22|Raster address — distance matrix
+8530|22|Line offset — closest pair
+8531|22|Mirrored axis — stable deciles
+8532|22|Opacity encoding — strict triplets
+8533|22|Mirrored axis — pairwise wins
+8534|22|Opacity encoding — distance from trend
+8535|22|Legend marker — suffix sums
+8536|22|Grid snap — two-sided prominence
+8537|22|Heatmap bin — running ranges
+8538|22|Radial shell — total
+8539|22|Radial shell — peak
+8540|22|Point rotation — range
+8541|22|Radial shell — lowest point
+8542|22|Legend marker — record position
+8543|22|Screen diagonal — distinct levels
+8544|22|Bounding area — checkpoints
+8545|22|Mirrored axis — rotated log
+8546|22|Screen diagonal — leaderboard
+8547|22|Heatmap bin — first appearances
+8548|22|Raster address — lower bound
+8549|22|Mirrored axis — odd positions
+8550|22|Grid snap — replay
+8551|22|Heatmap bin — net change
+8552|22|Bounding area — even split
+8553|22|Scatter radius — average
+8554|22|Legend marker — low to high
+8555|22|Screen diagonal — middle level
+8556|22|Aspect ratio — deviations
+8557|22|Bounding area — doubles
+8558|22|Stacked height — envelope
+8559|22|Line offset — second best
+8560|22|Legend marker — peak count
+8561|22|Line offset — alternating balance
+8562|22|Plot margin — floor distances
+8563|22|Aspect ratio — energy
+8564|22|Plot margin — best pair
+8565|22|Grid snap — active rows
+8566|22|Grid snap — integer audit
+8567|22|Plot margin — folded edges
+8568|22|Heatmap bin — rolling totals
+8569|22|Heatmap bin — cumulative load
+8570|22|Bounding area — ordered positions
+8571|22|Opacity encoding — baseline crossings
+8572|22|Grid snap — new highs
+8573|22|Bounding area — step sizes
+8574|22|Scatter radius — roughness
+8575|22|Point rotation — ranking ties
+8576|22|Grid snap — frequency table
+8577|22|Scatter radius — pivot gap
+8578|22|Heatmap bin — above average
+8579|22|Plot margin — dense rank
+8580|22|Grid snap — mode
+8581|22|Screen diagonal — pair differences
+8582|22|Mirrored axis — local highs
+8583|22|Point rotation — weighted average
+8584|22|Mirrored axis — unique readings
+8585|22|Legend marker — regret
+8586|22|Aspect ratio — running floors
+8587|22|Scatter radius — window leaders
+8588|22|Stacked height — smooth trace
+8589|22|Bounding area — mirrored sums
+8590|22|Heatmap bin — compression
+8591|22|Grid snap — trimmed center
+8592|22|Raster address — closest to mean
+8593|22|Opacity encoding — time blocks
+8594|22|Line offset — peak alignment
+8595|22|Legend marker — outer quartiles
+8596|22|Screen diagonal — recent window
+8597|22|Mirrored axis — future improvement
+8598|22|Aspect ratio — maximum drawdown
+8599|22|Heatmap bin — investment timing
+8600|22|Point rotation — reversal count
+8601|22|Raster address — rising stretches
+8602|22|Radial shell — least volatile triple
+8603|22|Line offset — first recurrence
+8604|22|Stacked height — best interval
+8605|22|Point rotation — majority vote
+8606|22|Grid snap — running medians
+8607|22|Screen diagonal — dispersion
+8608|22|Screen diagonal — robust distances
+8609|22|Bounding area — nearest neighbors
+8610|22|Opacity encoding — minimum rotation
+8611|22|Raster address — distinct windows
+8612|22|Screen diagonal — circular jumps
+8613|22|Grid snap — complement audit
+8614|22|Point rotation — suffix leaders
+8615|22|Radial shell — contiguous diversity
+8616|22|Stacked height — pair extremes
+8617|22|Grid snap — rank changes
+8618|22|Scatter radius — distance matrix
+8619|22|Mirrored axis — closest pair
+8620|22|Raster address — stable deciles
+8621|22|Line offset — strict triplets
+8622|22|Heatmap bin — pairwise wins
+8623|22|Point rotation — distance from trend
+8624|22|Screen diagonal — suffix sums
+8625|22|Screen diagonal — two-sided prominence
+8626|22|Plot margin — running ranges
+8627|22|Scatter radius — total
+8628|22|Legend marker — peak
+8629|22|Radial shell — range
+8630|22|Scatter radius — lowest point
+8631|22|Point rotation — record position
+8632|22|Opacity encoding — distinct levels
+8633|22|Opacity encoding — checkpoints
+8634|22|Bounding area — rotated log
+8635|22|Point rotation — leaderboard
+8636|22|Bounding area — first appearances
+8637|22|Scatter radius — lower bound
+8638|22|Aspect ratio — odd positions
+8639|22|Opacity encoding — replay
+8640|22|Raster address — net change

@@ -121,7 +121,7 @@ function refreshAssessment(){
         editor.value=row.code;
         window.pygroundEditor?.refresh(editor);
     }
-    if(row.completed)status.textContent='✓ Previously passed';
+    if(row.completed && status.textContent==='Shift + Enter runs the sample.')status.textContent='✓ Previously passed';
     notice.textContent=window.offlineStudio.account.status;
 }
 function examLink(q){
@@ -244,6 +244,7 @@ function practicalView(id){
             if(!sample)feedback[i].textContent=checked?(correct?'Correct. ':'Review. ')+why:'Choose an answer.';
             return total+Number(correct);
         },0);
+        const submitted=editor.value;
         const intro=!sample&&weekly?'Quiz '+score+' / 3\n':'';
         buttons.forEach(b=>b.disabled=true);
         status.textContent=intro+(science?'Loading packages and checking your program…':'Checking…');
@@ -251,6 +252,7 @@ function practicalView(id){
             const runner=science?window.pygroundScienceRunner:window.pygroundRunner;
             const [row]=await runner.run({day:1,code:practicalProgram(q,editor.value,sample),cases:[{args:[],expected:''}]});
             if(row.error)throw Error(row.error);
+            if(editor.value!==submitted){status.textContent='The draft changed during grading. Run the current version again.';return}
             const report=JSON.parse(row.output);
             if(report.passed){
                 const success=!sample&&score===q.quiz.length;
