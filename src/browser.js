@@ -340,8 +340,17 @@ function loadCases(day,size=20000){
         }).catch(error=>{loading.delete(topic);throw error}));
         return loading.get(topic);
     }
+    const theory={};
+    let theoryLoad;
+    function openTheory(){
+        return theoryLoad??=load('theory.json').then(rows=>Object.assign(theory,rows)).catch(e=>{theoryLoad=null;throw e});
+    }
     async function curriculum() {
-        const [daily, bank, theory] = await Promise.all(["lessons.json", manifest || "topics.json", "theory.json"].map(load));
+        const [daily, bank] = await Promise.all(["lessons.json", manifest || "topics.json"].map(load));
+        if(bank.rows){
+            bank.list=bank.rows.map(([id,topic,title,difficulty,number,canonical])=>({id,topic,title,difficulty,number,canonical,track:bank.tracks[topic]}));
+            bank.applied=bank.current.map(([topic,title,difficulty,number],i)=>({id:4501+i,topic,title,difficulty,number,file:bank.packs[topic]}));
+        }
         files=bank.topics;
         lessons = files ? daily.concat(bank.list) : daily.concat(bank, window.expandTopicQuestions(bank));
         if(lessons.length===4500){
@@ -353,31 +362,41 @@ function loadCases(day,size=20000){
             }
         }
         account = await pygroundAccount.openProgress(initial);
+        if(!account){
+            for(let i=0;i<localStorage.length;i++){
+                const key=localStorage.key(i);
+                const match=/^(pyground|python-fieldwork)-v1-day-([1-9]\d{0,3})$/.exec(key);
+                if(!match || !lessons[Number(match[2])-1])continue;
+                if(match[1]!=='pyground' && initial[match[2]])continue;
+                try{
+                    const row=JSON.parse(localStorage.getItem(key));
+                    if(row && typeof row.code==='string')initial[match[2]]=row;
+                }catch{/* A malformed local draft should not prevent other exercises opening. */}
+            }
+        }
         for (const lesson of lessons) {
-            const value = !account && (localStorage.getItem(prefix + lesson.id) ?? localStorage.getItem("python-fieldwork-v1-day-" + lesson.id));
-            if (value) initial[lesson.id] = JSON.parse(value);
             if (lesson.id<=4500 && (!files || !lesson.topic)) prepare(lesson);
             if(largeSuites[lesson.id])lesson.caseCount+=loadCases(lesson.id,4).length;
         }
-        Object.assign(saved, JSON.parse(JSON.stringify(initial)));
+        for(const [key,row] of Object.entries(initial))if(row.completed)saved[key]=true;
         return {days: lessons, progress: initial, theory};
     }
     const prefix = "pyground-v1-day-";
     const saved = {};
     const data = curriculum();
     const warmEditor = () => {
-        if (/^#(day|practice|theory|project)\//.test(location.hash)) window.pygroundRunner.warm();
+        if (/^#(day|practice|theory|project|assessment|lab)\//.test(location.hash)) window.pygroundRunner.warm();
     };
     window.addEventListener("hashchange", warmEditor);
     warmEditor();
     async function save(day, code, completed=false) {
-        const record = {code, completed: saved[day]?.completed || completed};
+        const record = {code, completed: !!(saved[day] || completed)};
         if (account) {
             await account.save(day,code,completed);
         } else {
             localStorage.setItem(prefix + day, JSON.stringify(record));
         }
-        saved[day] = record;
+        if(record.completed)saved[day]=true;
     }
     const runPython = payload => window.pygroundRunner.run(payload);
     async function post(action, day, code, sample) {
@@ -404,11 +423,11 @@ function loadCases(day,size=20000){
             row.call='Scale test · 20,000 units · '+item.label;
             delete row.args;
         });
-        const completed=action==="submit" && results.every(row=>row.passed);
+        const completed=action==="submit" && cases.length>0 && results.length===cases.length && results.every(row=>row.passed===true);
         if(completed) save(day,code,true).catch(() => {});
         return {results,completed,benchmark:extra.length?{elapsed,count:extra.length}:null};
     }
-    window.offlineStudio={data,save,post,openTopic,get account(){return account;}};
+    window.offlineStudio={data,save,post,openTopic,openTheory,get account(){return account;}};
     window.addEventListener("storage", event=>{
         if(event.key===pygroundAccount.marker) location.reload();
     });

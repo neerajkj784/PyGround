@@ -68,7 +68,7 @@
     if (typeof window === 'undefined') return;
     let active, panel, serial = 0;
     function hide() {
-        if (active) { active.editor.removeAttribute('aria-activedescendant'); active.editor.setAttribute('aria-expanded','false'); }
+        if (active) { active.editor.removeAttribute('aria-activedescendant'); active.editor.removeAttribute('aria-controls'); }
         active = null; if (panel) panel.hidden = true;
     }
     function position(editor) {
@@ -120,14 +120,14 @@
             const kind=document.createElement('small'); kind.textContent=item.kind;
             option.append(name,kind); option.addEventListener('pointerdown',e=>e.preventDefault()); option.onclick=()=>choose(index); panel.append(option);
         }
-        editor.setAttribute('aria-controls',panel.id); editor.setAttribute('aria-expanded','true'); position(editor); select(0);
+        editor.setAttribute('aria-controls',panel.id); position(editor); select(0);
     }
     window.pygroundAutocomplete = {attach(editor) {
         if (editor.dataset.autocompleteBound) return;
         editor.dataset.autocompleteBound='true'; editor.setAttribute('autocomplete','off'); editor.setAttribute('autocapitalize','off');
-        editor.setAttribute('aria-autocomplete','list'); editor.setAttribute('aria-expanded','false');
+        editor.setAttribute('aria-autocomplete','list'); 
         const help=document.createElement('small'); help.className='completionHelp'; help.id='completion-help-'+(++serial);
-        help.textContent='Suggestions: Ctrl+Space · ↑/↓ select · Tab or Enter accept · Esc close · Shift+Enter run';
+        help.textContent='Suggestions: Ctrl+Space · ↑/↓ select · Tab or Enter accept · Esc then Tab leaves the editor · Shift+Enter runs code';
         editor.setAttribute('aria-describedby',help.id);
         const tools=document.createElement('div'); tools.className='completionTools';
         const button=document.createElement('button'); button.type='button'; button.textContent='Suggest'; button.setAttribute('aria-label','Show Python suggestions');
@@ -143,7 +143,7 @@
             if(event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) {hide();return;}
             if(['ArrowDown','ArrowUp','Tab','Enter','Escape'].includes(event.key)) {
                 event.preventDefault();event.stopImmediatePropagation();
-                if(event.key==='Escape')hide();
+                if(event.key==='Escape'){editor.dataset.leaveEditor='1';hide();}
                 else if(event.key==='ArrowDown')select(active.index+1);
                 else if(event.key==='ArrowUp')select(active.index-1);
                 else choose(active.index);
@@ -157,4 +157,3 @@
         }
     },true);
 })();
-

@@ -83,9 +83,15 @@ def main():
                 super().__init__(*a, directory=directory, **kw)
             def end_headers(self):
                 self.send_header("Cache-Control", "no-cache")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+                self.send_header("X-Frame-Options", "SAMEORIGIN")
                 super().end_headers()
 
-        with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Site) as server:
+        class LocalServer(http.server.ThreadingHTTPServer):
+            request_queue_size = 64
+
+        with LocalServer(("127.0.0.1", args.port), Site) as server:
             url = "http://127.0.0.1:%d/" % server.server_port
             print("Open", url, "and press Ctrl+C here to stop.", flush=True)
             if not args.no_browser:

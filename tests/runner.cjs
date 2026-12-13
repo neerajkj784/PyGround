@@ -86,3 +86,57 @@ test('cloud save failures propagate but pending writes do not block execution', 
     mode='reject';
     await assert.rejects(studio.save(1,'print(2)'),/sync denied/);
 });
+
+test('4,140 synced reviews issue no migration transactions and missing rows migrate in bounded batches',async()=>{
+    const records=Object.fromEntries(Array.from({length:4140},(_,i)=>[4501+i,{due:10,interval:1}]));
+    const docs=Object.entries(records).map(([id,row])=>({id,data:()=>row}));
+    let receive,active=0,peak=0,transactions=0,writes=0;
+    const store={
+        collection:()=>({}),doc:(_,id)=>id,
+        onSnapshot:(_col,_options,callback)=>{receive=callback},
+        async runTransaction(_db,callback){
+            ++transactions;
+            peak=Math.max(peak,++active);
+            await new Promise(resolve=>setImmediate(resolve));
+            await callback({get:async id=>({exists:()=>id==='4501'}),set:()=>writes++});
+            active--;
+        }
+    };
+    let stored=JSON.stringify(records);
+    const context={
+        window:{offlineStudio:{account:{uid:'fixture'}},pygroundAccount:{connect:async()=>({db:{},store})}},
+        localStorage:{getItem:()=>stored,setItem:(_,x)=>{stored=x}},
+        canonicalId:Number,location:{hash:''}
+    };
+    vm.runInNewContext(fs.readFileSync('src/learning.js','utf8'),context);
+    const emit=(entries,fromCache=false)=>receive({docs:entries,metadata:{fromCache},docChanges:()=>[]});
+    await context.startReviews();
+    emit([],true);
+    emit(docs);
+    emit(docs);
+    assert.equal(transactions,0);
+    await context.startReviews();
+    emit(docs.slice(12));
+    emit(docs.slice(12));
+    for(let i=0;i<10&&active;i++)await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(peak,4);
+    assert.equal(transactions,12);
+    assert.equal(writes,11,'a concurrent remote review must survive migration');
+});
+
+test('entry points restrict sources and the interpreter bootstrap matches its pinned digest',()=>{
+    for(const page of ['index.html','account.html','reset-password.html']){
+        const html=fs.readFileSync(page,'utf8');
+        assert.match(html,/Content-Security-Policy/);
+        assert.match(html,/object-src 'none'/);
+        assert.match(html,/base-uri 'none'/);
+        assert.match(html,/worker-src 'none'/);
+        assert.doesNotMatch(html,/script-src[^;]*unsafe-/);
+    }
+    const html=fs.readFileSync('src/runtime.html','utf8').replaceAll('\r\n','\n');
+    const bootstrap=html.split('<script>')[1].split('</script>')[0];
+    const digest=require('node:crypto').createHash('sha256').update(bootstrap).digest('base64');
+    assert(html.includes('sha256-'+digest));
+    assert.match(html,/connect-src 'none'/);
+    assert.match(html,/worker-src blob:/);
+});

@@ -36,7 +36,15 @@ for(const topic of new Set(base.map(q=>q.topic))){
 }
 require('node:child_process').execFileSync(process.env.PYGROUND_PYTHON||'python',['tools/applied.py',path.join(dir,'curriculum')],{stdio:'inherit'});
 const applied=JSON.parse(read('curriculum/applied.json'));
-const catalog=JSON.stringify({list,topics,applied});
+// Store repeated file paths and track labels once per topic.
+const catalog=JSON.stringify({
+    topics,
+    tracks:Object.fromEntries(list.map(q=>[q.topic,q.track])),
+    packs:Object.fromEntries(applied.map(q=>[q.topic,q.file])),
+    rows:list.map(q=>[q.id,q.topic,q.title,q.difficulty,q.number,q.canonical]),
+    current:applied.map(q=>[q.topic,q.title,q.difficulty,q.number])
+});
+if(Buffer.byteLength(catalog)>550000)throw Error('Review startup catalog size');
 const manifest='catalog-'+hash(catalog)+'.json';
 write('curriculum/'+manifest,catalog);
 // Exercise the same lazy loader that runs in the published site.
@@ -64,7 +72,9 @@ async function verifyBanks(){
 }
 verifyBanks().catch(error=>{console.error(error);process.exitCode=1});
 let html=read('index.html').toString().replace('<head>','<head><meta name="catalog" content="'+manifest+'">');
-let runner=read('src/python-runner.js').toString().replace(/(src\/workers\/[\w-]+\.js)\?v=[\w-]+/g,(_,file)=>file+'?v='+hash(read(file)));
+let runner=read('src/python-runner.js').toString()
+    .replace('./src/runtime.html','./src/runtime.html?v='+hash(read('src/runtime.html')))
+    .replace(/(src\/workers\/[\w-]+\.js)\?v=[\w-]+/g,(_,file)=>file+'?v='+hash(read(file)));
 write('src/python-runner.js',runner);
 for(const page of ['index.html','account.html','reset-password.html']){
     const input=page==='index.html'?html:read(page).toString();

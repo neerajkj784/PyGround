@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Cy6w/9Zdgzs/PnuAUA36jTfNU1uoQC5HZrO265gDSnc=' 'unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PyGround isolated Python runtime</title>
+</head><body>
+<script>
+'use strict';
+// Only the opaque sandbox can host the interpreter. No account APIs, storage
+// permissions, navigation, forms, or network access are granted to this frame.
+if (window.origin === 'null' && window.parent !== window) {
+    addEventListener('message', function init(event) {
+        if (event.source !== parent || event.origin !== location.origin ||
+            event.data !== 'pyground-runtime' || event.ports.length !== 1) return;
+        removeEventListener('message',init);
+        const port=event.ports[0];
+        let worker,blob;
+        port.onmessage=({data})=>{
+            if(worker){worker.postMessage(data);return}
+            try{
+                blob=URL.createObjectURL(new Blob([data.source],{type:'text/javascript'}));
+                worker=new Worker(blob);
+                worker.onmessage=e=>port.postMessage(e.data);
+                worker.onerror=e=>port.postMessage({error:e.message||'The interpreter stopped.'});
+                worker.postMessage(data.assets,Object.values(data.assets));
+                URL.revokeObjectURL(blob);
+            }catch(error){port.postMessage({error:String(error)})}
+        };
+    });
+}
+</script>
+</body></html>
